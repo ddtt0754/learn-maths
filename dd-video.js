@@ -59,7 +59,6 @@
   subject = ALIAS[String(subject).toLowerCase()] || ALIAS[String(folder).toLowerCase()] || 'english';
 
   var baseHref = selfUrl.replace(/[^\/]*$/, '');              // <学科根>/
-  var subjectRoot = baseHref;
   var siteRoot = baseHref.replace(/[^\/]+\/$/, '');           // <站点根>/
 
   /* ---------- 工具 ---------- */
@@ -93,7 +92,7 @@
     if (c) list.push(join(c, subject) + '/');
     if (location.protocol !== 'file:') list.push('/resources/' + subject + '/');
     list.push(join(siteRoot, 'resources/' + subject) + '/');
-    list.push(join(subjectRoot, 'resources') + '/');
+    list.push(join(baseHref, 'resources') + '/');
     var out = [];
     for (var m = 0; m < list.length; m++) if (out.indexOf(list[m]) < 0) out.push(list[m]);
     cachedBases = out;
