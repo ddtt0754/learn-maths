@@ -85,6 +85,7 @@
 </style>
 </head>
 <body>
+<script src="../../dd-video.js" data-subject="maths"></script>
 <div class="container">
   <header class="hero">
     <span class="tag">小学数学思维 · 视频课程</span>
@@ -250,7 +251,7 @@ const playerTitle = document.getElementById('playerTitle');
 
 /* 视频 URL：中文路径分段编码 */
 function vUrl(folder, file){
-  return '../../resources/Lilaoshi-maths/video/' + encodeURIComponent(folder) + '/' + encodeURIComponent(file);
+  return DDVideo.dir('Lilaoshi-maths/video/') + encodeURIComponent(folder) + '/' + encodeURIComponent(file);
 }
 /* 显示名：去掉 .mp4 */
 function showName(file){ return file.replace(/\.mp4$/i,''); }

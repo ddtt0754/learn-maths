@@ -266,6 +266,7 @@
 </style>
 </head>
 <body>
+<script src="../../dd-video.js" data-subject="maths"></script>
 <div class="deco d1"></div><div class="deco d2"></div>
 <div class="app">
 
@@ -636,7 +637,7 @@ function openVideo(isForced){
   forced = !!isForced;
   player.pause();
   player.currentTime = 0;
-  player.src = '../../resources/tutoring/video/3a-unit1-1.mp4';
+  player.src = DDVideo.f('tutoring/video/3a-unit1-1.mp4');
   modal.classList.add('show');
   if(forced){
     videoClose.disabled = true;
