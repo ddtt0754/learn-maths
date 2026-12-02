@@ -13,7 +13,7 @@
     color:#33434b;min-height:100vh;display:flex;justify-content:center;align-items:flex-start;
     padding:28px 16px calc(60px + env(safe-area-inset-bottom));
   }
-  .container{width:100%;max-width:560px;display:flex;flex-direction:column;align-items:center}
+  .container{width:100%;max-width:760px;display:flex;flex-direction:column;align-items:center}
   /* 顶部标题卡 */
   .hero{
     position:relative;width:100%;
@@ -118,7 +118,17 @@
 /* ============ 视频课程数据（自动扫描生成） ============ */
 const DATA = {
   "first‑order": [
-    "001-1、应用题举一反三 - 移多补少.mp4"
+    "001-1、应用题举一反三 - 移多补少.mp4",
+    "002-2、应用题举一反三 - 移多补少拔高篇.mp4",
+    "009-9、应用题举一反三 - 等量代换基础篇.mp4",
+    "010-10、应用题举一反三 - 等量代换拓展篇.mp4",
+    "020-20、数感专题 - 找规律【数字类】.mp4",
+    "021-21、数感专题 - 找规律【图形类】.mp4",
+    "022-22、数感专题 - 整数巧算【加减篇】.mp4",
+    "023-23、数感专题 - 整数巧算【乘除篇】.mp4",
+    "024-24、数感专题 - 巧用余数.mp4",
+    "025-25、数感专题 - 拆数字游戏.mp4",
+    "026-26、数感专题 - 巧填算符.mp4"
   ],
   "second‑order": [
     "001-1、四则运算专题 - 11种找规律.mp4",
@@ -229,15 +239,54 @@ const DATA = {
     "049-49、行程专题 - 间隔发车.mp4"
   ],
   "fourth‑order": [
-    "001-1、计算专题 - 12种简便运算技巧【培优】.mp4"
+    "001-1、计算专题 - 12种简便运算技巧【培优】.mp4",
+    "002-2、计算专题 - 12种简便运算技巧【拔高】.mp4",
+    "003-3、计算专题 - 12种简便运算技巧【拓展】.mp4",
+    "004-4、计算专题 - 裂项三板斧【基础篇】.mp4",
+    "005-5、计算专题 - 裂项三板斧【拔高篇】.mp4",
+    "006-6、计算专题 - 分数比较大小4板斧.mp4",
+    "007-7、计算专题 - 定义新运算.mp4",
+    "008-8、应用题举一反三 - 比的运用【单位1】.mp4",
+    "009-9、应用题举一反三 - 比的运用【单位1】提高篇.mp4",
+    "010-10、应用题举一反三 - 比例问题.mp4",
+    "011-11、应用题举一反三 - 比例尺问题.mp4",
+    "012-12、应用题举一反三 - 列方程解应用题.mp4",
+    "013-13、应用题举一反三 - 牛吃草问题.mp4",
+    "014-14、应用题举一反三 - 分数应用题.mp4",
+    "015-15、应用题举一反三 - 分数应用题提高篇.mp4",
+    "016-16、应用题举一反三 - 浓度问题.mp4",
+    "017-17、应用题举一反三 - 工程问题.mp4",
+    "018-18、应用题举一反三 - 概率问题.mp4",
+    "019-19、应用题举一反三 - 复杂和差倍.mp4",
+    "020-20、应用题举一反三 - 相遇追击基础篇.mp4",
+    "021-21、应用题举一反三 - 相遇追击提高篇.mp4",
+    "022-22、应用题举一反三 - 流水行船.mp4",
+    "023-23、应用题举一反三 - 分数百分数行程问题.mp4",
+    "024-24、数论专题 - 余数问题.mp4",
+    "025-25、数论专题 - 中国剩余定理.mp4",
+    "026-26、数论专题 - 最值问题.mp4",
+    "027-27、数论专题 - 不定方程.mp4",
+    "028-28、计数专题 - 加乘原理.mp4",
+    "029-29、计数专题 - 抽屉原理.mp4",
+    "030-30、计数专题 - 排列组合.mp4",
+    "031-31、计数专题 - 统计概率+排列组合.mp4",
+    "032-32、几何专题 - 等积变换模型.mp4",
+    "033-33、几何专题 - 等积变换模型拓展篇.mp4",
+    "034-34、几何专题 - 蝴蝶定理基础篇.mp4",
+    "035-35、几何专题 - 蝴蝶定理提高篇.mp4",
+    "036-36、几何专题 - 鸟头模型.mp4",
+    "037-37、几何专题 - 相似模型.mp4",
+    "038-38、几何专题 - 燕尾模型.mp4",
+    "039-39、几何专题 - 立体几何面积篇.mp4",
+    "040-40、几何专题 - 立体几何体积篇.mp4"
   ]
 };
 const ORDER_NAME = {'first‑order':'一阶','second‑order':'二阶','third‑order':'三阶','fourth‑order':'四阶'};
 const PRACTICE = {
-  'first‑order': {1:'f-practice001-1.html'},
-  'second‑order': {1:'s-practice001-1.html',2:'s-practice001-1.html',3:'s-practice003-1.html',4:'s-practice003-1.html',5:'s-practice005-1.html',6:'s-practice005-1.html',7:'s-practice005-1.html',8:'s-practice008-1.html',9:'s-practice008-1.html',10:'s-practice008-1.html',11:'s-practice011-1.html',12:'s-practice011-1.html',13:'s-practice011-1.html',14:'s-practice014-1.html',15:'s-practice014-1.html',16:'s-practice014-1.html',17:'s-practice017-1.html',18:'s-practice017-1.html',19:'s-practice017-1.html',20:'s-practice017-1.html',22:'s-practice022-1.html',23:'s-practice022-1.html',24:'s-practice024-1.html',25:'s-practice024-1.html',26:'s-practice024-1.html',27:'s-practice027-1.html',28:'s-practice028-1.html',29:'s-practice028-1.html',30:'s-practice028-1.html',31:'s-practice031-1.html',32:'s-practice032-1.html',33:'s-practice032-1.html',34:'s-practice034-1.html',38:'s-practice038-1.html',39:'s-practice039-1.html',47:'s-practice047-1.html'},
-  'third‑order': {1:'t-practice001-1.html',2:'t-practice002-1.html',3:'t-practice002-1.html',6:'t-practice006-1.html',8:'t-practice008-1.html',13:'t-practice013-1.html',14:'t-practice014-1.html',15:'t-practice015-1.html',16:'t-practice016-1.html',17:'t-practice017-1.html',18:'t-practice018-1.html',19:'t-practice019-1.html',20:'t-practice019-1.html',21:'t-practice021-1.html',22:'t-practice022-1.html',23:'t-practice022-1.html',26:'t-practice026-1.html',27:'t-practice027-1.html',28:'t-practice027-1.html',29:'t-practice027-1.html',30:'t-practice030-1.html',31:'t-practice030-1.html',32:'t-practice030-1.html',33:'t-practice033-1.html',41:'t-practice041-1.html',42:'t-practice041-1.html',43:'t-practice043-1.html',44:'t-practice043-1.html',45:'t-practice045-1.html',46:'t-practice046-1.html',48:'t-practice048-1.html'},
-  'fourth‑order': {1:'ff-practice001-1.html'}
+  'first‑order': {1:'f-practice001-1.html',2:'f-practice002-1.html',9:'f-practice009-1.html',10:'f-practice010-1.html',20:'f-practice020-1.html',21:'f-practice021-1.html',22:'f-practice022-1.html',23:'f-practice023-1.html',24:'f-practice024-1.html',25:'f-practice025-1.html',26:'f-practice026-1.html'},
+  'second‑order': {1:'s-practice001-1.html',2:'s-practice001-1.html',3:'s-practice003-1.html',4:'s-practice003-1.html',5:'s-practice005-1.html',6:'s-practice005-1.html',7:'s-practice005-1.html',8:'s-practice008-1.html',9:'s-practice008-1.html',10:'s-practice008-1.html',11:'s-practice011-1.html',12:'s-practice011-1.html',13:'s-practice011-1.html',14:'s-practice014-1.html',15:'s-practice014-1.html',16:'s-practice014-1.html',17:'s-practice017-1.html',18:'s-practice017-1.html',19:'s-practice017-1.html',20:'s-practice017-1.html',22:'s-practice022-1.html',23:'s-practice022-1.html',24:'s-practice024-1.html',25:'s-practice024-1.html',26:'s-practice024-1.html',27:'s-practice027-1.html',28:'s-practice028-1.html',29:'s-practice028-1.html',30:'s-practice028-1.html',31:'s-practice031-1.html',32:'s-practice032-1.html',33:'s-practice032-1.html',34:'s-practice034-1.html',35:'s-practice035-1.html',36:'s-practice036-1.html',37:'s-practice037-1.html',38:'s-practice038-1.html',39:'s-practice039-1.html',40:'s-practice040-1.html',41:'s-practice041-1.html',42:'s-practice042-1.html',43:'s-practice043-1.html',44:'s-practice044-1.html',45:'s-practice045-1.html',46:'s-practice046-1.html',47:'s-practice047-1.html',48:'s-practice048-1.html',49:'s-practice049-1.html',50:'s-practice050-1.html',51:'s-practice051-1.html',52:'s-practice052-1.html',53:'s-practice053-1.html',54:'s-practice054-1.html',55:'s-practice055-1.html',56:'s-practice056-1.html'},
+  'third‑order': {1:'t-practice001-1.html',2:'t-practice002-1.html',3:'t-practice002-1.html',4:'t-practice004-1.html',5:'t-practice005-1.html',6:'t-practice006-1.html',7:'t-practice007-1.html',8:'t-practice008-1.html',9:'t-practice009-1.html',10:'t-practice010-1.html',11:'t-practice011-1.html',12:'t-practice012-1.html',13:'t-practice013-1.html',14:'t-practice014-1.html',15:'t-practice015-1.html',16:'t-practice016-1.html',17:'t-practice017-1.html',18:'t-practice018-1.html',19:'t-practice019-1.html',20:'t-practice020-1.html',21:'t-practice021-1.html',22:'t-practice022-1.html',23:'t-practice023-1.html',24:'t-practice024-1.html',25:'t-practice025-1.html',26:'t-practice026-1.html',27:'t-practice027-1.html',28:'t-practice028-1.html',29:'t-practice029-1.html',30:'t-practice030-1.html',31:'t-practice031-1.html',32:'t-practice032-1.html',33:'t-practice033-1.html',34:'t-practice034-1.html',35:'t-practice035-1.html',36:'t-practice036-1.html',37:'t-practice037-1.html',38:'t-practice038-1.html',39:'t-practice039-1.html',40:'t-practice040-1.html',41:'t-practice041-1.html',42:'t-practice042-1.html',43:'t-practice043-1.html',44:'t-practice044-1.html',45:'t-practice045-1.html',46:'t-practice046-1.html',47:'t-practice047-1.html',48:'t-practice048-1.html',49:'t-practice049-1.html'},
+  'fourth‑order': {1:'ff-practice001-1.html',2:'ff-practice002-1.html',3:'ff-practice003-1.html',4:'ff-practice004-1.html',5:'ff-practice005-1.html',6:'ff-practice006-1.html',7:'ff-practice007-1.html',8:'ff-practice008-1.html',9:'ff-practice009-1.html',10:'ff-practice010-1.html',11:'ff-practice011-1.html',12:'ff-practice012-1.html',13:'ff-practice013-1.html',14:'ff-practice014-1.html',15:'ff-practice015-1.html',16:'ff-practice016-1.html',17:'ff-practice017-1.html',18:'ff-practice018-1.html',19:'ff-practice019-1.html',20:'ff-practice020-1.html',21:'ff-practice021-1.html',22:'ff-practice022-1.html',23:'ff-practice023-1.html',24:'ff-practice024-1.html',25:'ff-practice025-1.html',26:'ff-practice026-1.html',27:'ff-practice027-1.html',28:'ff-practice028-1.html',29:'ff-practice029-1.html',30:'ff-practice030-1.html',31:'ff-practice031-1.html',32:'ff-practice032-1.html',33:'ff-practice033-1.html',34:'ff-practice034-1.html',35:'ff-practice035-1.html',36:'ff-practice036-1.html',37:'ff-practice037-1.html',38:'ff-practice038-1.html',39:'ff-practice039-1.html',40:'ff-practice040-1.html'}
 };
 const ORDER = Object.keys(DATA);
 let curOrder = 0;
@@ -253,8 +302,8 @@ const playerTitle = document.getElementById('playerTitle');
 function vUrl(folder, file){
   return DDVideo.dir('Lilaoshi-maths/video/') + encodeURIComponent(folder) + '/' + encodeURIComponent(file);
 }
-/* 显示名：去掉 .mp4 */
-function showName(file){ return file.replace(/\.mp4$/i,''); }
+/* 显示名：去掉 .mp4 与标题前编号（001-1、/ 001、/ 032- → 空，序号由左侧徽标承担） */
+function showName(file){ return file.replace(/\.mp4$/i,'').replace(/^\d+(?:-\d+)?、/, '').replace(/^\d+-(?=\D)/, ''); }
 
 function renderTabs(){
   tabsEl.innerHTML = '';
@@ -276,7 +325,7 @@ function renderList(){
     b.className = 'lesson';
     b.style.animationDelay = (i*15)+'ms';
     const pf = (PRACTICE[name]||{})[parseInt(f.split('-')[0],10)];
-    b.innerHTML = '<span class="no">' + String(i+1).padStart(2,'0') + '</span>' +
+    b.innerHTML = '<span class="no">' + String(parseInt(f.split('-')[0],10)).padStart(2,'0') + '</span>' +
       '<span class="name">' + showName(f) + '</span>' +
       '<span class="play">▶</span>' +
       (pf ? '<a class="practice" href="' + pf + '" onclick="event.stopPropagation();">📝 练习</a>' : '');

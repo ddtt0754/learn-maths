@@ -13,7 +13,7 @@
     color:#33434b;min-height:100vh;display:flex;justify-content:center;align-items:flex-start;
     padding:24px 16px calc(60px + env(safe-area-inset-bottom));
   }
-  .app{width:100%;max-width:560px;display:flex;flex-direction:column;align-items:center;padding-bottom:80px}
+  .app{width:100%;max-width:760px;display:flex;flex-direction:column;align-items:center;padding-bottom:80px}
   .hero{
     position:relative;width:100%;
     background:linear-gradient(135deg,#35d29a 0%,#2f9df0 100%);
@@ -106,11 +106,11 @@
   <header class="hero">
     <span class="tag">二阶数学思维课</span>
     <h1>鸡兔同笼 · 练习</h1>
-    <div class="sub">填空题 5 题 · 即时判分</div>
+    <div class="sub">填空题 10 题 · 即时判分</div>
   </header>
 
   <div class="toolbar">
-    <div class="prog"><div class="bar"><i id="progBar"></i></div><div class="txt" id="progTxt">0 / 20</div></div>
+    <div class="prog"><div class="bar"><i id="progBar"></i></div><div class="txt" id="progTxt">0 / 10</div></div>
     <div class="timer"><span class="ico">⏱</span><span id="timerNum">00:00</span></div>
     <button class="wrong-btn" id="wrongBtn">📕 错题本 <span class="cnt" id="wrongCnt">0</span></button>
   </div>
@@ -142,6 +142,36 @@
     <div class="q-card" data-a="13" data-ex="假设全5角：25×0.5=12.5 元，多 19−12.5=6.5 元，1元硬币 6.5÷0.5=13 枚。">
       <div class="q-head"><span class="q-tag">第 5 题</span><span class="q-type">✏️ 填空题</span></div>
       <div class="q-stem">存钱罐里5角和1元硬币共25枚、19元。1元硬币有多少枚？</div>
+      <div class="answer-row"><input type="text" inputmode="numeric" placeholder="填入答案（数字）" autocomplete="off"><button class="check">确认</button></div>
+      <div class="fb"></div>
+    </div>
+    <div class="q-card" data-a="21" data-ex="苹果每人 2 个，共 80 个，说明两个班一共 40 人。若全是小班：桔子 40×3=120 个，实际 158 个，多 38 个；大班每人多 5−3=2 个，大班 38÷2=19 人，小班 40−19=21 人。">
+      <div class="q-head"><span class="q-tag">第 6 题</span><span class="q-type">✏️ 填空题</span></div>
+      <div class="q-stem">张老师给幼儿园两个班分水果：大班每人 2 个苹果和 5 个桔子，小班每人 2 个苹果和 3 个桔子，一共分出 80 个苹果和 158 个桔子。小班有多少个孩子？</div>
+      <div class="answer-row"><input type="text" inputmode="numeric" placeholder="填入答案（数字）" autocomplete="off"><button class="check">确认</button></div>
+      <div class="fb"></div>
+    </div>
+    <div class="q-card" data-a="8" data-ex="鸡和兔数量一样多，把 1 只鸡和 1 只兔配成一组，每组 2＋4＝6 条腿；48÷6＝8 组，所以鸡、兔各 8 只。">
+      <div class="q-head"><span class="q-tag">第 7 题</span><span class="q-type">✏️ 填空题</span></div>
+      <div class="q-stem">鸡兔同笼，鸡和兔的数量一样多，共有 48 条腿。鸡有几只？</div>
+      <div class="answer-row"><input type="text" inputmode="numeric" placeholder="填入答案（数字）" autocomplete="off"><button class="check">确认</button></div>
+      <div class="fb"></div>
+    </div>
+    <div class="q-card" data-a="10" data-ex="斑马是鸵鸟的 3 倍：1 只鸵鸟配 3 只斑马为一组，每组 2＋4×3＝14 条腿；140÷14＝10 组，鸵鸟 10 只、斑马 30 只。">
+      <div class="q-head"><span class="q-tag">第 8 题</span><span class="q-type">✏️ 填空题</span></div>
+      <div class="q-stem">动物园里鸵鸟和斑马在同一片草地上，斑马的数量是鸵鸟的 3 倍，它们一共有 140 条腿。鸵鸟有几只？</div>
+      <div class="answer-row"><input type="text" inputmode="numeric" placeholder="填入答案（数字）" autocomplete="off"><button class="check">确认</button></div>
+      <div class="fb"></div>
+    </div>
+    <div class="q-card" data-a="6" data-ex="假设 10 题全对，得 50 分；实际 26 分，少 24 分。每错一题，不但不得 5 分还倒扣 1 分，相差 6 分；24÷6＝4 道错，答对 10−4＝6 道。">
+      <div class="q-head"><span class="q-tag">第 9 题</span><span class="q-type">✏️ 填空题</span></div>
+      <div class="q-stem">抢答比赛规定：答对一题得 5 分，答错一题倒扣 1 分。阿奇抢答 10 道题后共得 26 分。他答对了几道题？</div>
+      <div class="answer-row"><input type="text" inputmode="numeric" placeholder="填入答案（数字）" autocomplete="off"><button class="check">确认</button></div>
+      <div class="fb"></div>
+    </div>
+    <div class="q-card" data-a="3" data-ex="假设 50 箱全完好，应得 50×20＝1000 元；实际 760 元，少 240 元。损坏一箱不但不给 20 元还要赔 60 元，相差 80 元；240÷80＝3 箱。">
+      <div class="q-head"><span class="q-tag">第 10 题</span><span class="q-type">✏️ 填空题</span></div>
+      <div class="q-stem">货运公司运 50 箱玻璃仪器，每箱运费 20 元；损坏一箱不仅不给运费还要赔 60 元。最后只得到 760 元。损坏了多少箱？</div>
       <div class="answer-row"><input type="text" inputmode="numeric" placeholder="填入答案（数字）" autocomplete="off"><button class="check">确认</button></div>
       <div class="fb"></div>
     </div>

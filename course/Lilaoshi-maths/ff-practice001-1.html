@@ -4,50 +4,338 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#2ebd85">
-<title>四阶 计算专题 · 练习（建设中）</title>
+<title>四阶 计算 · 简便运算（培优） · 练习</title>
 <style>
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:linear-gradient(180deg,#eefaf4 0%,#eef4fb 100%);color:#33434b;min-height:100vh;display:flex;justify-content:center;align-items:flex-start;padding:28px 16px calc(60px + env(safe-area-inset-bottom))}
-  .app{width:100%;max-width:560px;display:flex;flex-direction:column;align-items:center}
-  .hero{position:relative;width:100%;background:linear-gradient(135deg,#35d29a 0%,#2f9df0 100%);border-radius:22px;padding:28px 20px 24px;text-align:center;color:#fff;overflow:hidden;box-shadow:0 14px 30px rgba(47,157,240,.25)}
+  body{
+    font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",sans-serif;
+    background:linear-gradient(180deg,#eefaf4 0%,#eef4fb 100%);
+    color:#33434b;min-height:100vh;display:flex;justify-content:center;align-items:flex-start;
+    padding:24px 16px calc(60px + env(safe-area-inset-bottom));
+  }
+  .app{width:100%;max-width:760px;display:flex;flex-direction:column;align-items:center;padding-bottom:80px}
+  .hero{
+    position:relative;width:100%;
+    background:linear-gradient(135deg,#35d29a 0%,#2f9df0 100%);
+    border-radius:22px;padding:26px 20px 22px;text-align:center;color:#fff;
+    overflow:hidden;box-shadow:0 14px 30px rgba(47,157,240,.25);
+  }
   .hero::before,.hero::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.14)}
   .hero::before{width:110px;height:110px;top:-36px;right:-28px}
   .hero::after{width:64px;height:64px;bottom:-22px;left:-14px}
   .hero .tag{position:relative;display:inline-block;background:rgba(255,255,255,.22);border-radius:20px;padding:3px 14px;font-size:12px;letter-spacing:2px;backdrop-filter:blur(4px)}
-  .hero h1{position:relative;font-size:22px;letter-spacing:1px;font-weight:800;margin-top:10px;text-shadow:0 2px 6px rgba(0,0,0,.12)}
+  .hero h1{position:relative;font-size:22px;letter-spacing:1px;font-weight:800;margin-top:10px;text-shadow:0 2px 6px rgba(0,0,0,.12);text-wrap:balance}
+  .hero h1 .nw{white-space:nowrap}
   .hero .sub{position:relative;margin-top:6px;font-size:11.5px;letter-spacing:3px;opacity:.92}
-  .banner{width:100%;text-align:center;background:#fff;border-radius:16px;padding:36px 20px;margin-top:16px;box-shadow:0 4px 14px rgba(47,157,240,.09)}
-  .banner .ico{font-size:44px}
-  .banner .t{font-size:16px;font-weight:800;color:#1f2d3d;margin-top:12px}
-  .banner .d{font-size:13px;color:#8aa09a;margin-top:8px;line-height:1.8}
-  .btn-row{display:flex;gap:10px;margin-top:18px;width:100%}
+  /* 工具条：进度 + 计时 + 错题本 */
+  .toolbar{width:100%;margin-top:14px;display:flex;gap:8px;align-items:center}
+  .prog{flex:1;background:#fff;border-radius:12px;padding:9px 12px;display:flex;align-items:center;gap:8px;box-shadow:0 4px 12px rgba(47,157,240,.08)}
+  .prog .bar{flex:1;height:7px;border-radius:7px;background:#eef3f8;overflow:hidden}
+  .prog .bar i{display:block;height:100%;width:0%;background:linear-gradient(90deg,#35d29a,#2f9df0);border-radius:7px;transition:width .3s}
+  .prog .txt{font-size:11px;color:#1fa873;font-weight:700;white-space:nowrap}
+  .timer{background:#fff;border-radius:12px;padding:9px 12px;display:flex;align-items:center;gap:5px;box-shadow:0 4px 12px rgba(47,157,240,.08);font-size:13px;font-weight:800;color:#1f2d3d;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .timer .ico{font-size:14px}
+  .wrong-btn{border:none;cursor:pointer;background:#fff;border-radius:12px;padding:9px 12px;font-size:12.5px;font-weight:700;color:#b45309;font-family:inherit;box-shadow:0 4px 12px rgba(47,157,240,.08);white-space:nowrap;display:flex;align-items:center;gap:5px;transition:transform .12s}
+  .wrong-btn:active{transform:scale(.95)}
+  .wrong-btn .cnt{background:#f59e0b;color:#fff;border-radius:10px;padding:1px 7px;font-size:11px}
+  .q-card{width:100%;background:#fff;border-radius:16px;padding:16px;margin-top:14px;box-shadow:0 4px 14px rgba(47,157,240,.09)}
+  .q-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;gap:8px}
+  .q-tag{background:linear-gradient(135deg,#35d29a,#2f9df0);color:#fff;font-size:12px;font-weight:700;border-radius:10px;padding:3px 12px;letter-spacing:1px;flex:none}
+  .q-type{font-size:12px;color:#8aa09a;font-weight:600;text-align:right}
+  .q-stem{font-size:15px;font-weight:600;color:#1f2d3d;line-height:2.1;word-break:break-word}
+  .q-stem sup{font-size:.72em;vertical-align:super}
+  /* 分数排版 */
+  .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.8em;line-height:1.15;margin:0 2px}
+  .mix .fr{margin-left:-2px}
+  .fr i{font-style:normal;border-bottom:1.5px solid currentColor;padding:0 3px}
+  .fr b{font-weight:600;padding:0 3px}
+  .answer-row{display:flex;align-items:center;gap:8px;margin-top:12px}
+  .answer-row input{flex:1;border:2px solid #d7e3ef;border-radius:12px;padding:11px 14px;font-size:17px;font-weight:700;color:#1f2d3d;text-align:center;outline:none;background:#f8fbfe;min-width:0}
+  .answer-row input:focus{border-color:#2f9df0;background:#fff}
+  .answer-row .check{border:none;cursor:pointer;background:linear-gradient(135deg,#35d29a,#2f9df0);color:#fff;font-size:14px;font-weight:700;padding:12px 18px;border-radius:12px;font-family:inherit;flex-shrink:0;transition:transform .12s}
+  .answer-row .check:active{transform:scale(.95)}
+  .fb{display:none;margin-top:10px;padding:11px 13px;border-radius:12px;font-size:13.5px;line-height:1.8}
+  .fb.ok{display:block;background:#e9f9f0;color:#0f9d58;border:1px solid #b7e6cd}
+  .fb.no{display:block;background:#fef2f2;color:#dc2626;border:1px solid #fecaca}
+  .fb .ans{font-weight:800}
+  .fb .ex{display:block;margin-top:6px;color:#4a6076;font-size:12.5px;line-height:1.85}
+  .btn-row{display:flex;gap:10px;margin-top:20px;width:100%}
   .link-btn{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:12px 10px;background:#fff;color:#1fa873;border:1.5px solid #2ebd85;border-radius:999px;font-size:14px;font-weight:700;text-decoration:none;box-shadow:0 4px 12px rgba(46,158,107,.12);transition:transform .15s;touch-action:manipulation}
   .link-btn:active{transform:scale(.95)}
+  .src-note{width:100%;margin-top:12px;font-size:11px;color:#9bb0ab;line-height:1.9;letter-spacing:.3px;text-align:center}
   footer{width:100%;margin-top:18px;text-align:center;font-size:12px;color:#a8bcb4;letter-spacing:1px}
   .coach-tip{position:relative;display:inline-block;cursor:pointer;-webkit-tap-highlight-color:transparent}
   .coach-tip .tip{visibility:hidden;opacity:0;position:absolute;bottom:145%;left:50%;transform:translateX(-50%) translateY(4px);background:linear-gradient(135deg,#35d29a,#2f9df0);color:#fff;padding:7px 14px;border-radius:10px;font-size:12.5px;font-weight:700;white-space:nowrap;letter-spacing:.5px;z-index:99;pointer-events:none;box-shadow:0 6px 18px rgba(47,157,240,.35);transition:opacity .2s ease,transform .2s ease,visibility .2s}
   .coach-tip .tip::after{content:"";position:absolute;top:100%;left:50%;transform:translateX(-50%);border:6px solid transparent;border-top-color:#2f9df0}
   .coach-tip:hover .tip,.coach-tip:active .tip,.coach-tip:focus .tip{visibility:visible;opacity:1;transform:translateX(-50%) translateY(0)}
+  /* 错题本弹窗 */
+  .wrong-mask{position:fixed;inset:0;z-index:9990;background:rgba(15,28,42,.6);display:none;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(3px)}
+  .wrong-mask.open{display:flex}
+  .wrong-box{width:100%;max-width:520px;max-height:92vh;background:#fff;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,.4);animation:pop .2s ease}
+  @keyframes pop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+  .wrong-head{display:flex;align-items:center;justify-content:space-between;padding:13px 16px;background:linear-gradient(120deg,#f59e0b,#ef7c3a);color:#fff;font-size:15px;font-weight:800}
+  .wrong-close{border:none;cursor:pointer;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.22);color:#fff;font-size:16px;display:flex;align-items:center;justify-content:center}
+  .wrong-body{flex:1;overflow-y:auto;padding:14px 16px}
+  .w-item{border:1.5px solid #fecaca;background:#fff8f8;border-radius:12px;padding:12px;margin-top:10px}
+  .w-item:first-child{margin-top:0}
+  .w-no{display:inline-block;background:#f04438;color:#fff;font-size:11px;font-weight:700;border-radius:8px;padding:2px 9px;margin-bottom:6px}
+  .w-stem{font-size:13.5px;font-weight:600;color:#1f2d3d;line-height:1.9}
+  .w-line{font-size:12.5px;margin-top:6px;line-height:1.7}
+  .w-line b{font-weight:800}
+  .w-ua{color:#dc2626}
+  .w-ans{color:#0f9d58}
+  .w-ex{background:#f1f5f9;border-radius:8px;padding:7px 9px;font-size:12px;color:#4a6076;margin-top:8px;line-height:1.7}
+  .wrong-empty{text-align:center;color:#8aa09a;font-size:14px;padding:40px 0;line-height:2}
+  .wrong-actions{display:flex;gap:10px;padding:12px 16px;border-top:1px solid #eef1f5}
+  .act-btn{flex:1;border:none;border-radius:999px;padding:12px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;transition:transform .12s}
+  .act-btn:active{transform:scale(.95)}
+  .act-print{background:linear-gradient(135deg,#35d29a,#2f9df0);color:#fff}
+  .act-clear{background:#f1f5f9;color:#7a8ba0}
+  /* 打印容器（A4 专用） */
+  #printHost{display:none}
+  @media print{
+    @page{size:A4 portrait;margin:12mm}
+    body > .app, body > .wrong-mask{display:none !important}
+    #printHost{display:block !important;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:#000}
+    .print-head{text-align:center;border-bottom:2.5px solid #000;padding-bottom:8px;margin-bottom:14px}
+    .print-head h2{font-size:20px;margin:0 0 4px;letter-spacing:1px}
+    .print-head p{font-size:11.5px;color:#333;margin:2px 0;line-height:1.6}
+    .print-item{border:1.2px solid #999;border-radius:6px;padding:10px 12px;margin-bottom:10px;page-break-inside:avoid;line-height:1.8}
+    .print-no{font-size:12px;font-weight:800;margin-bottom:4px}
+    .print-stem{font-size:13px;margin-bottom:4px}
+    .print-line{font-size:12px;margin-top:3px}
+    .print-ex{font-size:11.5px;color:#444;margin-top:6px;border-top:1px dashed #bbb;padding-top:5px}
+    .print-blank{font-size:13px;margin-top:10px;padding:4px 0;font-weight:700}
+  }
+  /* 比较符号题 */
+  .cmp-opt{flex:1;padding:12px 0;border:2px solid #e6eef2;background:#fff;border-radius:12px;font-size:17px;font-weight:800;color:#33434b;cursor:pointer;font-family:inherit;transition:all .15s}
+  .cmp-opt:active{transform:scale(.96)}
+  .cmp-opt:disabled{cursor:default;opacity:.75}
+  .cmp-opt.right{border-color:#1fa873;color:#1fa873;background:#f0fdf4}
 </style>
 </head>
 <body>
 <div class="app">
   <header class="hero">
-    <span class="tag">四阶数学思维课 · 练习</span>
-    <h1>计算专题 · 12种简便运算技巧</h1>
-    <div class="sub">内容建设中 · 敬请期待</div>
+    <span class="tag">四阶数学思维课 · 计算专项</span>
+    <h1><span class="nw">计算专题 ·</span> <span class="nw">12 种简便技巧（培优）</span></h1>
+    <div class="sub">计算题 10 题 · 即时判分</div>
   </header>
 
-  <div class="banner">
-    <div class="ico">🏗️</div>
-    <div class="t">练习内容建设中</div>
-    <div class="d">本节练习页正在筹备中<br>请先观看视频课程学习</div>
+  <div class="toolbar">
+    <div class="prog"><div class="bar"><i id="progBar"></i></div><div class="txt" id="progTxt">0 / 10</div></div>
+    <div class="timer"><span class="ico">⏱</span><span id="timerNum">00:00</span></div>
+    <button class="wrong-btn" id="wrongBtn">📕 错题本 <span class="cnt" id="wrongCnt">0</span></button>
+  </div>
+
+  <div class="q-card" data-a="150" data-show="150" data-t="拆数相消" data-ex="45×2.08＝45×2＋45×0.08＝90＋3.6；1.5×37.6＝1.5×(40－2.4)＝60－3.6。两式相加，＋3.6 与 －3.6 正好抵消，得 90＋60＝150。">
+    <div class="q-head"><span class="q-tag">第 1 题</span><span class="q-type">✏️ 计算 · 拆数相消</span></div>
+    <div class="q-stem">45×2.08＋1.5×37.6</div>
+    <div class="answer-row"><input type="text" inputmode="text" placeholder="填计算结果" autocomplete="off"><button class="check">确认</button></div>
+    <div class="fb"></div>
+  </div>
+  <div class="q-card" data-a="120" data-show="120" data-t="积不变规律" data-ex="48＝1.2×40，所以 48×1.08＝1.2×(40×1.08)＝1.2×43.2。原式＝1.2×43.2＋1.2×56.8＝1.2×(43.2＋56.8)＝1.2×100＝120。">
+    <div class="q-head"><span class="q-tag">第 2 题</span><span class="q-type">✏️ 计算 · 积不变规律</span></div>
+    <div class="q-stem">48×1.08＋1.2×56.8</div>
+    <div class="answer-row"><input type="text" inputmode="text" placeholder="填计算结果" autocomplete="off"><button class="check">确认</button></div>
+    <div class="fb"></div>
+  </div>
+  <div class="q-card" data-a="18" data-show="18" data-t="积不变规律" data-ex="1.8×73.6＝72×1.84（把 1.8 扩大 40 倍、73.6 缩小 40 倍，积不变）。原式＝72×(2.09－1.84)＝72×0.25＝18。">
+    <div class="q-head"><span class="q-tag">第 3 题</span><span class="q-type">✏️ 计算 · 积不变规律</span></div>
+    <div class="q-stem">72×2.09－1.8×73.6</div>
+    <div class="answer-row"><input type="text" inputmode="text" placeholder="填计算结果" autocomplete="off"><button class="check">确认</button></div>
+    <div class="fb"></div>
+  </div>
+  <div class="q-card" data-a="6" data-show="6" data-t="凑整交换" data-ex="6.73＋3.27＝10，2.125＋1.875＝4，10－4＝6。">
+    <div class="q-head"><span class="q-tag">第 4 题</span><span class="q-type">✏️ 计算 · 凑整交换</span></div>
+    <div class="q-stem">6.73－2.125＋（3.27－1.875）</div>
+    <div class="answer-row"><input type="text" inputmode="text" placeholder="填计算结果" autocomplete="off"><button class="check">确认</button></div>
+    <div class="fb"></div>
+  </div>
+  <div class="q-card" data-a="11000" data-show="11000" data-t="拆分凑整" data-ex="88＝8×11，125×8＝1000，1000×11＝11000。">
+    <div class="q-head"><span class="q-tag">第 5 题</span><span class="q-type">✏️ 计算 · 拆分凑整</span></div>
+    <div class="q-stem">125×88</div>
+    <div class="answer-row"><input type="text" inputmode="text" placeholder="填计算结果" autocomplete="off"><button class="check">确认</button></div>
+    <div class="fb"></div>
+  </div>
+  <div class="q-card" data-a="3600" data-show="3600" data-t="提公因数" data-ex="36×(99＋1)＝36×100＝3600。">
+    <div class="q-head"><span class="q-tag">第 6 题</span><span class="q-type">✏️ 计算 · 提公因数</span></div>
+    <div class="q-stem">99×36＋36</div>
+    <div class="answer-row"><input type="text" inputmode="text" placeholder="填计算结果" autocomplete="off"><button class="check">确认</button></div>
+    <div class="fb"></div>
+  </div>
+  <div class="q-card" data-a="78" data-show="78" data-t="除法性质" data-ex="7800÷(25×4)＝7800÷100＝78。">
+    <div class="q-head"><span class="q-tag">第 7 题</span><span class="q-type">✏️ 计算 · 除法性质</span></div>
+    <div class="q-stem">7800÷25÷4</div>
+    <div class="answer-row"><input type="text" inputmode="text" placeholder="填计算结果" autocomplete="off"><button class="check">确认</button></div>
+    <div class="fb"></div>
+  </div>
+  <div class="q-card" data-a="4590" data-show="4590" data-t="分配律" data-ex="45×(100＋2)＝4500＋90＝4590。">
+    <div class="q-head"><span class="q-tag">第 8 题</span><span class="q-type">✏️ 计算 · 分配律</span></div>
+    <div class="q-stem">45×102</div>
+    <div class="answer-row"><input type="text" inputmode="text" placeholder="填计算结果" autocomplete="off"><button class="check">确认</button></div>
+    <div class="fb"></div>
+  </div>
+  <div class="q-card" data-a="10" data-show="10" data-t="拆分凑整" data-ex="3.2＝0.4×8，2.5×0.4＝1、1.25×8＝10，1×10＝10。">
+    <div class="q-head"><span class="q-tag">第 9 题</span><span class="q-type">✏️ 计算 · 拆分凑整</span></div>
+    <div class="q-stem">2.5×3.2×1.25</div>
+    <div class="answer-row"><input type="text" inputmode="text" placeholder="填计算结果" autocomplete="off"><button class="check">确认</button></div>
+    <div class="fb"></div>
+  </div>
+  <div class="q-card" data-a="1000000" data-show="1000000" data-t="凑整巧算" data-ex="999×999＝999×(1000－1)＝999000－999＝998001，再加 1999 得 1000000。也可写成 1000＋999＋999×999＝1000＋999×1000。">
+    <div class="q-head"><span class="q-tag">第 10 题</span><span class="q-type">✏️ 计算 · 凑整巧算</span></div>
+    <div class="q-stem">1999＋999×999</div>
+    <div class="answer-row"><input type="text" inputmode="text" placeholder="填计算结果" autocomplete="off"><button class="check">确认</button></div>
+    <div class="fb"></div>
   </div>
 
   <div class="btn-row">
     <a class="link-btn" href="index.html">🎬 返回课程</a>
   </div>
+  <div class="src-note">题目选自《豆豆教练四阶数学思维课配套练习题》计算专题 · 第 1 讲 简便运算（上）· 基础篇与提高篇</div>
   <footer>© 2026 <span class="coach-tip" tabindex="0">两英豆豆教练<span class="tip">微信号 ddtt0754</span></span></footer>
 </div>
+
+<!-- 错题本弹窗 -->
+<div class="wrong-mask" id="wrongMask">
+  <div class="wrong-box">
+    <div class="wrong-head"><span>📕 错题本</span><button class="wrong-close" id="wrongClose">✕</button></div>
+    <div class="wrong-body" id="wrongBody">
+      <div id="printArea"><div id="wrongList"></div></div>
+    </div>
+    <div class="wrong-actions">
+      <button class="act-btn act-print" id="btnPrint">🖨️ 打印错题</button>
+      <button class="act-btn act-clear" id="btnClear">🗑 清空错题</button>
+    </div>
+  </div>
+</div>
+
+<script>
+var CARDS = document.querySelectorAll('.q-card');
+var done = 0, wrongs = [];
+var sec = 0, timerId = null;
+
+/* 计时（正计时） */
+function tick(){ sec++; document.getElementById('timerNum').textContent = fmt(sec); }
+function fmt(s){ return String(Math.floor(s/60)).padStart(2,'0') + ':' + String(s%60).padStart(2,'0'); }
+
+function refresh(){
+  document.getElementById('progTxt').textContent = done + ' / ' + CARDS.length;
+  document.getElementById('progBar').style.width = (done / CARDS.length * 100) + '%';
+  document.getElementById('wrongCnt').textContent = wrongs.length;
+}
+
+/* 答案归一化：支持整数、小数、分数 a/b（可约分）、带分数 a又b/c 或 a b/c */
+function toNum(s){
+  s = String(s).replace(/[\s,，]/g,'').replace(/／/g,'/').replace(/又/g,'+').replace(/[\u2212\u2013\u2014]/g,'-');
+  if(!s) return NaN;
+  var m = s.match(/^(-?\d+(?:\.\d+)?)\+(-?\d+(?:\.\d+)?)\/(-?\d+(?:\.\d+)?)$/);
+  if(m){ var w=parseFloat(m[1]), n=parseFloat(m[2]), d0=parseFloat(m[3]); return d0 ? w + n/d0 : NaN; }
+  m = s.match(/^(-?\d+(?:\.\d+)?)\/(-?\d+(?:\.\d+)?)$/);
+  if(m){ var d1=parseFloat(m[2]); return d1 ? parseFloat(m[1])/d1 : NaN; }
+  if(/^-?\d+(\.\d+)?$/.test(s)) return parseFloat(s);
+  return NaN;
+}
+
+function normTxt(x){ return String(x).replace(/\s/g,'')
+  .replace(/：/g,':').replace(/／/g,'/').replace(/＞/g,'>').replace(/＜/g,'<')
+  .replace(/×/g,'*').replace(/（/g,'(').replace(/）/g,')'); }
+function sameAns(ua, key){
+  if(normTxt(ua) === normTxt(key)) return true;
+  var a = toNum(ua), b = toNum(key);
+  if(isNaN(a) || isNaN(b)) return false;
+  return Math.abs(a - b) < 1e-9;
+}
+
+/* 错题本渲染 */
+function renderWrong(){
+  var el = document.getElementById('wrongList');
+  if(wrongs.length === 0){
+    el.innerHTML = '<div class="wrong-empty">🎉 暂无错题<br>继续保持！</div>';
+    return;
+  }
+  el.innerHTML = '<div style="font-size:13px;font-weight:700;color:#b45309;margin-bottom:4px">共 ' + wrongs.length + ' 道错题</div>' +
+    wrongs.map(function(w){
+      return '<div class="w-item">'+
+        '<span class="w-no">第 ' + w.no + ' 题</span>'+
+        '<div class="w-stem">' + w.stem + '</div>'+
+        '<div class="w-line"><b>我的答案：</b><span class="w-ua">' + (w.ua||'未作答') + '</span></div>'+
+        '<div class="w-line"><b>正确答案：</b><span class="w-ans">' + w.ans + '</span></div>'+
+        '<div class="w-ex">💡 ' + w.ex + '</div>'+
+      '</div>';
+    }).join('');
+}
+
+function submitCard(card, ua){
+  var fb = card.querySelector('.fb');
+  if (card.dataset.done) return;
+  if (ua === '') { fb.className = 'fb no'; fb.innerHTML = '⚠️ 请先作答再确认'; return; }
+  var ok = sameAns(ua, card.dataset.a);
+  card.dataset.done = '1';
+  var btn = card.querySelector('.check');
+  if (btn) { btn.textContent = ok ? '✓ 正确' : '已判定'; btn.style.opacity = .6; btn.disabled = true; }
+  card.querySelectorAll('.cmp-opt').forEach(function(b){
+    b.disabled = true;
+    if (b.dataset.v === card.dataset.a) b.classList.add('right');
+  });
+  fb.className = ok ? 'fb ok' : 'fb no';
+  if(ok){
+    fb.innerHTML = '🎉 回答正确！<span class="ex">💡 ' + card.dataset.ex + '</span>';
+  }else{
+    fb.innerHTML = '❌ 回答错误，正确答案是 <span class="ans">' + card.dataset.show + '</span><span class="ex">💡 ' + card.dataset.ex + '</span>';
+    wrongs.push({ no: Array.prototype.indexOf.call(CARDS, card) + 1, stem: card.querySelector('.q-stem').innerHTML, ua: ua, ans: card.dataset.show, ex: card.dataset.ex });
+    renderWrong();
+  }
+  done++;
+  if(!timerId) timerId = setInterval(tick, 1000);
+  refresh();
+}
+
+CARDS.forEach(function(card){
+  var input = card.querySelector('input');
+  var btn = card.querySelector('.check');
+  if (input) {
+    input.addEventListener('keydown', function(e){ if (e.key === 'Enter' && btn) btn.click(); });
+  }
+  if (btn) btn.addEventListener('click', function(){
+    if (card.dataset.done) { if (input) input.focus(); return; }
+    submitCard(card, input.value.trim());
+  });
+  card.querySelectorAll('.cmp-opt').forEach(function(b){
+    b.addEventListener('click', function(){ submitCard(card, b.dataset.v); });
+  });
+});
+
+/* 错题本交互 */
+var mask = document.getElementById('wrongMask');
+document.getElementById('wrongBtn').addEventListener('click', function(){ renderWrong(); mask.classList.add('open'); });
+document.getElementById('wrongClose').addEventListener('click', function(){ mask.classList.remove('open'); });
+mask.addEventListener('click', function(e){ if(e.target === mask) mask.classList.remove('open'); });
+document.getElementById('btnPrint').addEventListener('click', function(){
+  if(wrongs.length === 0){ alert('暂无错题可打印'); return; }
+  var d = new Date();
+  var timeTxt = document.getElementById('timerNum').textContent;
+  var head = '<div class="print-head"><h2>计算专题 · 简便运算（培优） · 错题本</h2>' +
+    '<p>共 ' + wrongs.length + ' 道错题（重做练习版）　·　练习用时 ' + timeTxt + '</p>' +
+    '<p>打印时间：' + d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0') +
+    ' ' + String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0') + '</p></div>';
+  var items = wrongs.map(function(w){
+    return '<div class="print-item">' +
+      '<div class="print-no">第 ' + w.no + ' 题</div>' +
+      '<div class="print-stem">' + w.stem + '</div>' +
+      '<div class="print-blank">答案：</div>' +
+    '</div>';
+  }).join('');
+  document.getElementById('printHost').innerHTML = head + items;
+  window.print();
+});
+document.getElementById('btnClear').addEventListener('click', function(){
+  if(wrongs.length === 0) return;
+  if(confirm('确定清空错题本吗？')){ wrongs = []; renderWrong(); refresh(); }
+});
+
+refresh();
+</script>
+<div id="printHost"></div>
 </body>
 </html>
