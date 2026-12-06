@@ -1,0 +1,1500 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>八上因式分解 · 方法全景与5★挑战</title>
+<style>
+  :root{
+    --bg:#f4f5f0;
+    --card:#ffffff;
+    --ink:#17251f;
+    --muted:#67746b;
+    --line:#e1e6dd;
+    --accent:#1f6f54;
+    --accent-dark:#15503d;
+    --gold:#b9852c;
+    --gold-soft:#f7efdc;
+    --good:#1d7a4d;
+    --good-bg:#eaf6ef;
+    --warn:#a77622;
+    --warn-bg:#fbf3e2;
+    --bad:#b8433a;
+    --bad-bg:#fcecea;
+    --shadow:0 14px 40px rgba(23,37,31,.07);
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:
+      radial-gradient(900px 420px at 10% -8%, #e8f0e5 0%, rgba(232,240,229,0) 62%),
+      radial-gradient(760px 380px at 94% 2%, #f6eeda 0%, rgba(246,238,218,0) 60%),
+      var(--bg);
+    color:var(--ink);
+    font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC","Hiragino Sans GB",system-ui,-apple-system,sans-serif;
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+  }
+  button{font-family:inherit}
+  .topbar{
+    position:sticky;top:0;z-index:50;
+    background:rgba(255,255,255,.88);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid rgba(225,230,221,.95);
+  }
+  .topbar-inner{
+    max-width:960px;margin:0 auto;padding:11px 22px;
+    display:flex;align-items:center;gap:16px;
+  }
+  .brand{font-weight:700;font-size:14.5px;white-space:nowrap;letter-spacing:.01em}
+  .brand em{font-style:normal;color:var(--gold);letter-spacing:1px;margin-left:5px}
+  .top-progress{flex:1;display:flex;align-items:center;gap:10px;min-width:0}
+  .top-progress span{font-size:12px;color:var(--muted);white-space:nowrap}
+  .mini-track{height:6px;background:#e9ede5;border-radius:999px;flex:1;overflow:hidden;min-width:40px}
+  .mini-track i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),#4b9b78);border-radius:999px;transition:width .25s ease}
+  .timer-box{display:flex;align-items:center;gap:8px;padding:5px 6px 5px 12px;border:1px solid var(--line);border-radius:12px;background:#fbfcf8}
+  .timer{font-variant-numeric:tabular-nums;font-weight:700;font-size:16.5px;letter-spacing:.04em;color:var(--accent-dark);min-width:64px;text-align:center}
+  .timer-box.danger{border-color:#e9b7b2;background:#fdf2f0}
+  .timer-box.danger .timer{color:var(--bad)}
+  .timer-btn{
+    border:0;border-radius:8px;background:var(--accent);color:#fff;
+    font-size:12px;font-weight:600;padding:7px 10px;cursor:pointer;transition:.18s;
+  }
+  .timer-btn:hover{background:var(--accent-dark)}
+  .timer-btn:disabled{opacity:.55;cursor:default}
+  main{max-width:960px;margin:0 auto;padding:28px 22px 0}
+  .hero{
+    background:linear-gradient(140deg,#fffef9 0%,#ffffff 52%,#f4f8f1 100%);
+    border:1px solid var(--line);
+    border-radius:26px;
+    padding:36px 40px 30px;
+    box-shadow:var(--shadow);
+    position:relative;overflow:hidden;
+  }
+  .hero::after{
+    content:"★";position:absolute;right:-10px;bottom:-64px;font-size:230px;line-height:1;
+    color:rgba(185,133,44,.06);pointer-events:none;
+  }
+  .eyebrow{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:15px}
+  .star-badge{
+    display:inline-flex;align-items:center;gap:7px;
+    background:var(--gold-soft);color:#8c641e;border:1px solid #ecd9b0;
+    font-size:12px;font-weight:700;letter-spacing:.05em;
+    border-radius:999px;padding:5px 12px;
+  }
+  .star-badge b{letter-spacing:2px;font-size:11.5px}
+  .chip{
+    display:inline-flex;align-items:center;gap:6px;
+    border:1px solid var(--line);background:#fbfcf8;color:var(--muted);
+    border-radius:999px;padding:5px 12px;font-size:12.5px;
+  }
+  h1{font-size:clamp(26px,4.2vw,38px);line-height:1.25;margin:0 0 10px;letter-spacing:-.02em}
+  .hero p.lead{margin:0;color:var(--muted);font-size:14.5px;max-width:680px}
+  .hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:26px}
+  .stat{background:rgba(250,251,247,.9);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+  .stat strong{display:block;font-size:20px;line-height:1.25;letter-spacing:-.01em}
+  .stat span{font-size:12px;color:var(--muted)}
+  .note{margin-top:15px;font-size:12.3px;color:var(--muted);border-left:3px solid #d9c08b;padding-left:11px;line-height:1.75}
+  .section-head{display:flex;align-items:baseline;gap:12px;margin:34px 2px 14px}
+  .section-head h2{font-size:18px;margin:0;letter-spacing:-.01em}
+  .section-head span{font-size:12.5px;color:var(--muted)}
+
+  /* 思维导图 */
+  .mindmap{
+    margin-top:26px;background:linear-gradient(160deg,#fffef9 0%,#fbfdf9 100%);
+    border:1px solid var(--line);border-radius:26px;padding:26px 26px 24px;box-shadow:0 9px 28px rgba(23,37,31,.045);
+  }
+  .map-head{text-align:center;margin-bottom:16px}
+  .map-kicker{font-size:11.5px;letter-spacing:.16em;color:var(--gold);font-weight:700;text-transform:uppercase}
+  .map-head h2{margin:5px 0 4px;font-size:22px;letter-spacing:-.02em}
+  .map-head p{margin:0;font-size:12.8px;color:var(--muted)}
+  .map-def{margin-top:7px !important;font-size:11.8px !important;color:#7c887f !important;background:#f7faf5;border:1px solid #e8eee4;border-radius:8px;padding:5px 10px;display:inline-block}
+  .map-root-wrap{display:flex;flex-direction:column;align-items:center}
+  .map-root{
+    background:linear-gradient(135deg,var(--accent),#2d8767);color:#fff;
+    border-radius:18px;padding:13px 30px;text-align:center;box-shadow:0 10px 24px rgba(31,111,84,.18);
+    position:relative;z-index:2;
+  }
+  .map-root b{display:block;font-size:19px;letter-spacing:.06em}
+  .map-root span{display:block;font-size:11.5px;opacity:.82;margin-top:1px;letter-spacing:.08em}
+  .map-stem{width:2px;height:22px;background:#cfdcd2}
+  .map-bar{width:86%;height:2px;background:#cfdcd2;border-radius:2px}
+  .map-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;width:100%;margin-top:18px;align-items:start}
+  .map-card{
+    background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 14px 12px;
+    position:relative;display:flex;flex-direction:column;gap:9px;
+  }
+  .map-card::before{content:"";position:absolute;top:-19px;left:50%;width:2px;height:18px;background:#cfdcd2}
+  .map-card h3{margin:0;font-size:13.5px;letter-spacing:.02em;display:flex;align-items:center;gap:7px}
+  .map-card h3::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--mc,var(--accent))}
+  .map-card .hint{font-size:11.5px;color:var(--muted);margin:-3px 0 0;line-height:1.6}
+  .map-list{display:flex;flex-direction:column;gap:6px;margin:0;padding:0;list-style:none}
+  .map-method{
+    display:flex;align-items:flex-start;gap:7px;text-decoration:none;color:#33443a;
+    font-size:12.4px;line-height:1.55;padding:6px 7px;border-radius:8px;transition:.15s;
+  }
+  .map-method:hover{background:#f3f8f4;color:var(--accent-dark)}
+  .map-method b{
+    flex:0 0 auto;font-size:10.5px;color:var(--mc,var(--accent));background:#f4f7f2;
+    border-radius:5px;padding:1px 4px;margin-top:2px;font-variant-numeric:tabular-nums;
+  }
+  .map-method span{display:block}
+  .map-method small{display:block;color:var(--muted);font-size:11px;margin-top:1px;line-height:1.5}
+  .map-plain{font-size:12px;line-height:1.75;color:#43544a;margin:0;padding-left:2px}
+  .map-plain b{color:var(--accent-dark)}
+  .map-flow{display:flex;flex-wrap:wrap;gap:5px;margin-top:1px}
+  .map-flow span{font-size:11px;color:#4f5f55;background:#f4f7f2;border:1px solid #e8ede4;border-radius:999px;padding:3px 8px}
+  .map-arrow{color:#b8c6bc;font-size:10px;align-self:center}
+  .flow-list{display:flex;flex-direction:column;gap:5px}
+  .flow-list div{display:flex;align-items:flex-start;gap:7px;font-size:11.5px;line-height:1.55}
+  .flow-list b{flex:0 0 auto;background:var(--mc,var(--accent));color:#fff;border-radius:5px;padding:1px 6px;font-size:10.5px;font-weight:600;margin-top:1px;white-space:nowrap}
+  .flow-list span{color:#4f5f55}
+  .map-foot{margin-top:6px;padding-top:8px;border-top:1px dashed #e8ede4;font-size:10.5px;color:#98a49b;line-height:1.5}
+
+  /* 答题卡 */
+  .sheet-wrap{
+    margin-top:18px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px 16px;
+    display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  }
+  .sheet-title{font-size:12.5px;color:var(--muted);white-space:nowrap}
+  .sheet-title b{color:var(--ink)}
+  .sheet{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px;flex:1;min-width:260px}
+  .sheet button{
+    border:1px solid var(--line);background:#fbfcf9;color:#5e6c62;border-radius:6px;
+    font-size:10.5px;font-weight:600;padding:4px 0;cursor:pointer;font-variant-numeric:tabular-nums;
+    transition:.14s;
+  }
+  .sheet button:hover{border-color:#b7cbbf;background:#f4f9f5;color:var(--accent-dark)}
+  .sheet button.done{background:var(--accent);border-color:var(--accent);color:#fff}
+  .sheet button.ok{background:var(--good-bg);border-color:#9dceb1;color:var(--good)}
+  .sheet button.ng{background:var(--bad-bg);border-color:#e5b0aa;color:var(--bad)}
+
+  /* 题目 */
+  .method-section{margin-top:36px;scroll-margin-top:82px}
+  .method-head{
+    display:flex;align-items:flex-start;gap:14px;padding:0 2px 12px;border-bottom:1px solid #d8e1d7;margin-bottom:14px;
+    scroll-margin-top:82px;
+  }
+  .method-no{
+    flex:0 0 auto;font-family:Georgia,"Times New Roman",serif;font-size:30px;line-height:1;
+    color:var(--mc,var(--accent));opacity:.75;padding-top:3px;min-width:42px;
+  }
+  .method-title{flex:1;min-width:0}
+  .method-title h2{margin:0;font-size:19px;letter-spacing:-.01em}
+  .method-title p{margin:3px 0 0;font-size:12.5px;color:var(--muted);line-height:1.65}
+  .method-count{
+    flex:0 0 auto;font-size:11.5px;color:var(--mc,var(--accent));background:#f5f8f3;
+    border:1px solid #e6ece2;border-radius:999px;padding:4px 10px;margin-top:4px;white-space:nowrap;
+  }
+  .q-card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:23px 26px 20px;margin-bottom:14px;box-shadow:0 7px 24px rgba(23,37,31,.04);
+    scroll-margin-top:82px;transition:border-color .2s,box-shadow .2s;
+  }
+  .q-card.focus{border-color:#bcd3c5}
+  .q-head{display:flex;gap:14px;align-items:flex-start}
+  .q-num{
+    flex:0 0 auto;font-family:Georgia,"Times New Roman",serif;font-size:28px;line-height:1;
+    color:#c8d0c4;padding-top:2px;min-width:38px;
+  }
+  .q-main{flex:1;min-width:0}
+  .q-tags{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:8px}
+  .tag{font-size:11px;padding:3px 8px;border-radius:999px;background:#f2f5ef;color:#5d6b61;border:1px solid #e6ebe2}
+  .tag.star{background:var(--gold-soft);color:#8c641e;border-color:#ecd9b0;letter-spacing:1px;font-weight:600}
+  .q-title{font-size:16px;line-height:1.85;margin:0;font-weight:600;overflow-wrap:anywhere}
+  .math{font-family:"Cambria Math","Times New Roman",Georgia,serif;font-size:1.06em;letter-spacing:.01em}
+  sup{font-size:.68em;line-height:0}
+  .options{display:grid;gap:8px;margin-top:16px}
+  .option{
+    display:flex;align-items:flex-start;gap:11px;border:1px solid var(--line);border-radius:11px;
+    padding:10px 13px;cursor:pointer;background:#fff;transition:.15s;position:relative;
+  }
+  .option:hover{border-color:#b8ccbe;background:#fbfdf9}
+  .option input{position:absolute;opacity:0;pointer-events:none}
+  .opt-label{
+    flex:0 0 auto;width:25px;height:25px;border-radius:7px;background:#f1f4ee;color:#66736a;
+    display:grid;place-items:center;font-size:12px;font-weight:700;margin-top:1px;transition:.15s;
+  }
+  .opt-text{font-size:14.5px;line-height:1.75;padding-top:1px;overflow-wrap:anywhere}
+  .option.selected{border-color:var(--accent);background:#f4faf6;box-shadow:0 0 0 1px rgba(31,111,84,.11) inset}
+  .option.selected .opt-label{background:var(--accent);color:#fff}
+  .option.correct{border-color:#8dc3a5;background:var(--good-bg)}
+  .option.correct .opt-label{background:var(--good);color:#fff}
+  .option.wrong{border-color:#e2a9a3;background:var(--bad-bg)}
+  .option.wrong .opt-label{background:var(--bad);color:#fff}
+  .option.disabled{cursor:default}
+  .option.disabled:hover{border-color:var(--line);background:#fff}
+  .option.correct.disabled:hover{border-color:#8dc3a5;background:var(--good-bg)}
+  .option.wrong.disabled:hover{border-color:#e2a9a3;background:var(--bad-bg)}
+  details.solution{margin-top:16px;border-top:1px dashed #dfe5da;padding-top:13px}
+  details.solution summary{
+    list-style:none;cursor:pointer;font-size:12.5px;font-weight:700;color:var(--accent-dark);
+    display:flex;align-items:center;gap:7px;letter-spacing:.03em;
+  }
+  details.solution summary::-webkit-details-marker{display:none}
+  details.solution summary::before{content:"▸";color:var(--gold);font-size:11px}
+  details.solution[open] summary::before{content:"▾"}
+  .solution-body{margin-top:10px}
+  .answer-line{font-size:13.5px;margin:0 0 10px;color:var(--muted)}
+  .answer-line strong{color:var(--ink);font-size:14.5px}
+  .step{background:#fafbf7;border:1px solid #edf1e8;border-radius:10px;padding:9px 12px;margin:7px 0}
+  .step b{display:block;font-size:12px;color:var(--accent-dark);margin-bottom:2px}
+  .step p{margin:0;font-size:13.5px;line-height:1.75;color:#35443b}
+
+  /* 报告 */
+  .report{
+    background:linear-gradient(160deg,#ffffff 0%,#fbfdf9 100%);
+    border:1px solid #d9e4d9;border-radius:24px;padding:28px 30px 24px;
+    box-shadow:var(--shadow);margin:30px 0 20px;scroll-margin-top:84px;
+  }
+  .report-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;flex-wrap:wrap}
+  .report-head h2{margin:0 0 4px;font-size:21px;letter-spacing:-.01em}
+  .report-head p{margin:0;color:var(--muted);font-size:12.5px}
+  .report-badge{font-size:12px;padding:5px 11px;border-radius:999px;background:var(--good-bg);color:var(--good);font-weight:700;border:1px solid #cfe6d8}
+  .score-row{display:flex;align-items:center;gap:26px;margin:22px 0 20px;flex-wrap:wrap}
+  .score-ring{width:132px;height:132px;border-radius:50%;display:grid;place-items:center;position:relative;flex:0 0 auto;background:conic-gradient(var(--accent) 0deg,#e9ece6 0deg)}
+  .score-ring::before{content:"";position:absolute;inset:10px;background:#fff;border-radius:50%;box-shadow:0 2px 12px rgba(23,37,31,.05) inset}
+  .score-inner{position:relative;z-index:1;text-align:center;line-height:1.1}
+  .score-inner strong{font-size:34px;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+  .score-inner span{font-size:12.5px;color:var(--muted);display:block;margin-top:2px}
+  .score-meta{flex:1;min-width:250px}
+  .score-line{font-size:14.5px;margin:0 0 11px}
+  .score-line b{font-size:18px;color:var(--accent-dark)}
+  .stat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+  .stat-cell{background:#f7faf5;border:1px solid #e8eee4;border-radius:10px;padding:8px 10px}
+  .stat-cell span{display:block;font-size:11px;color:var(--muted)}
+  .stat-cell strong{font-size:14px;font-variant-numeric:tabular-nums}
+  .report-block{margin-top:21px}
+  .report-block h3{font-size:14.5px;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+  .report-block h3::before{content:"";width:4px;height:15px;border-radius:3px;background:var(--gold)}
+  .method-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .mstat{background:#fff;border:1px solid var(--line);border-radius:11px;padding:10px 12px}
+  .mstat-top{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:7px}
+  .mstat-name{font-size:12.5px;font-weight:600}
+  .mstat-score{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .bar{height:7px;background:#edf1e9;border-radius:999px;overflow:hidden}
+  .bar i{display:block;height:100%;border-radius:999px;transition:width .5s ease}
+  .mstat-foot{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
+  .mstat-foot small{font-size:10.5px;color:var(--muted)}
+  .pill{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;font-weight:600;white-space:nowrap}
+  .pill.good{background:var(--good-bg);color:var(--good)}
+  .pill.warn{background:var(--warn-bg);color:var(--warn)}
+  .pill.bad{background:var(--bad-bg);color:var(--bad)}
+  .wrong-list{display:grid;gap:8px}
+  .wrong-item{background:#fff;border:1px solid var(--line);border-radius:11px;padding:11px 13px}
+  .wrong-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+  .wrong-num{font-weight:700;font-size:13px}
+  .wrong-method{font-size:11px;color:var(--muted)}
+  .wrong-item p{margin:3px 0 0;font-size:12.8px;line-height:1.7;color:#7d4b45}
+  .wrong-item p b{color:#5d302b}
+  .all-right{background:var(--good-bg);border:1px solid #cfe6d8;border-radius:11px;padding:13px 15px;font-size:13px;color:#2f6650}
+  .advice{background:#fbf7ec;border:1px solid #ecdfc2;border-radius:13px;padding:14px 16px;margin-top:20px}
+  .advice h3{margin:0 0 6px;font-size:14px;color:#7c5a1d}
+  .advice ul{margin:0;padding-left:18px}
+  .advice li{font-size:12.8px;color:#5e5138;margin:4px 0;line-height:1.75}
+  .report-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px}
+  .btn{border-radius:10px;padding:9px 16px;font-size:13px;font-weight:600;cursor:pointer;border:1px solid transparent;transition:.16s}
+  .btn-primary{background:var(--accent);color:#fff}
+  .btn-primary:hover{background:var(--accent-dark)}
+  .btn-ghost{background:#fff;border-color:var(--line);color:#435249}
+  .btn-ghost:hover{border-color:#b9cbbf;background:#fafcf8}
+  .fineprint{font-size:11px;color:#8a958d;margin-top:14px;line-height:1.7}
+
+  /* 底栏 */
+  .actionbar{position:fixed;left:0;right:0;bottom:0;z-index:55;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:10px 22px}
+  .action-inner{max-width:960px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .action-status{font-size:12.8px;color:var(--muted)}
+  .action-status b{color:var(--ink)}
+  .submit-btn{border:0;border-radius:12px;background:var(--accent);color:#fff;padding:11px 28px;font-size:14.5px;font-weight:700;letter-spacing:.02em;cursor:pointer;box-shadow:0 8px 20px rgba(31,111,84,.22);transition:.18s}
+  .submit-btn:hover{background:var(--accent-dark);transform:translateY(-1px)}
+  .submit-btn:disabled{background:#9fb3a8;box-shadow:none;cursor:default;transform:none}
+  .bottom-space{height:90px}
+  .hidden{display:none !important}
+  .modal{position:fixed;inset:0;z-index:90;background:rgba(17,29,23,.42);display:grid;place-items:center;padding:22px}
+  .modal-card{background:#fff;border-radius:18px;padding:25px 25px 21px;max-width:390px;width:100%;box-shadow:0 24px 70px rgba(0,0,0,.2)}
+  .modal-card h3{margin:0 0 7px;font-size:17.5px}
+  .modal-card p{margin:0 0 18px;color:var(--muted);font-size:13px;line-height:1.75}
+  .modal-actions{display:flex;gap:9px;justify-content:flex-end;flex-wrap:wrap}
+  .toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%) translateY(8px);background:#1d2b24;color:#fff;font-size:12.5px;padding:8px 15px;border-radius:999px;opacity:0;pointer-events:none;transition:.22s;z-index:80;max-width:90vw}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  @media (max-width:900px){
+    .map-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .map-card:nth-child(n+3)::before{display:none}
+    .map-bar{display:none}
+    .method-stats{grid-template-columns:1fr}
+  }
+  @media (max-width:640px){
+    .topbar-inner{padding:9px 14px;gap:9px}
+    .brand{font-size:13px}
+    .brand em{display:none}
+    .top-progress span{display:none}
+    main{padding:16px 14px 0}
+    .hero{padding:24px 20px 22px;border-radius:20px}
+    .hero-stats{grid-template-columns:repeat(2,1fr)}
+    .mindmap{padding:20px 15px 18px;border-radius:20px}
+    .map-grid{grid-template-columns:1fr;gap:9px}
+    .map-card::before{display:none}
+    .map-root{padding:11px 24px}
+    .map-root b{font-size:17px}
+    .sheet{grid-template-columns:repeat(8,minmax(0,1fr))}
+    .q-card{padding:18px 16px 16px;border-radius:15px}
+    .q-head{gap:8px}
+    .q-num{font-size:23px;min-width:30px}
+    .q-title{font-size:15px}
+    .option{padding:9px 11px}
+    .opt-text{font-size:14px}
+    .method-head{gap:9px}
+    .method-no{font-size:25px;min-width:34px}
+    .method-title h2{font-size:17px}
+    .method-count{display:none}
+    .report{padding:21px 17px;border-radius:18px}
+    .score-row{gap:16px}
+    .score-ring{width:112px;height:112px}
+    .score-inner strong{font-size:29px}
+    .stat-grid{grid-template-columns:repeat(2,1fr)}
+    .actionbar{padding:8px 14px}
+    .action-status{font-size:12px}
+    .submit-btn{padding:10px 18px;font-size:13.5px}
+  }
+  @media print{
+    body{background:#fff}
+    .topbar,.actionbar,.bt-home,.report-actions,.toast,.modal,.sheet-wrap{display:none !important}
+    main{max-width:none;padding:0}
+    .hero,.mindmap,.report,.q-card{box-shadow:none;break-inside:avoid}
+    .hero{border-radius:0;border:0;border-bottom:2px solid #222;padding:0 0 16px}
+    .mindmap{break-after:page}
+    .q-card{margin-bottom:12px}
+    .bottom-space{height:0}
+    details.solution{display:block}
+  }
+  /* 页底返回主页（参照 7a-topic5.html） */
+  .bt-home{display:block;width:fit-content;margin:22px auto 6px;padding:11px 26px;background:linear-gradient(135deg,#35d29a,#2f9df0);color:#fff;border:none;border-radius:999px;font-size:14px;font-weight:600;cursor:pointer;text-decoration:none;box-shadow:0 4px 14px rgba(47,157,240,.22);transition:transform .15s}
+  .bt-home:hover{transform:translateY(-1px)}
+  .bt-home:active{transform:scale(.97)}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">因式分解 · 方法全景 <em>5★</em></div>
+    <div class="top-progress">
+      <span id="progressText">已答 0 / 24</span>
+      <div class="mini-track"><i id="miniBar"></i></div>
+    </div>
+    <div class="timer-box" id="timerBox">
+      <span class="timer" id="timer" aria-live="polite">60:00</span>
+      <button class="timer-btn" id="timerBtn" type="button">开始</button>
+    </div>
+  </div>
+</div>
+
+<main>
+  <section class="hero">
+    <div class="eyebrow">
+      <span class="star-badge"><b>★★★★★</b> 选编者难度标注</span>
+      <span class="chip">八年级上册 · 第17章</span>
+      <span class="chip">8 类方法 · 24 题</span>
+    </div>
+    <h1>因式分解 · 方法全景与 5★挑战</h1>
+    <p class="lead">先用一张思维导图梳理八上因式分解的完整方法体系，再按每个方法完成 3 道压轴级题目。做完提交，报告会告诉你哪一类方法真正掌握了。</p>
+    <div class="hero-stats">
+      <div class="stat"><strong>8</strong><span>方法 / 策略</span></div>
+      <div class="stat"><strong>24</strong><span>题目（每法 3 题）</span></div>
+      <div class="stat"><strong>120</strong><span>满分（每题 5 分）</span></div>
+      <div class="stat"><strong>60:00</strong><span>建议用时</span></div>
+    </div>
+    <div class="note">“5★”是选编者按初中培优 / 压轴题标准给出的难度标注，不是题库原始星级。24 道题的核心恒等式与主要干扰项均已做数值抽样验算。</div>
+  </section>
+
+  <section class="mindmap" id="mindmap">
+    <div class="map-head">
+      <div class="map-kicker">MIND MAP</div>
+      <h2>八上因式分解 · 方法全景</h2>
+      <p>先认方法，再做题：点击任一方法可直接跳到对应题组</p>
+      <p class="map-def">定义：把一个多项式化成几个整式的积；结果必须是积的形式，且每个因式都不能再分解。</p>
+    </div>
+    <div class="map-root-wrap">
+      <div class="map-root"><b>因式分解</b><span>八上 · 第17章</span></div>
+      <div class="map-stem"></div>
+      <div class="map-bar"></div>
+    </div>
+    <div class="map-grid">
+      <div class="map-card" style="--mc:#1f6f54">
+        <h3>基本方法</h3>
+        <p class="hint">先看结构，再选入口</p>
+        <div class="map-list" id="mapBasic"></div>
+        <p class="map-foot">对应题组 01–05 · 共 15 题</p>
+      </div>
+      <div class="map-card" style="--mc:#8a3f4a">
+        <h3>进阶策略</h3>
+        <p class="hint">结构不明显时，主动改造</p>
+        <div class="map-list" id="mapAdvanced"></div>
+        <p class="map-foot">对应题组 06–08 · 共 9 题</p>
+      </div>
+      <div class="map-card" style="--mc:#2d6f8e">
+        <h3>解题流程</h3>
+        <p class="hint">一提、二套、三十字、四分组、五检查</p>
+        <div class="flow-list">
+          <div><b>一提</b><span>先看各项有没有公因式</span></div>
+          <div><b>二套</b><span>平方差 / 完全平方公式</span></div>
+          <div><b>三十字</b><span>二次三项式拆两头凑中间</span></div>
+          <div><b>四分组</b><span>四项及以上尝试分组</span></div>
+          <div><b>五检查</b><span>彻底、符号、漏项、积的形式</span></div>
+        </div>
+        <p class="map-foot">按顺序排查，避免漏步</p>
+      </div>
+      <div class="map-card" style="--mc:#a77622">
+        <h3>应用与易错</h3>
+        <p class="hint">方法最终要落到问题里</p>
+        <p class="map-plain"><b>常见应用：</b>代数式求值、几何面积、三角形形状判断、整除与规律探究。</p>
+        <p class="map-plain"><b>高频易错：</b>漏公因式、符号错误、分解不彻底、把公式结构看错。</p>
+        <p class="map-plain"><b>拓展了解：</b>因式定理 / 试根法（学有余力，不属于本卷必做范围）。</p>
+        <p class="map-foot">24 题 · 8 类方法 · 每法 3 题</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sheet-wrap">
+    <div class="sheet-title">答题卡 <b>点击题号跳转</b></div>
+    <div class="sheet" id="answerSheet"></div>
+  </section>
+
+  <section id="report" class="report hidden" aria-live="polite"></section>
+
+  <div class="section-head">
+    <h2>5★ 挑战题</h2>
+    <span>每个方法 3 题，单选，提交后按方法出具掌握度报告</span>
+  </div>
+
+  <section id="methodList"></section>
+  <a class="bt-home" href="../index.html">🏠 返回主页</a>
+  <div class="bottom-space"></div>
+</main>
+
+<div class="actionbar">
+  <div class="action-inner">
+    <div class="action-status" id="statusText">已答 <b>0</b> / 24 题</div>
+    <button class="submit-btn" id="submitBtn" type="button">一键提交</button>
+  </div>
+</div>
+
+<div class="modal hidden" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-card">
+    <h3 id="modalTitle">还有题目未作答</h3>
+    <p id="modalText">未作答的题目将按 0 分计入报告，确定现在提交吗？</p>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="modalCancel" type="button">继续作答</button>
+      <button class="btn btn-primary" id="modalOk" type="button">仍然提交</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  var TOTAL_SECONDS = 60 * 60;
+  var POINTS = 5;
+  var LETTERS = ["A","B","C","D"];
+
+  var METHODS = [
+    {
+      id:"m1", no:"01", name:"提公因式法", color:"#1f6f54",
+      cue:"识别信号：各项有公共因式、负号或整体因式；先定公因式，再逐项相除。",
+      advice:"公因式按“系数最大公约数 → 相同字母最低次幂 → 整体因式”三步确定；括号内最后一项是 1 或 −1 时最容易漏。",
+      questions:[
+        {
+          id:"t1",
+          title:"分解因式：<span class='math'>−6a<sup>3</sup>b<sup>2</sup>+9a<sup>2</sup>b<sup>3</sup>−3a<sup>2</sup>b<sup>2</sup></span>",
+          options:[
+            "<span class='math'>3a<sup>2</sup>b<sup>2</sup>(−2a+3b−1)</span>",
+            "<span class='math'>3a<sup>2</sup>b<sup>2</sup>(−2a+3b)</span>",
+            "<span class='math'>3a<sup>2</sup>b<sup>2</sup>(−2a−3b−1)</span>",
+            "<span class='math'>−3a<sup>2</sup>b<sup>2</sup>(2a−3b−1)</span>"
+          ],
+          answer:0,
+          key:"公因式取 3a²b²，括号内最后一项的商是 −1，不能漏。",
+          traps:[
+            "",
+            "漏掉常数项 −1，括号内少了一项。",
+            "第二项符号错误，应为 +3b。",
+            "提取负号时只变了第一项，常数项符号没有同步。"
+          ],
+          steps:[
+            ["定公因式","系数取 6、9、3 的最大公约数 3；字母取 a 的最低次幂 a²、b 的最低次幂 b²，所以公因式是 3a²b²。"],
+            ["逐项相除","−6a³b²÷3a²b²=−2a，9a²b³÷3a²b²=3b，−3a²b²÷3a²b²=−1。"],
+            ["写出结果","原式=3a²b²(−2a+3b−1)。"]
+          ]
+        },
+        {
+          id:"t2",
+          title:"分解因式：<span class='math'>(x−y)<sup>3</sup>+(y−x)<sup>2</sup></span>",
+          options:[
+            "<span class='math'>(x−y)<sup>2</sup>(x−y+1)</span>",
+            "<span class='math'>(x−y)<sup>2</sup>(x−y−1)</span>",
+            "<span class='math'>(x−y)(x−y+1)<sup>2</sup></span>",
+            "<span class='math'>(x−y)<sup>2</sup>(1−x+y)</span>"
+          ],
+          answer:0,
+          key:"(y−x)²=(x−y)²；提公因式 (x−y)² 后，另一个因式是 (x−y)+1。",
+          traps:[
+            "",
+            "符号错误：提取 (x−y)² 后，剩余因式应为 (x−y)+1，不是 (x−y)−1。",
+            "只提取了一个 (x−y)，把 (x−y)³ 的次数算错了。",
+            "把 (y−x)² 与 (x−y)² 的关系用反，剩余因式写成 1−x+y。"
+          ],
+          steps:[
+            ["统一底数","(y−x)²=[−(x−y)]²=(x−y)²。"],
+            ["提公因式","原式=(x−y)³+(x−y)²=(x−y)²[(x−y)+1]。"],
+            ["整理","=(x−y)²(x−y+1)。"]
+          ]
+        },
+        {
+          id:"t3",
+          title:"已知 <span class='math'>a+b=5</span>，<span class='math'>ab=6</span>，则 <span class='math'>a<sup>2</sup>b+ab<sup>2</sup>−a−b</span> 的值为",
+          options:["25","30","20","35"],
+          answer:0,
+          key:"分组提公因式：ab(a+b)−(a+b)=(a+b)(ab−1)，再整体代入。",
+          traps:[
+            "",
+            "只算到 ab(a+b)=30，漏掉了 −a−b 这一组。",
+            "把 ab−1 算成了 4，实际是 5。",
+            "把 ab−1 的符号用反，算成了 7。"
+          ],
+          steps:[
+            ["分组","a²b+ab²−a−b=ab(a+b)−(a+b)。"],
+            ["提公因式","=(a+b)(ab−1)。"],
+            ["整体代入","a+b=5，ab=6，所以原式=5×(6−1)=25。"]
+          ]
+        }
+      ]
+    },
+    {
+      id:"m2", no:"02", name:"平方差公式", color:"#2d6f8e",
+      cue:"识别信号：两项、都是平方、中间是减号；分解后检查每个因式能否继续分解。",
+      advice:"先把原式写成 a²−b² 的标准结构，再套 (a+b)(a−b)；得到结果后逐个检查因式是否还能继续分解。",
+      questions:[
+        {
+          id:"s1",
+          title:"分解因式：<span class='math'>(x<sup>2</sup>+y<sup>2</sup>)<sup>2</sup>−4x<sup>2</sup>y<sup>2</sup></span>",
+          options:[
+            "<span class='math'>(x+y)<sup>2</sup>(x−y)<sup>2</sup></span>",
+            "<span class='math'>(x<sup>2</sup>+y<sup>2</sup>)<sup>2</sup></span>",
+            "<span class='math'>(x<sup>2</sup>−y<sup>2</sup>)(x<sup>2</sup>+y<sup>2</sup>)</span>",
+            "<span class='math'>(x+y)<sup>2</sup>(x−y)</span>"
+          ],
+          answer:0,
+          key:"先把 4x²y² 写成 (2xy)²，再用平方差；得到的两个因式还能继续分解。",
+          traps:[
+            "",
+            "没有分解，只是重复了原式的第一项。",
+            "只用了一次平方差得到 x⁴−y⁴，没有继续分解。",
+            "其中一个因式少了一次方，分解不彻底。"
+          ],
+          steps:[
+            ["写成平方差","原式=(x²+y²)²−(2xy)²。"],
+            ["套平方差","=[(x²+y²)+2xy][(x²+y²)−2xy]。"],
+            ["继续分解","=(x+y)²(x−y)²。"]
+          ]
+        },
+        {
+          id:"s2",
+          title:"计算：<span class='math'>(1−1/2<sup>2</sup>)(1−1/3<sup>2</sup>)(1−1/4<sup>2</sup>)…(1−1/10<sup>2</sup>)</span>",
+          options:["11/20","1/2","9/20","11/10"],
+          answer:0,
+          key:"每项用平方差拆成 (n−1)(n+1)/n²，相邻项约分，最后只剩首尾。",
+          traps:[
+            "",
+            "只算到中间某项，漏掉了最后的 11/10。",
+            "约分方向弄反，末项应保留 11/10，不是 9/10。",
+            "忘记除以 2，直接把 11/10 当成结果。"
+          ],
+          steps:[
+            ["逐项分解","1−1/n²=(n²−1)/n²=(n−1)(n+1)/n²。"],
+            ["写开约分","乘积=(1·3/2²)(2·4/3²)…(9·11/10²)，相邻分子分母相消。"],
+            ["首尾相留","只剩 (1/2)×(11/10)=11/20。"]
+          ]
+        },
+        {
+          id:"s3",
+          title:"已知 <span class='math'>x<sup>2</sup>−y<sup>2</sup>=6</span>，<span class='math'>x+y=3</span>，则 <span class='math'>x<sup>4</sup>−y<sup>4</sup></span> 的值为",
+          options:["36","39","42","45"],
+          answer:1,
+          key:"先求 x−y=2，再求 x²+y²，最后用平方差分解 x⁴−y⁴。",
+          traps:[
+            "把 x⁴−y⁴ 拆成了 (x²−y²)(x+y)(x−y)，多乘了一组。",
+            "",
+            "把 x²+y² 算成了 7。",
+            "把 x²+y² 算成了 7.5。"
+          ],
+          steps:[
+            ["求 x−y","x−y=(x²−y²)/(x+y)=6/3=2。"],
+            ["求 x²+y²","x²+y²=[(x+y)²+(x−y)²]/2=(9+4)/2=13/2。"],
+            ["求 x⁴−y⁴","x⁴−y⁴=(x²−y²)(x²+y²)=6×13/2=39。"]
+          ]
+        }
+      ]
+    },
+    {
+      id:"m3", no:"03", name:"完全平方公式", color:"#7a5a2e",
+      cue:"识别信号：三项、首尾是平方、中间是首尾乘积的 2 倍；注意中间项的符号。",
+      advice:"先看首尾能否写成平方，再验中间项是否等于 ±2ab；配方法解题时，记得利用平方的非负性。",
+      questions:[
+        {
+          id:"c1",
+          title:"分解因式：<span class='math'>(a+b)<sup>2</sup>−4(a+b)c+4c<sup>2</sup></span>",
+          options:[
+            "<span class='math'>(a+b−2c)<sup>2</sup></span>",
+            "<span class='math'>(a+b+2c)<sup>2</sup></span>",
+            "<span class='math'>(a−b−2c)<sup>2</sup></span>",
+            "<span class='math'>(a+b−2c)(a+b+2c)</span>"
+          ],
+          answer:0,
+          key:"把 (a+b) 看成整体，原式是“首²−2·首·2c+(2c)²”。",
+          traps:[
+            "",
+            "中间项符号错，完全平方应为 (a+b−2c)²。",
+            "把首项 (a+b) 错写成了 (a−b)。",
+            "把完全平方与平方差混淆，多了一个因式。"
+          ],
+          steps:[
+            ["整体看三项","把 (a+b) 看作一个整体，原式是首²−2·首·2c+(2c)²。"],
+            ["套完全平方","原式=[(a+b)−2c]²。"],
+            ["整理","=(a+b−2c)²。"]
+          ]
+        },
+        {
+          id:"c2",
+          title:"已知 <span class='math'>x<sup>2</sup>+y<sup>2</sup>−6x+8y+25=0</span>，则 <span class='math'>x+y</span> 的值为",
+          options:["−1","1","7","−7"],
+          answer:0,
+          key:"配方成 (x−3)²+(y+4)²=0；非负数之和为 0，各项都为 0。",
+          traps:[
+            "",
+            "把 y+4=0 解成 y=4，导致 x+y=7。",
+            "把 x−3=0 解成 x=−3，导致 x+y=−7。",
+            "x、y 的符号都解反了，得到 −3+(−4)=−7。"
+          ],
+          steps:[
+            ["配方","(x²−6x+9)+(y²+8y+16)=0，即 (x−3)²+(y+4)²=0。"],
+            ["非负性","x−3=0，y+4=0，所以 x=3，y=−4。"],
+            ["求值","x+y=3+(−4)=−1。"]
+          ]
+        },
+        {
+          id:"c3",
+          title:"若 <span class='math'>x<sup>2</sup>+2(m−3)x+16</span> 是完全平方式，则 <span class='math'>m</span> 的值为",
+          options:["7 或 −1","7","−1","5 或 1"],
+          answer:0,
+          key:"中间项 = ±2·x·4 = ±8x，所以 2(m−3)=±8。",
+          traps:[
+            "",
+            "只考虑了 +8 的情况，漏掉 −8。",
+            "只考虑了 −8 的情况，漏掉 +8。",
+            "把 16 开方后没有乘 2，误用 ±4，得到 2(m−3)=±4。"
+          ],
+          steps:[
+            ["确定首尾","首项是 x²，尾项 16=4²，所以中间项应为 ±2·x·4=±8x。"],
+            ["列方程","2(m−3)=8 或 2(m−3)=−8。"],
+            ["求解","m−3=4 得 m=7；m−3=−4 得 m=−1。"]
+          ]
+        }
+      ]
+    },
+    {
+      id:"m4", no:"04", name:"十字相乘法", color:"#6b4f8a",
+      cue:"识别信号：二次三项式 ax²+bx+c；拆二次项与常数项，交叉相乘凑中间项。",
+      advice:"把二次项和常数项分别拆成两数之积，交叉相乘验中间项；注意把所有因数对都列出来，尤其是负因数对。",
+      questions:[
+        {
+          id:"x1",
+          title:"分解因式：<span class='math'>6x<sup>2</sup>−7x−3</span>",
+          options:[
+            "<span class='math'>(3x+1)(2x−3)</span>",
+            "<span class='math'>(3x−1)(2x+3)</span>",
+            "<span class='math'>(6x+1)(x−3)</span>",
+            "<span class='math'>(2x+1)(3x−3)</span>"
+          ],
+          answer:0,
+          key:"6x²=3x·2x，−3=1×(−3)，交叉相乘 3x·(−3)+2x·1=−7x。",
+          traps:[
+            "",
+            "交叉相乘得 +7x，中间项符号反了。",
+            "常数项拆成 1×(−3) 后交叉相乘得 −17x。",
+            "二次项拆成 2×3 后交叉相乘得 −3x。"
+          ],
+          steps:[
+            ["拆两头","6x²=3x·2x，−3=1×(−3)。"],
+            ["交叉验中","3x·(−3)+2x·1=−9x+2x=−7x，符合中间项。"],
+            ["写结果","6x²−7x−3=(3x+1)(2x−3)。"]
+          ]
+        },
+        {
+          id:"x2",
+          title:"分解因式：<span class='math'>2x<sup>2</sup>+5xy−12y<sup>2</sup></span>",
+          options:[
+            "<span class='math'>(2x−3y)(x+4y)</span>",
+            "<span class='math'>(2x+3y)(x−4y)</span>",
+            "<span class='math'>(2x−4y)(x+3y)</span>",
+            "<span class='math'>(2x+4y)(x−3y)</span>"
+          ],
+          answer:0,
+          key:"2x²=2x·x，−12y²=(−3y)·4y，交叉相乘 2x·4y+x·(−3y)=5xy。",
+          traps:[
+            "",
+            "交叉相乘得 −5xy，中间项符号反了。",
+            "交叉相乘得 +2xy，不符合 +5xy。",
+            "交叉相乘得 −2xy，不符合 +5xy。"
+          ],
+          steps:[
+            ["拆两头","2x²=2x·x，−12y²=(−3y)·4y。"],
+            ["交叉验中","2x·4y+x·(−3y)=8xy−3xy=5xy。"],
+            ["写结果","2x²+5xy−12y²=(2x−3y)(x+4y)。"]
+          ]
+        },
+        {
+          id:"x3",
+          title:"若 <span class='math'>x<sup>2</sup>+px−12</span> 能分解为两个一次整式因式的积，则整数 <span class='math'>p</span> 的可能值共有",
+          options:["4 个","5 个","6 个","8 个"],
+          answer:2,
+          key:"设 (x+a)(x+b)，则 ab=−12，a+b=p；把所有因数对列全。",
+          traps:[
+            "只数了正因数对，漏掉负因数对。",
+            "漏掉了一组因数对（如 3 与 −4）。",
+            "",
+            "把因数个数和符号情况重复计数。"
+          ],
+          steps:[
+            ["设因式","x²+px−12=(x+a)(x+b)，则 a+b=p，ab=−12。"],
+            ["列因数对","(1,−12),(−1,12),(2,−6),(−2,6),(3,−4),(−3,4)。"],
+            ["求 p","对应和为 −11,11,−4,4,−1,1，共 6 个不同值。"]
+          ]
+        }
+      ]
+    },
+    {
+      id:"m5", no:"05", name:"分组分解法", color:"#a05a2c",
+      cue:"识别信号：四项及以上；分组后要能提公因式或套公式，分组方式可能不止一种。",
+      advice:"四项式常按“两两分组”或“三一分组”；分组后必须能继续分解，否则换一种分法。符号是分组分解最大的失分点。",
+      questions:[
+        {
+          id:"g1",
+          title:"分解因式：<span class='math'>x<sup>3</sup>+x<sup>2</sup>−x−1</span>",
+          options:[
+            "<span class='math'>(x+1)<sup>2</sup>(x−1)</span>",
+            "<span class='math'>(x−1)<sup>2</sup>(x+1)</span>",
+            "<span class='math'>(x+1)(x<sup>2</sup>+1)</span>",
+            "<span class='math'>(x<sup>2</sup>+1)(x−1)</span>"
+          ],
+          answer:0,
+          key:"前两项一组、后两项一组，提公因式后再用平方差。",
+          traps:[
+            "",
+            "分组后平方差用错，得到 (x−1)²(x+1)。",
+            "把 x²−1 错写成 x²+1，平方差结构记错。",
+            "分组时符号出错，得到 (x²+1)(x−1)。"
+          ],
+          steps:[
+            ["分组","(x³+x²)−(x+1)=x²(x+1)−(x+1)。"],
+            ["提公因式","=(x+1)(x²−1)。"],
+            ["继续分解","=(x+1)(x+1)(x−1)=(x+1)²(x−1)。"]
+          ]
+        },
+        {
+          id:"g2",
+          title:"分解因式：<span class='math'>a<sup>2</sup>−b<sup>2</sup>+2bc−c<sup>2</sup></span>",
+          options:[
+            "<span class='math'>(a−b+c)(a+b−c)</span>",
+            "<span class='math'>(a+b+c)(a−b−c)</span>",
+            "<span class='math'>(a−b+c)(a+b+c)</span>",
+            "<span class='math'>(a−b−c)<sup>2</sup></span>"
+          ],
+          answer:0,
+          key:"后三项分组为 −(b−c)²，再把 a² 与它构成平方差。",
+          traps:[
+            "",
+            "平方差的两个因式符号同时弄反。",
+            "把 (b−c) 的符号处理错，得到错误组合。",
+            "把平方差误写成完全平方。"
+          ],
+          steps:[
+            ["重新分组","a²−(b²−2bc+c²)=a²−(b−c)²。"],
+            ["平方差","=[a+(b−c)][a−(b−c)]。"],
+            ["整理","=(a+b−c)(a−b+c)。"]
+          ]
+        },
+        {
+          id:"g3",
+          title:"分解因式：<span class='math'>x<sup>2</sup>−4xy+4y<sup>2</sup>−9</span>",
+          options:[
+            "<span class='math'>(x−2y−3)(x−2y+3)</span>",
+            "<span class='math'>(x−2y−9)(x−2y+1)</span>",
+            "<span class='math'>(x+2y−3)(x+2y+3)</span>",
+            "<span class='math'>(x−2y−3)<sup>2</sup></span>"
+          ],
+          answer:0,
+          key:"前三项是完全平方 (x−2y)²，再与 9 构成平方差。",
+          traps:[
+            "",
+            "常数 9 拆成 9×1，交叉项无法抵消。",
+            "把 4y² 的符号处理错，写成 (x+2y)²。",
+            "只配方到 (x−2y)²−9，没有继续用平方差。"
+          ],
+          steps:[
+            ["前三项配方","x²−4xy+4y²=(x−2y)²。"],
+            ["平方差","原式=(x−2y)²−3²。"],
+            ["整理","=(x−2y−3)(x−2y+3)。"]
+          ]
+        }
+      ]
+    },
+    {
+      id:"m6", no:"06", name:"添项拆项法", color:"#8a3f4a",
+      cue:"识别信号：结构像公式却差一项；通过添一项、减一项，凑成平方差或完全平方。",
+      advice:"添项拆项的目标是“凑公式”：常见模型有 x⁴+4y⁴、x⁴+x²+1、x³+3x²+3x+2。添了什么，必须同时减掉什么。",
+      questions:[
+        {
+          id:"a1",
+          title:"分解因式：<span class='math'>x<sup>4</sup>+4y<sup>4</sup></span>",
+          options:[
+            "<span class='math'>(x<sup>2</sup>+2xy+2y<sup>2</sup>)(x<sup>2</sup>−2xy+2y<sup>2</sup>)</span>",
+            "<span class='math'>(x<sup>2</sup>+2y<sup>2</sup>)<sup>2</sup></span>",
+            "<span class='math'>(x<sup>2</sup>−2xy+2y<sup>2</sup>)<sup>2</sup></span>",
+            "在整数范围内不能分解"
+          ],
+          answer:0,
+          key:"添 4x²y² 再减 4x²y²，先配方成 (x²+2y²)²，再用平方差。",
+          traps:[
+            "",
+            "误把 x⁴+4y⁴ 当成 (x²+2y²)²，展开多出 4x²y²。",
+            "只写了一个因式的平方，另一个因式结构错。",
+            "认为不能在整数范围内分解，忽略了添项拆项。"
+          ],
+          steps:[
+            ["添项","x⁴+4y⁴=x⁴+4x²y²+4y⁴−4x²y²。"],
+            ["配方","=(x²+2y²)²−(2xy)²。"],
+            ["平方差","=(x²+2xy+2y²)(x²−2xy+2y²)。"]
+          ]
+        },
+        {
+          id:"a2",
+          title:"分解因式：<span class='math'>x<sup>3</sup>+3x<sup>2</sup>+3x+2</span>",
+          options:[
+            "<span class='math'>(x+2)(x<sup>2</sup>+x+1)</span>",
+            "<span class='math'>(x−2)(x<sup>2</sup>+x+1)</span>",
+            "<span class='math'>(x+1)(x<sup>2</sup>+2x+2)</span>",
+            "<span class='math'>(x+2)(x<sup>2</sup>−x+1)</span>"
+          ],
+          answer:0,
+          key:"把 3x² 拆成 2x²+x²，分组后出现公因式 (x+2)。",
+          traps:[
+            "",
+            "符号错误：分组后公因式应为 (x+2)，不是 (x−2)。",
+            "把 x²+3x+2 误分解成 x²+2x+2，常数项不对。",
+            "第二个因式符号错，x²+x+1 的中间项应为 +x。"
+          ],
+          steps:[
+            ["拆项","x³+3x²+3x+2=x³+2x²+x²+3x+2。"],
+            ["分组","=x²(x+2)+(x+1)(x+2)。"],
+            ["提公因式","=(x+2)(x²+x+1)。"]
+          ]
+        },
+        {
+          id:"a3",
+          title:"分解因式：<span class='math'>x<sup>4</sup>+x<sup>2</sup>+1</span>",
+          options:[
+            "<span class='math'>(x<sup>2</sup>+x+1)(x<sup>2</sup>−x+1)</span>",
+            "<span class='math'>(x<sup>2</sup>+1)<sup>2</sup></span>",
+            "<span class='math'>(x<sup>2</sup>+x+1)<sup>2</sup></span>",
+            "<span class='math'>(x<sup>2</sup>−x+1)<sup>2</sup></span>"
+          ],
+          answer:0,
+          key:"添 x² 再减 x²：先配方成 (x²+1)²，再用平方差。",
+          traps:[
+            "",
+            "把 x⁴+x²+1 当成 (x²+1)²，展开多出 x²。",
+            "误写成两个相同因式的平方，交叉项无法抵消。",
+            "另一个因式符号错，乘积不等于原式。"
+          ],
+          steps:[
+            ["添项","x⁴+x²+1=x⁴+2x²+1−x²。"],
+            ["配方","=(x²+1)²−x²。"],
+            ["平方差","=(x²+x+1)(x²−x+1)。"]
+          ]
+        }
+      ]
+    },
+    {
+      id:"m7", no:"07", name:"整体换元法", color:"#3f6b5a",
+      cue:"识别信号：式子中反复出现同一结构，或首尾配对后出现相同二次式；设 t 简化，最后必须还原。",
+      advice:"换元前先找“重复结构”，换元后注意新变量的取值范围；最后一定要把 t 换回原式，并继续分解到不能再分解。",
+      questions:[
+        {
+          id:"r1",
+          title:"分解因式：<span class='math'>(x+1)(x+2)(x+3)(x+4)+1</span>",
+          options:[
+            "<span class='math'>(x<sup>2</sup>+5x+4)(x<sup>2</sup>+5x+6)</span>",
+            "<span class='math'>(x<sup>2</sup>+5x+5)<sup>2</sup></span>",
+            "<span class='math'>(x<sup>2</sup>+5x+3)(x<sup>2</sup>+5x+7)</span>",
+            "<span class='math'>(x+1)(x+2)(x+3)(x+4)</span>"
+          ],
+          answer:1,
+          key:"首尾配对后令 t=x²+5x，原式=(t+4)(t+6)+1，再合并为完全平方。",
+          traps:[
+            "只算到 (t+4)(t+6)，忘记再加上 1 后合并为完全平方。",
+            "",
+            "换元后常数项配错：(t+3)(t+7)=t²+10t+21。",
+            "只是重排原式，没有完成因式分解。"
+          ],
+          steps:[
+            ["首尾配对","(x+1)(x+4)=x²+5x+4，(x+2)(x+3)=x²+5x+6。"],
+            ["整体换元","令 t=x²+5x，原式=(t+4)(t+6)+1=t²+10t+25。"],
+            ["还原","=(t+5)²=(x²+5x+5)²。"]
+          ]
+        },
+        {
+          id:"r2",
+          title:"分解因式：<span class='math'>(x<sup>2</sup>−3x)<sup>2</sup>−2(x<sup>2</sup>−3x)−8</span>",
+          options:[
+            "<span class='math'>(x−4)(x+1)(x−2)(x−1)</span>",
+            "<span class='math'>(x−4)(x+1)(x+2)(x−1)</span>",
+            "<span class='math'>(x+4)(x−1)(x−2)(x+1)</span>",
+            "<span class='math'>(x−4)(x−1)(x−2)(x+1)</span>"
+          ],
+          answer:0,
+          key:"令 t=x²−3x，先十字相乘得 (t−4)(t+2)，再还原并继续分解。",
+          traps:[
+            "",
+            "十字相乘时把 x²−3x+2 分解成了 (x+2)(x−1)。",
+            "x²−3x−4 分解成了 (x+4)(x−1)，符号错。",
+            "两个二次式的因式符号都配错。"
+          ],
+          steps:[
+            ["换元","令 t=x²−3x，原式=t²−2t−8。"],
+            ["十字相乘","=(t−4)(t+2)。"],
+            ["还原并继续","=(x²−3x−4)(x²−3x+2)=(x−4)(x+1)(x−2)(x−1)。"]
+          ]
+        },
+        {
+          id:"r3",
+          title:"已知 <span class='math'>(a<sup>2</sup>+b<sup>2</sup>)(a<sup>2</sup>+b<sup>2</sup>−4)+4=0</span>，则 <span class='math'>a<sup>2</sup>+b<sup>2</sup></span> 的值为",
+          options:["2","0","4","0 或 2"],
+          answer:0,
+          key:"令 t=a²+b²≥0，方程化为 (t−2)²=0，注意非负性。",
+          traps:[
+            "",
+            "把 t=0 也当成解，但它不满足原方程。",
+            "解 (t−2)²=0 时符号错，得到 t=4。",
+            "没有检验 t=0 是否满足方程。"
+          ],
+          steps:[
+            ["换元","令 t=a²+b²，且 t≥0，原式=t(t−4)+4。"],
+            ["配方","=t²−4t+4=(t−2)²=0，所以 t=2。"],
+            ["检验","t=2 满足 t≥0；a²+b²=2。"]
+          ]
+        }
+      ]
+    },
+    {
+      id:"m8", no:"08", name:"配方法与应用", color:"#4a5f8a",
+      cue:"识别信号：轮换对称式、求最值、判断三角形形状；先配方成平方和，再用非负性。",
+      advice:"轮换对称式先整体乘 2；求最值时配方后利用平方非负性；判断三角形形状时，先推出三边关系，再下结论。",
+      questions:[
+        {
+          id:"p1",
+          title:"已知 <span class='math'>a、b、c</span> 是 <span class='math'>△ABC</span> 的三边，且 <span class='math'>a<sup>2</sup>+b<sup>2</sup>+c<sup>2</sup>−ab−bc−ca=0</span>，则 <span class='math'>△ABC</span> 是",
+          options:["直角三角形","等腰三角形","等边三角形","等腰直角三角形"],
+          answer:2,
+          key:"等式两边乘 2，配成三个平方和，由非负性推出三边相等。",
+          traps:[
+            "只有 a²+b²=c² 才推出直角三角形。",
+            "等式推出三边都相等，不只是两边相等。",
+            "",
+            "三边相等已经是等边三角形，题中没有直角条件。"
+          ],
+          steps:[
+            ["乘 2","2a²+2b²+2c²−2ab−2bc−2ca=0。"],
+            ["配方","(a−b)²+(b−c)²+(c−a)²=0。"],
+            ["非负性","三个平方都为 0，所以 a=b=c，△ABC 为等边三角形。"]
+          ]
+        },
+        {
+          id:"p2",
+          title:"代数式 <span class='math'>x<sup>2</sup>+y<sup>2</sup>−4x+6y+15</span> 的最小值为",
+          options:["2","15","−2","0"],
+          answer:0,
+          key:"配方成 (x−2)²+(y+3)²+2；平方和非负，最小值为 2。",
+          traps:[
+            "",
+            "直接取常数项 15，没有配方。",
+            "配方时常数项算成 −2。",
+            "误以为平方和可以取 0 时原式为 0。"
+          ],
+          steps:[
+            ["配方","x²−4x+4+y²+6y+9+2=(x−2)²+(y+3)²+2。"],
+            ["非负性","(x−2)²≥0，(y+3)²≥0，所以原式≥2。"],
+            ["取等","x=2，y=−3 时取最小值 2。"]
+          ]
+        },
+        {
+          id:"p3",
+          title:"已知 <span class='math'>a<sup>2</sup>+b<sup>2</sup>+c<sup>2</sup>=ab+bc+ca</span>，且 <span class='math'>a+b+c=6</span>，则 <span class='math'>abc</span> 的值为",
+          options:["8","6","12","0"],
+          answer:0,
+          key:"移项配方得三个平方和为 0，推出 a=b=c；再结合和为 6。",
+          traps:[
+            "",
+            "把 a=b=c=2 的和 6 当成了 abc。",
+            "把 2×2×2 算成了 12。",
+            "忽略了 a=b=c 且和为 6，误以为可以取 0。"
+          ],
+          steps:[
+            ["移项配方","a²+b²+c²−ab−bc−ca=0，乘 2 配方得三个平方和为 0。"],
+            ["推出相等","a=b=c。"],
+            ["求值","a+b+c=6，所以 a=b=c=2，abc=8。"]
+          ]
+        }
+      ]
+    }
+  ];
+
+  var ALL = [];
+  METHODS.forEach(function(m){
+    m.questions.forEach(function(q){
+      q.methodId = m.id;
+      q.methodName = m.name;
+      q.color = m.color;
+      q.globalNo = String(ALL.length + 1).padStart(2, "0");
+      q.order = buildOrder(q, ALL.length);
+      q.correctPos = q.order.indexOf(q.answer);
+      ALL.push(q);
+    });
+  });
+
+  function buildOrder(q, idx){
+    var target = idx % 4;
+    var others = q.options.map(function(_, i){ return i; }).filter(function(i){ return i !== q.answer; });
+    var order = [];
+    var k = 0;
+    for (var pos = 0; pos < 4; pos++){
+      if (pos === target) order.push(q.answer);
+      else order.push(others[k++]);
+    }
+    return order;
+  }
+
+  var TOTAL_Q = ALL.length;
+  var TOTAL_SCORE = TOTAL_Q * POINTS;
+
+  var state = {
+    answers: {},
+    submitted: false,
+    started: false,
+    paused: false,
+    remaining: TOTAL_SECONDS,
+    endAt: 0,
+    timerId: null
+  };
+
+  var el = {
+    list: document.getElementById("methodList"),
+    mapBasic: document.getElementById("mapBasic"),
+    mapAdvanced: document.getElementById("mapAdvanced"),
+    sheet: document.getElementById("answerSheet"),
+    report: document.getElementById("report"),
+    timer: document.getElementById("timer"),
+    timerBox: document.getElementById("timerBox"),
+    timerBtn: document.getElementById("timerBtn"),
+    progressText: document.getElementById("progressText"),
+    miniBar: document.getElementById("miniBar"),
+    statusText: document.getElementById("statusText"),
+    submitBtn: document.getElementById("submitBtn"),
+    modal: document.getElementById("modal"),
+    modalTitle: document.getElementById("modalTitle"),
+    modalText: document.getElementById("modalText"),
+    modalCancel: document.getElementById("modalCancel"),
+    modalOk: document.getElementById("modalOk"),
+    toast: document.getElementById("toast")
+  };
+
+  function fmt(sec){
+    sec = Math.max(0, Math.round(sec));
+    var m = Math.floor(sec / 60);
+    var s = sec % 60;
+    return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+  }
+
+  function renderMap(){
+    var basic = METHODS.slice(0, 5);
+    var advanced = METHODS.slice(5);
+    el.mapBasic.innerHTML = basic.map(function(m){
+      return "<a class='map-method' href='#" + m.id + "' style='--mc:" + m.color + "'>" +
+        "<b>" + m.no + "</b><span>" + m.name + "<small>" + m.cue.replace("识别信号：", "") + "</small></span>" +
+      "</a>";
+    }).join("");
+    el.mapAdvanced.innerHTML = advanced.map(function(m){
+      return "<a class='map-method' href='#" + m.id + "' style='--mc:" + m.color + "'>" +
+        "<b>" + m.no + "</b><span>" + m.name + "<small>" + m.cue.replace("识别信号：", "") + "</small></span>" +
+      "</a>";
+    }).join("");
+  }
+
+  function renderSheet(){
+    el.sheet.innerHTML = ALL.map(function(q){
+      return "<button type='button' data-qid='" + q.id + "' title='" + q.methodName + " · 第" + q.globalNo + "题'>" + q.globalNo + "</button>";
+    }).join("");
+  }
+
+  function renderQuestions(){
+    el.list.innerHTML = METHODS.map(function(m){
+      var qs = m.questions.map(function(q){
+        var opts = q.order.map(function(origIdx, pos){
+          var opt = q.options[origIdx];
+          return "<label class='option' data-qid='" + q.id + "' data-o='" + origIdx + "'>" +
+            "<input type='radio' name='q_" + q.id + "' value='" + origIdx + "' data-qid='" + q.id + "'>" +
+            "<span class='opt-label'>" + LETTERS[pos] + "</span>" +
+            "<span class='opt-text'>" + opt + "</span>" +
+          "</label>";
+        }).join("");
+        return "<article class='q-card' id='q-" + q.id + "'>" +
+          "<div class='q-head'>" +
+            "<div class='q-num'>" + q.globalNo + "</div>" +
+            "<div class='q-main'>" +
+              "<div class='q-tags'><span class='tag star'>★★★★★</span><span class='tag'>" + m.name + "</span><span class='tag'>5 分</span></div>" +
+              "<h3 class='q-title'>" + q.title + "</h3>" +
+            "</div>" +
+          "</div>" +
+          "<div class='options' role='radiogroup' aria-label='第" + q.globalNo + "题选项'>" + opts + "</div>" +
+          "<div class='solution-slot' id='sol-" + q.id + "'></div>" +
+        "</article>";
+      }).join("");
+      return "<section class='method-section' id='" + m.id + "' style='--mc:" + m.color + "'>" +
+        "<div class='method-head'>" +
+          "<div class='method-no'>" + m.no + "</div>" +
+          "<div class='method-title'><h2>" + m.name + "</h2><p>" + m.cue + "</p></div>" +
+          "<span class='method-count'>3 题 · 15 分</span>" +
+        "</div>" + qs +
+      "</section>";
+    }).join("");
+  }
+
+  function answeredCount(){
+    return ALL.filter(function(q){ return state.answers[q.id] !== undefined; }).length;
+  }
+
+  function updateProgress(){
+    var count = answeredCount();
+    el.progressText.textContent = "已答 " + count + " / " + TOTAL_Q;
+    el.statusText.innerHTML = "已答 <b>" + count + "</b> / " + TOTAL_Q + " 题";
+    el.miniBar.style.width = (count / TOTAL_Q * 100) + "%";
+    ALL.forEach(function(q){
+      var btn = el.sheet.querySelector("button[data-qid='" + q.id + "']");
+      if (btn){
+        btn.classList.toggle("done", state.answers[q.id] !== undefined);
+      }
+    });
+  }
+
+  function markSelected(qid, oi){
+    var card = document.getElementById("q-" + qid);
+    if (!card) return;
+    card.querySelectorAll(".option").forEach(function(opt){
+      opt.classList.toggle("selected", Number(opt.getAttribute("data-o")) === oi);
+    });
+  }
+
+  function startTimer(){
+    if (state.submitted) return;
+    if (!state.started){
+      state.started = true;
+      state.remaining = TOTAL_SECONDS;
+    }
+    if (!state.paused && state.timerId) return;
+    state.paused = false;
+    state.endAt = Date.now() + state.remaining * 1000;
+    clearInterval(state.timerId);
+    state.timerId = setInterval(tick, 250);
+    el.timerBtn.textContent = "暂停";
+    el.timerBtn.disabled = false;
+    tick();
+  }
+
+  function pauseTimer(){
+    if (!state.started || state.paused || state.submitted) return;
+    state.remaining = Math.max(0, (state.endAt - Date.now()) / 1000);
+    clearInterval(state.timerId);
+    state.timerId = null;
+    state.paused = true;
+    el.timerBtn.textContent = "继续";
+    el.timer.textContent = fmt(state.remaining);
+  }
+
+  function tick(){
+    var rem = Math.max(0, (state.endAt - Date.now()) / 1000);
+    state.remaining = rem;
+    el.timer.textContent = fmt(rem);
+    el.timerBox.classList.toggle("danger", rem <= 300);
+    if (rem <= 0){
+      clearInterval(state.timerId);
+      state.timerId = null;
+      el.timer.textContent = "00:00";
+      if (!state.submitted) doSubmit(true);
+    }
+  }
+
+  function showToast(text){
+    el.toast.textContent = text;
+    el.toast.classList.add("show");
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(function(){
+      el.toast.classList.remove("show");
+    }, 2600);
+  }
+
+  function openModal(unanswered){
+    el.modalTitle.textContent = "还有 " + unanswered + " 题未作答";
+    el.modalText.textContent = "未作答的题目将按 0 分计入报告，确定现在提交吗？";
+    el.modal.classList.remove("hidden");
+    el.modalOk.focus();
+  }
+
+  function closeModal(){
+    el.modal.classList.add("hidden");
+  }
+
+  function solutionHTML(q, ok){
+    return "<details class='solution' " + (ok ? "" : "open") + ">" +
+      "<summary>参考答案与解析</summary>" +
+      "<div class='solution-body'>" +
+        "<p class='answer-line'>正确答案：<strong>" + LETTERS[q.correctPos] + "</strong>　·　" + q.key + "</p>" +
+        q.steps.map(function(step){
+          return "<div class='step'><b>" + step[0] + "</b><p>" + step[1] + "</p></div>";
+        }).join("") +
+      "</div>" +
+    "</details>";
+  }
+
+  function doSubmit(auto){
+    if (state.submitted) return;
+    closeModal();
+    state.submitted = true;
+
+    if (state.started && !state.paused && state.timerId){
+      state.remaining = Math.max(0, (state.endAt - Date.now()) / 1000);
+    }
+    clearInterval(state.timerId);
+    state.timerId = null;
+    el.timerBtn.disabled = true;
+    el.timerBtn.textContent = auto ? "已结束" : "已提交";
+    el.timer.textContent = fmt(state.remaining);
+    el.timerBox.classList.remove("danger");
+
+    var correctCount = 0;
+    ALL.forEach(function(q){
+      if (state.answers[q.id] === q.answer) correctCount++;
+    });
+    var score = correctCount * POINTS;
+    var used = state.started ? Math.max(0, TOTAL_SECONDS - state.remaining) : 0;
+
+    ALL.forEach(function(q){
+      var chosen = state.answers[q.id];
+      var ok = chosen === q.answer;
+      var card = document.getElementById("q-" + q.id);
+      card.querySelectorAll(".option").forEach(function(opt){
+        var oi = Number(opt.getAttribute("data-o"));
+        opt.classList.add("disabled");
+        if (oi === q.answer) opt.classList.add("correct");
+        if (chosen === oi && oi !== q.answer) opt.classList.add("wrong");
+        var input = opt.querySelector("input");
+        if (input) input.disabled = true;
+      });
+      var slot = document.getElementById("sol-" + q.id);
+      slot.innerHTML = solutionHTML(q, ok);
+    });
+
+    ALL.forEach(function(q){
+      var btn = el.sheet.querySelector("button[data-qid='" + q.id + "']");
+      if (!btn) return;
+      btn.classList.remove("done");
+      btn.classList.add(state.answers[q.id] === q.answer ? "ok" : "ng");
+    });
+
+    renderReport({
+      correctCount: correctCount,
+      score: score,
+      used: used,
+      auto: auto,
+      started: state.started
+    });
+
+    el.report.classList.remove("hidden");
+    el.submitBtn.textContent = "查看分析报告";
+    el.submitBtn.disabled = false;
+    el.statusText.innerHTML = "已完成 · 得分 <b>" + score + "</b> / " + TOTAL_SCORE;
+    el.progressText.textContent = "已完成 · " + correctCount + " / " + TOTAL_Q + " 正确";
+    el.miniBar.style.width = "100%";
+
+    setTimeout(function(){
+      el.report.scrollIntoView({behavior: "smooth", block: "start"});
+    }, 100);
+
+    showToast(auto ? "时间到，已自动提交" : "提交成功，方法掌握度报告已生成");
+  }
+
+  function renderReport(result){
+    var pct = Math.round(result.score / TOTAL_SCORE * 100);
+    var ringColor = pct >= 80 ? "#1f6f54" : (pct >= 60 ? "#a77622" : "#b8433a");
+    var level = pct === 100 ? "方法全景通关" : (pct >= 80 ? "体系较完整" : (pct >= 60 ? "基础可用，需补短板" : "建议按方法重练"));
+    var avg = result.used > 0 ? result.used / TOTAL_Q : 0;
+
+    var stats = [
+      ["总用时", result.used > 0 ? fmt(result.used) : (result.started ? "00:00" : "未计时")],
+      ["答对题数", result.correctCount + " / " + TOTAL_Q],
+      ["正确率", pct + "%"],
+      ["平均每题", avg > 0 ? fmt(avg) : (result.started ? "00:00" : "—")]
+    ].map(function(s){
+      return "<div class='stat-cell'><span>" + s[0] + "</span><strong>" + s[1] + "</strong></div>";
+    }).join("");
+
+    var methodStats = METHODS.map(function(m){
+      var right = m.questions.filter(function(q){ return state.answers[q.id] === q.answer; }).length;
+      var score = right * POINTS;
+      var status = score === 15 ? "掌握" : (score === 10 ? "基本掌握" : (score === 5 ? "需巩固" : "未掌握"));
+      var cls = score === 15 ? "good" : (score === 10 ? "warn" : "bad");
+      return {m:m, right:right, score:score, status:status, cls:cls, width:score / 15 * 100};
+    });
+
+    var methodHTML = methodStats.map(function(s){
+      return "<div class='mstat'>" +
+        "<div class='mstat-top'><span class='mstat-name'>" + s.m.no + " " + s.m.name + "</span><span class='mstat-score'>" + s.score + " / 15</span></div>" +
+        "<div class='bar'><i style='width:" + s.width + "%;background:" + s.m.color + "'></i></div>" +
+        "<div class='mstat-foot'><small>答对 " + s.right + " / 3 题</small><span class='pill " + s.cls + "'>" + s.status + "</span></div>" +
+      "</div>";
+    }).join("");
+
+    var wrong = ALL.filter(function(q){ return state.answers[q.id] !== q.answer; });
+    var wrongHTML;
+    if (wrong.length === 0){
+      wrongHTML = "<div class='all-right'>全卷无错题：8 类方法的识别信号与关键步骤都已打通。建议挑战含参数、三次多项式或几何综合的变式题。</div>";
+    } else {
+      wrongHTML = "<div class='wrong-list'>" + wrong.map(function(q){
+        var chosen = state.answers[q.id];
+        var your = chosen === undefined ? "未作答" : LETTERS[q.order.indexOf(chosen)];
+        var diag = chosen === undefined ? "本题未作答，建议先独立补完关键步骤。" : q.traps[chosen];
+        return "<div class='wrong-item'>" +
+          "<div class='wrong-top'><span class='wrong-num'>第 " + q.globalNo + " 题</span><span class='pill bad'>你的答案 " + your + "</span><span class='pill good'>正确 " + LETTERS[q.correctPos] + "</span><span class='wrong-method'>" + q.methodName + "</span></div>" +
+          "<p><b>错因：</b>" + diag + "</p>" +
+        "</div>";
+      }).join("") + "</div>";
+    }
+
+    var weak = methodStats.filter(function(s){ return s.score < 15; }).sort(function(a,b){ return a.score - b.score; });
+    var advice = [];
+    if (weak.length === 0){
+      advice.push("24 题全对，说明 8 类方法的入口判断和关键步骤都已掌握。下一步可以做“方法混合题”，练习在陌生结构中选方法。");
+      advice.push("建议把每题的关键一步写成一句话，形成自己的“识别信号清单”，比单纯刷题更有效。");
+    } else {
+      weak.slice(0, 3).forEach(function(s){
+        advice.push("<b>" + s.m.name + "：</b>" + s.m.advice);
+      });
+      advice.push("先回到思维导图，确认每类方法的“识别信号”，再遮住解析重做错题；每道错题至少写出关键一步，而不是只看答案。");
+      if (weak.length > 3) advice.push("其余薄弱方法按同样方式逐个补：先做 1 道示范题，再做 2 道同模型变式，最后回到综合题。");
+    }
+
+    el.report.innerHTML =
+      "<div class='report-head'>" +
+        "<div><h2>本次答题分析报告</h2><p>生成时间：" + new Date().toLocaleString("zh-CN", {hour12:false}) + (result.auto ? " · 时间到自动提交" : "") + "</p></div>" +
+        "<span class='report-badge'>" + level + "</span>" +
+      "</div>" +
+      "<div class='score-row'>" +
+        "<div class='score-ring' id='scoreRing'><div class='score-inner'><strong>" + result.score + "</strong><span>满分 " + TOTAL_SCORE + "</span></div></div>" +
+        "<div class='score-meta'>" +
+          "<p class='score-line'>本次得分 <b>" + result.score + "</b> 分，正确率 <b>" + pct + "%</b></p>" +
+          "<div class='stat-grid'>" + stats + "</div>" +
+        "</div>" +
+      "</div>" +
+      "<div class='report-block'><h3>方法掌握度</h3><div class='method-stats'>" + methodHTML + "</div></div>" +
+      "<div class='report-block'><h3>错题清单</h3>" + wrongHTML + "</div>" +
+      "<div class='advice'><h3>下一步建议</h3><ul>" + advice.map(function(a){ return "<li>" + a + "</li>"; }).join("") + "</ul></div>" +
+      "<div class='report-actions'>" +
+        "<button class='btn btn-primary' id='retryBtn' type='button'>再做一次</button>" +
+        "<button class='btn btn-ghost' id='printBtn' type='button'>打印 / 保存报告</button>" +
+      "</div>" +
+      "<p class='fineprint'>说明：本卷“5★”为选编者按培优 / 压轴题标准标注，不是题库原始星级；24 题均为单选，便于自动批改，解析保留完整推导。</p>";
+
+    var ring = document.getElementById("scoreRing");
+    ring.style.background = "conic-gradient(" + ringColor + " " + (pct * 3.6) + "deg, #e9ece6 0deg)";
+
+    document.getElementById("retryBtn").addEventListener("click", function(){
+      window.scrollTo({top:0, behavior:"smooth"});
+      setTimeout(function(){ window.location.reload(); }, 220);
+    });
+    document.getElementById("printBtn").addEventListener("click", function(){
+      document.querySelectorAll("details.solution").forEach(function(d){ d.open = true; });
+      window.print();
+    });
+  }
+
+  // 事件
+  el.list.addEventListener("change", function(e){
+    var input = e.target;
+    if (!input || input.type !== "radio" || state.submitted) return;
+    var qid = input.getAttribute("data-qid");
+    var oi = Number(input.value);
+    state.answers[qid] = oi;
+    markSelected(qid, oi);
+    updateProgress();
+    if (!state.started) startTimer();
+    var card = document.getElementById("q-" + qid);
+    if (card){
+      card.classList.add("focus");
+      setTimeout(function(){ card.classList.remove("focus"); }, 650);
+    }
+  });
+
+  el.sheet.addEventListener("click", function(e){
+    var btn = e.target.closest("button[data-qid]");
+    if (!btn) return;
+    var qid = btn.getAttribute("data-qid");
+    var card = document.getElementById("q-" + qid);
+    if (card) card.scrollIntoView({behavior:"smooth", block:"start"});
+  });
+
+  el.timerBtn.addEventListener("click", function(){
+    if (state.submitted) return;
+    if (!state.started || state.paused) startTimer();
+    else pauseTimer();
+  });
+
+  el.submitBtn.addEventListener("click", function(){
+    if (state.submitted){
+      el.report.scrollIntoView({behavior:"smooth", block:"start"});
+      return;
+    }
+    var unanswered = TOTAL_Q - answeredCount();
+    if (unanswered > 0) openModal(unanswered);
+    else doSubmit(false);
+  });
+
+  el.modalCancel.addEventListener("click", closeModal);
+  el.modalOk.addEventListener("click", function(){ doSubmit(false); });
+  el.modal.addEventListener("click", function(e){
+    if (e.target === el.modal) closeModal();
+  });
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape" && !el.modal.classList.contains("hidden")) closeModal();
+  });
+
+  renderMap();
+  renderSheet();
+  renderQuestions();
+  updateProgress();
+})();
+</script>
+</body>
+</html>
