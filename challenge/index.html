@@ -102,7 +102,14 @@ body{font-family:"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",sans-serif;
   display:flex;align-items:center;gap:12px;border:1.5px solid var(--line);
   border-radius:14px;padding:12px 14px;
 }
-.level-item.locked{opacity:.55}
+.level-item.locked{opacity:.62}
+.level-lock{
+  flex-shrink:0;background:#eef4f8;color:#475569;border:none;border-radius:999px;
+  padding:8px 14px;font-size:12.5px;font-weight:600;font-family:inherit;cursor:pointer;
+  display:inline-flex;align-items:center;gap:4px;transition:transform .12s ease,opacity .12s ease;
+}
+.level-lock:active{transform:scale(.95)}
+.adm-tag{color:#0d7a56;font-weight:700;white-space:nowrap}
 .level-item .level-info{flex:1;min-width:0}
 .level-item .btn{flex-shrink:0}
 .level-no{
@@ -239,7 +246,7 @@ body{font-family:"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",sans-serif;
         <b>智能出题</b>：每关 30 题，<b>前 29 题只在 D1-D4 中出题</b>（<b>第 1 题即从 D1 起</b>，每档随机抽题、同关不重复）；连对 3 题<b>升一档</b>（D1→D2→D3→D4），连错 2 题<b>降一档</b>（最低 D1），所出题目难度与「当前难度」标签始终一致；<b>第 30 题固定为 D5（5星）BOSS 压轴</b>；同关 30 道题<b>随机抽取、不重复</b>。<br>
         通关后按 KDA 公式计算<b>本关战力值</b>（满分 10），通关榜取各关最佳战力值之和、从高到低排序。<br>
         战力值 = 答对豆豆币 ÷（实际用时 ÷ 标准用时 × 权重），<b>又快又对</b>才能拿高分；<br>
-        <b>通关线</b>：<b>答对 24 题及以上</b>方可通关（每关 30 题）。<b>星评按答对题数</b>：0-2 题＝0 星 · 3-9 题＝1 星 · 10-16 题＝2 星 · 17-23 题＝3 星 · 24-28 题＝4 星（<b>通关</b>）· 29-30 题＝5 星（<b>完美通关</b>）。<br>
+        <b>通关线</b>：<b>答对 24 题及以上</b>方可通关（每关 30 题）。<b>星评按答对题数</b>：0-2 题＝0 星 · 3-9 题＝1 星 · 10-16 题＝2 星 · 17-23 题＝3 星 · 24-28 题＝4 星（<b>通关</b>）· 29-30 题＝5 星（<b>完美通关</b>）。<br>        <b>关卡解锁</b>：每册<b>第 1 关默认开放</b>，其余关卡<b>必须通关上一关</b>才会解锁（未解锁的关卡显示 🔒）；通关后自动解锁下一关。<b>管理员密码由老师掌握</b>，输入后可解锁任一关进行练习，<b>练习通关同样会解锁下一关</b>。<br>
         <span style="color:var(--muted);font-size:12px">题目来源：菁优网·期末高频·改编（人教版 2-9 年级）· 各册题库分批上新中<br>
         本页<b>单机直接可玩</b>（战绩存本机，经豆豆资源站入口进入即可，无需启动任何服务器）；同一局域网内启动闯关服务器后自动联机、可多人排行；<b>点击右上角状态胶囊</b>可手动切换联机模式。</span>
       </div>
@@ -444,7 +451,25 @@ function findLevel(id){
   return null;
 }
 function lvlKey(mapId,lIdx){return mapId+"-"+(lIdx+1);}
-function isUnlocked(mi,li){return li===0||!!best[lvlKey(MAPS[mi].id,li-1)];}
+/* 关卡锁：每册第 1 关默认开放；其余关卡需【前一关通关】或【管理员密码解锁】后方可进入 */
+var ADM_KEY="ddmath_admin_unlock", ADMIN_PWD="iddtt";
+var adminUnlocked=(function(){try{var o=JSON.parse(localStorage.getItem(ADM_KEY)||"{}");return (o&&typeof o==="object")?o:{};}catch(e){return {};}})();
+function isUnlocked(mi,li){
+  if(li===0) return true;                          /* 每册第 1 关始终开放，否则无从起步 */
+  var key=lvlKey(MAPS[mi].id,li);
+  return !!best[lvlKey(MAPS[mi].id,li-1)]||!!adminUnlocked[key];
+}
+/* 管理员解锁：输入密码后开放指定关卡供练习（只解锁本关；练习通关后照常解锁下一关） */
+function unlockAdmin(key){
+  var L=findLevel(key), nm=L?L.lvl.name:key;
+  var pwd=window.prompt("「"+nm+"」尚未解锁。\n\n请输入管理员密码，解锁本关进行练习：");
+  if(pwd===null) return;
+  if(norm(pwd)!==ADMIN_PWD){ toast("密码不正确"); return; }
+  adminUnlocked[key]=1;
+  try{localStorage.setItem(ADM_KEY,JSON.stringify(adminUnlocked));}catch(e){}
+  renderLevelList();
+  toast("已解锁「"+nm+"」，可开始练习");
+}
 /* 已上新题库的册（qb/qb-<id>.js 已存在）：地图卡片据此判「可玩」，题库文件本身仍按册惰性加载。
  * 上新新册：qb/ 放好文件后把册 id 加进这里即可；若加载失败会自动降级为「建设中」。 */
 var QB_READY={"2a":1,"2b":1,"3a":1,"3b":1,"4a":1,"4b":1,"5a":1,"5b":1,"6a":1,"6b":1,"7a":1,"7b":1,"8a":1,"8b":1,"9a":1,"9b":1};
@@ -534,10 +559,12 @@ function applyLobbyCards(){
 }
 /* 重置进度：清空全部通关战绩并重新锁定所有关卡（保留昵称与地图选择），不可恢复 */
 function resetProgress(){
-  if(!confirm("确定重置全部进度？\n\n将清空所有通关战绩（战力值 / 豆豆币 / 星级），全部关卡重新锁定，需从第 1 关重新挑战。此操作不可恢复。")) return;
+  if(!confirm("确定重置全部进度？\n\n将清空所有通关战绩（战力值 / 豆豆币 / 星级），全部关卡重新锁定（管理员密码解锁的关卡也一并锁回），需从第 1 关重新挑战。此操作不可恢复。")) return;
   best={};
   localStorage.removeItem(REC_KEY);
   localStorage.removeItem("ddzg4a_best_v2");   /* 旧版战绩迁移源一并清掉，防止下次打开被重新迁回 */
+  adminUnlocked={};
+  try{localStorage.removeItem(ADM_KEY);}catch(e){}   /* 管理员解密钥匙一并撤销 */
   renderLobby();
   toast("进度已重置，从第 1 关重新出发！");
   sendP();
@@ -596,6 +623,7 @@ function renderLevelList(){
   }
   m.levels.forEach(function(l,i){
     var key=lvlKey(m.id,i), b=best[key], unlocked=isUnlocked(m.mapIdx,i)&&playable;
+    var adm=!!adminUnlocked[key]&&!b;                  /* 管理员密码解锁、尚未通关：通关后转为常规记录 */
     var cls=b?"done":(unlocked?"open":"");
     html+='<div class="level-item'+(unlocked?"":" locked")+'">'
       +'<div class="level-no '+cls+'">'+(i+1)+'</div>'
@@ -606,9 +634,10 @@ function renderLevelList(){
         +(b.agv===2&&b.agi!=null?('<span class="it">敏捷 '+Number(b.agi).toFixed(1)+'</span>'):'')
         +'<span class="it">力量 <span class="stars">'+starText(b.stars)+'</span></span>'
         +'<span class="it">战力值 <span class="kdav">'+(b.kda>=10?"满10":b.kda.toFixed(1))+'</span></span>'
-        +'</span>'):(playable?'':' · 题库建设中'))
+        +'</span>'):(playable?(adm?' · <span class="adm-tag">密码解锁</span>':''):' · 题库建设中'))
       +'</div></div>'
-      +(unlocked?'<button class="btn small" style="margin-left:auto" onclick="startRun(\''+key+'\')">'+(b?"再刷一次":"进入")+'</button>':'')
+      +(unlocked?'<button class="btn small" style="margin-left:auto" onclick="startRun(\''+key+'\')">'+(b?"再刷一次":"进入")+'</button>'
+        :(playable?'<button class="level-lock" onclick="unlockAdmin(\''+key+'\')" title="输入管理员密码解锁本关练习">🔒 解锁</button>':''))
       +'</div>';
   });
   $("level-list").innerHTML=html;
@@ -652,7 +681,7 @@ function startRun(lvlId){
     }
     toast("本关题库建设中，敬请期待");return;
   }
-  if(!isUnlocked(L.mapIdx,L.lvlIdx)){toast("先通关前面的关卡");return;}
+  if(!isUnlocked(L.mapIdx,L.lvlIdx)){toast("本关未解锁：先通关上一关，或点击 🔒 输入管理员密码");return;}
   var tiers={1:[],2:[],3:[],4:[]};   /* 题池只放 D1-D4；D5 只作每关第 30 题压轴，由 bossPool 随机取一道 */
   QBANK[lvlId].forEach(function(q){
     if(!q.boss){ var d=Math.min(DTIER_MAX,Math.max(1,q.st|0)); tiers[d].push(q); }   /* 星级即难度档：1星=D1 … 4星=D4（5星 D5 只作 BOSS，不进题池） */
