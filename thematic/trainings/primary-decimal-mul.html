@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-exam="primary-decimal-mul">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>五年级上册 小数乘法 经典/易错/高频卷（A4两页）</title>
+<style>
+  @page { size: A4; margin: 14mm 15mm 12mm; }
+
+  :root{
+    --ink:#1a1d1a;
+    --sub:#5c655f;
+    --line:#c8cfc6;
+    --soft:#f5f7f3;
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+
+  body{
+    background:#e9ebe6;color:var(--ink);
+    font-family:"Times New Roman","Songti SC","SimSun",serif;
+    font-size:10pt;line-height:1.45;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact;
+  }
+
+  .sheet{
+    width:210mm;min-height:297mm;margin:16px auto;
+    padding:14mm 15mm 12mm;background:#fff;
+    box-shadow:0 4px 22px rgba(20,28,22,.13);position:relative;
+  }
+
+  /* ---------- 卷头 ---------- */
+  .doc-head{text-align:center;border-bottom:1.6pt solid var(--ink);padding-bottom:5px;}
+  .kicker{
+    font-family:"Heiti SC","Microsoft YaHei","SimHei",sans-serif;
+    font-size:7.8pt;letter-spacing:4px;color:#7b847d;margin-bottom:1px;
+  }
+  h1{font-family:"Heiti SC","Microsoft YaHei","SimHei",sans-serif;
+    font-size:16.5pt;font-weight:700;letter-spacing:2px;margin:0 0 3px;line-height:1.26;}
+  .doc-sub{font-size:8.8pt;color:var(--sub);letter-spacing:.5px;margin:0;}
+
+  .meta{display:flex;justify-content:space-between;gap:12px;font-size:9.2pt;color:#2b312c;
+    padding:6px 2px 5px;border-bottom:1px dashed #b5bdb4;margin-bottom:6px;}
+  .meta i{font-style:normal;display:inline-block;min-width:70px;border-bottom:1px solid #6d766f;height:13px;vertical-align:-2px;}
+
+  .notice{border:1px solid #d5dbd2;background:var(--soft);padding:3px 8px;
+    font-size:8.2pt;color:#4b544d;line-height:1.55;}
+  .notice b{font-weight:700;}
+
+  /* ---------- 大题 ---------- */
+  h2.sec{font-family:"Heiti SC","Microsoft YaHei","SimHei",sans-serif;
+    font-size:10.6pt;font-weight:700;letter-spacing:.4px;
+    margin:6px 0 4px;padding-bottom:2px;border-bottom:1px solid #9aa49b;
+    display:flex;align-items:baseline;justify-content:space-between;}
+  h2.sec em{font-style:normal;font-family:"Times New Roman","SimSun",serif;font-size:8.6pt;font-weight:400;color:var(--sub);}
+
+  /* ---------- 题目 ---------- */
+  .q{font-size:10.2pt;margin:0 0 4px;break-inside:avoid;page-break-inside:avoid;}
+  .q .no{font-weight:700;margin-right:2px;}
+  .st{font-family:"Segoe UI Symbol","Microsoft YaHei",sans-serif;font-size:7.8pt;color:#7d8a81;letter-spacing:.2px;margin-left:3px;}
+  .opts{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px;margin:0 0 0 18px;line-height:1.3;}
+  .opts.c4{grid-template-columns:repeat(4,1fr);gap:1px 8px;line-height:1.12;}
+  .opt{font-size:9.8pt;white-space:nowrap;line-height:1.3;}
+  .opts.c4 .opt{text-align:center;line-height:1.12;}
+  .opt b{font-weight:400;margin-right:2px;}
+
+  .blank{display:inline-block;min-width:56px;border-bottom:1px solid #5d665f;height:12px;vertical-align:-1px;margin:0 2px;}
+  .blank.w{min-width:96px;}
+  .blank.n{min-width:36px;}
+
+  /* ---------- 分数 ---------- */
+  .frac{
+    display:inline-flex;flex-direction:column;align-items:center;
+    vertical-align:-0.2em;line-height:1.02;font-size:.72em;margin:0 3px;
+  }
+  .frac em{font-style:normal;display:block;padding:0 4px;}
+  .frac em:first-child{border-bottom:1px solid currentColor;margin-bottom:1px;}
+  .mixed{white-space:nowrap;}
+
+  /* ---------- 解答题 ---------- */
+  .solve{margin:0 0 2px;break-inside:avoid;page-break-inside:avoid;}
+  .stem{font-size:10.2pt;margin-bottom:1px;}
+  .sub{display:flex;gap:4px;font-size:10.2pt;margin:0 0 0 16px;line-height:1.45;}
+  .sub .tag{flex:0 0 auto;}
+  .lines{margin:1px 0 3px 38px;height:34px;
+    background-image:repeating-linear-gradient(to bottom,#e2e6de 0 1px,#fff 1px 22px);}
+  .lines.m{height:46px;}
+  .lines.l{height:72px;}
+
+  /* ---------- 教师答案条 ---------- */
+  .ansbar{
+    margin-top:5px;border-top:1.2px dashed #a9b2aa;padding-top:5px;
+    font-size:7.4pt;line-height:1.42;color:#414a43;
+  }
+  .ansbar .lab{
+    font-family:"Heiti SC","Microsoft YaHei","SimHei",sans-serif;
+    font-size:7.2pt;color:#8a938c;letter-spacing:1px;text-align:right;margin-bottom:2px;
+  }
+  .ansbar .cols{display:grid;grid-template-columns:1.14fr 1fr;gap:0 12px;}
+  .ansbar b{font-family:"Heiti SC","Microsoft YaHei","SimHei",sans-serif;font-weight:700;}
+  .ansbar p{margin:0 0 2px;}
+  .ansbar .k{color:#7c887f;}
+
+  .screen-tip{width:210mm;margin:14px auto 0;font-family:"Heiti SC","Microsoft YaHei",sans-serif;
+    font-size:9pt;color:#68716a;text-align:center;}
+
+  /* ---------- 草稿区 ---------- */
+  .draft{
+    margin-top:8px;border:1px solid #d5dbd2;height:17mm;position:relative;
+    background-image:repeating-linear-gradient(to bottom,#eef1ea 0 1px,#fff 1px 22px);
+  }
+  .draft-title{
+    position:absolute;top:-9px;left:50%;transform:translateX(-50%);
+    background:#fff;padding:0 10px;font-size:7.8pt;color:#8a938c;letter-spacing:3px;
+    font-family:"Heiti SC","Microsoft YaHei","SimHei",sans-serif;
+  }
+
+  @media print{
+    body{background:#fff;}
+    .sheet{width:auto;min-height:0;margin:0;padding:0;box-shadow:none;}
+    .screen-tip{display:none;}
+  }
+  @media screen and (max-width:900px){
+    .sheet,.screen-tip{width:auto;margin:10px;}
+    .opts,.opts.c4{grid-template-columns:1fr;gap:0 12px;}
+    .opts.c4 .opt{text-align:left;}
+    .ansbar .cols{grid-template-columns:1fr;}
+  }
+</style>
+<!-- embed-host: 仅在训练主页 iframe 中优化屏幕阅读；打印样式保持原样 -->
+<style id="embed-host-style">
+  @media screen {
+    body { background: #eef3f1; }
+    .sheet {
+      box-shadow: 0 2px 6px rgba(20, 46, 34, .06), 0 22px 48px -18px rgba(20, 46, 34, .24);
+    }
+    .screen-tip { display: none; }
+  }
+  @media screen and (max-width: 640px) {
+    .sheet { margin: 10px; padding: 11mm 6mm 10mm; }
+    .doc-head { padding-bottom: 5px; }
+    .doc-head h1 {
+      font-size: 15pt;
+      line-height: 1.36;
+      letter-spacing: .4px;
+      text-wrap: balance;
+    }
+    .doc-sub { padding: 0 2px; line-height: 1.65; word-break: keep-all; }
+    .notice, .ansbar, .sub, .stem { overflow-wrap: anywhere; }
+    .opts, .opts.c4 { grid-template-columns: 1fr; gap: 2px 0; }
+    .opt {
+      white-space: normal;
+      overflow-wrap: anywhere;
+      line-height: 1.55;
+      padding-left: 1.35em;
+      text-indent: -1.35em;
+    }
+    .opts.c4 .opt { padding-left: 0; text-indent: 0; text-align: left; }
+    .opt b { display: inline-block; min-width: 1.1em; }
+    /* text-indent 会被 .frac 内的分子、分母继承，必须在此复位，否则分子会被裁掉 */
+    .opt .frac, .opt .frac em { text-indent: 0; }
+    .sub { margin-left: 10px; gap: 3px; }
+    .lines { margin-left: 30px; }
+    .lines.m, .lines.l { margin-left: 12px; }
+    .ansbar .cols { grid-template-columns: 1fr; }
+  }
+  @media screen and (max-width: 440px) {
+    .doc-head h1 { font-size: 14pt; letter-spacing: .2px; }
+    .kicker { letter-spacing: 3px; }
+  }
+</style>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/h5.css">
+</head>
+
+<body>
+
+<!-- ==================== 第 1 页：选择题 + 填空题 ==================== -->
+<section class="sheet">
+
+  <header class="doc-head">
+    <div class="kicker">M A T H E M A T I C S</div>
+    <h1><span class="h1-main">小数乘法</span> <span class="h1-tag">经典/易错/高频卷</span></h1>
+    <p class="doc-sub">五年级上册 · 第 1 单元 · 满分 100 分 · 建议用时 60 分钟</p>
+  </header>
+
+  <div class="meta">
+    <div>姓名 <i></i>　班级 <i></i></div>
+    <div>得分 <i style="min-width:52px"></i></div>
+  </div>
+
+  <div class="notice">
+    <b>说明：</b>全卷 20 题按人教版经典易错高频考点遴选改编，题号后 <span class="st">★★★</span> 为建议难度（2–5★，选编者标注，非题库原始星级）。<b>作答要求：</b>先按整数乘法算出积，再数出两个因数一共有几位小数点上小数点；积的小数位数不够时用 0 补足；能简算的要简算。
+  </div>
+
+  <h2 class="sec"><span>一、选择题</span><em>每小题 3 分，共 30 分</em></h2>
+
+  <div class="q">
+    <span class="no">1.</span><span class="st">★★</span>计算 0.15 × 8 时，可以先算 15 × 8 = 120，再从 120 的右边起数出（　　）位点上小数点。
+    <div class="opts c4">
+      <div class="opt"><b>A.</b>一</div>
+      <div class="opt"><b>B.</b>两</div>
+      <div class="opt"><b>C.</b>三</div>
+      <div class="opt"><b>D.</b>四</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="no">2.</span><span class="st">★★★</span>3.2 × 0.5 的积是（　　）
+    <div class="opts c4">
+      <div class="opt"><b>A.</b>0.16</div>
+      <div class="opt"><b>B.</b>16</div>
+      <div class="opt"><b>C.</b>160</div>
+      <div class="opt"><b>D.</b>1.6</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="no">3.</span><span class="st">★★★</span>已知 36 × 25 = 900，那么 0.36 × 2.5 的积是（　　）
+    <div class="opts c4">
+      <div class="opt"><b>A.</b>0.9</div>
+      <div class="opt"><b>B.</b>9</div>
+      <div class="opt"><b>C.</b>0.09</div>
+      <div class="opt"><b>D.</b>90</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="no">4.</span><span class="st">★★★</span>下面各算式中，积最大的是（　　）
+    <div class="opts c4">
+      <div class="opt"><b>A.</b>4.8 × 0.9</div>
+      <div class="opt"><b>B.</b>4.8 × 1</div>
+      <div class="opt"><b>C.</b>4.8 × 1.1</div>
+      <div class="opt"><b>D.</b>4.8 × 0.99</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="no">5.</span><span class="st">★★★★</span>一个数（大于 0）乘 0.8，所得的积（　　）这个数。
+    <div class="opts c4">
+      <div class="opt"><b>A.</b>大于</div>
+      <div class="opt"><b>B.</b>小于</div>
+      <div class="opt"><b>C.</b>等于</div>
+      <div class="opt"><b>D.</b>无法确定</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="no">6.</span><span class="st">★★★★</span>0.125 × 8.8 用简便方法计算，结果是（　　）
+    <div class="opts c4">
+      <div class="opt"><b>A.</b>0.11</div>
+      <div class="opt"><b>B.</b>11</div>
+      <div class="opt"><b>C.</b>110</div>
+      <div class="opt"><b>D.</b>1.1</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="no">7.</span><span class="st">★★★★</span>3.45 × 0.6 的积保留一位小数约是（　　）
+    <div class="opts c4">
+      <div class="opt"><b>A.</b>2.0</div>
+      <div class="opt"><b>B.</b>2.07</div>
+      <div class="opt"><b>C.</b>2.1</div>
+      <div class="opt"><b>D.</b>2</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="no">8.</span><span class="st">★★★★</span>每千克苹果 8.5 元，妈妈买了 2.4 千克，应付（　　）元。
+    <div class="opts c4">
+      <div class="opt"><b>A.</b>20.4</div>
+      <div class="opt"><b>B.</b>2.04</div>
+      <div class="opt"><b>C.</b>204</div>
+      <div class="opt"><b>D.</b>20.04</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="no">9.</span><span class="st">★★★★★</span>某停车场规定：停车 1 小时以内（含 1 小时）收费 5 元，超过 1 小时的部分每小时收费 2.5 元（不足 1 小时按 1 小时计算）。李叔叔停车 2.5 小时，应付停车费（　　）
+    <div class="opts c4">
+      <div class="opt"><b>A.</b>6.25 元</div>
+      <div class="opt"><b>B.</b>10 元</div>
+      <div class="opt"><b>C.</b>8.75 元</div>
+      <div class="opt"><b>D.</b>11.25 元</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="no">10.</span><span class="st">★★★★</span>计算 8.8 × 1.25，结果是（　　）
+    <div class="opts c4">
+      <div class="opt"><b>A.</b>1.1</div>
+      <div class="opt"><b>B.</b>88</div>
+      <div class="opt"><b>C.</b>110</div>
+      <div class="opt"><b>D.</b>11</div>
+    </div>
+  </div>
+
+  <h2 class="sec"><span>二、填空题</span><em>每小题 3 分，共 18 分</em></h2>
+
+  <div class="q">
+    <span class="no">11.</span><span class="st">★★</span>直接写出得数：0.4 × 7 = <span class="blank n"></span>；　1.25 × 8 = <span class="blank n"></span>；　0.6 × 0.9 = <span class="blank n"></span>。
+  </div>
+
+  <div class="q">
+    <span class="no">12.</span><span class="st">★★★</span>根据 18 × 23 = 414，直接写出下面各题的积：1.8 × 2.3 = <span class="blank n"></span>；　0.18 × 23 = <span class="blank n"></span>；　1.8 × 0.23 = <span class="blank n"></span>。
+  </div>
+
+  <div class="q">
+    <span class="no">13.</span><span class="st">★★★</span>列竖式计算：2.6 × 1.5 = <span class="blank n"></span>；　0.32 × 0.25 = <span class="blank n"></span>；　4.05 × 1.2 = <span class="blank n"></span>。
+  </div>
+
+  <div class="q">
+    <span class="no">14.</span><span class="st">★★★★</span>3.28 × 0.45 的积是 <span class="blank"></span>；保留两位小数约是 <span class="blank"></span>；精确到十分位约是 <span class="blank"></span>。
+  </div>
+
+  <div class="q">
+    <span class="no">15.</span><span class="st">★★★</span>在横线上填上“＞”“＜”或“＝”：4.5 × 0.9 <span class="blank n"></span> 4.5；　1.8 × 1.2 <span class="blank n"></span> 1.8；　3.6 × 0.8 <span class="blank n"></span> 3.6 × 1.2。
+  </div>
+
+  <div class="q">
+    <span class="no">16.</span><span class="st">★★★★</span>两个因数的积是 24。如果一个因数扩大到原来的 10 倍，另一个因数不变，积是 <span class="blank n"></span>；如果两个因数都扩大到原来的 10 倍，积是 <span class="blank n"></span>；如果一个因数扩大到原来的 10 倍，另一个因数缩小到原来的 <span class="frac"><em>1</em><em>10</em></span>，积是 <span class="blank n"></span>。
+  </div>
+
+</section>
+
+<!-- ==================== 第 2 页：解答题 + 教师答案条 ==================== -->
+<section class="sheet" style="break-before:page;page-break-before:always;">
+
+  <header class="doc-head" style="display:flex;justify-content:space-between;align-items:baseline;padding-bottom:4px;">
+    <span class="kicker" style="margin:0;letter-spacing:2px;">小 数 乘 法 · 经 典 / 易 错 / 高 频 卷</span>
+    <span class="doc-sub" style="font-size:8.8pt;">第 2 页（共 2 页）</span>
+  </header>
+
+  <h2 class="sec" style="margin-top:8px;"><span>三、解答题</span><em>共 52 分（17 题 12 分，18 题 12 分，19 题 14 分，20 题 14 分）</em></h2>
+
+  <div class="solve">
+    <div class="stem"><span class="no">17.</span><span class="st">★★★</span>（每小题 4 分，共 12 分）</div>
+    <div class="sub"><span class="tag">（1）</span><span>3.6 × 1.5</span></div>
+    <div class="lines"></div>
+    <div class="sub"><span class="tag">（2）</span><span>0.28 × 0.35</span></div>
+    <div class="lines"></div>
+    <div class="sub"><span class="tag">（3）</span><span>4.05 × 2.4</span></div>
+    <div class="lines"></div>
+  </div>
+
+  <div class="solve">
+    <div class="stem"><span class="no">18.</span><span class="st">★★★★</span>（每小题 4 分，共 12 分）</div>
+    <div class="sub"><span class="tag">（1）</span><span>0.25 × 3.6 × 0.4</span></div>
+    <div class="lines"></div>
+    <div class="sub"><span class="tag">（2）</span><span>2.5 × (4 + 0.4)</span></div>
+    <div class="lines"></div>
+    <div class="sub"><span class="tag">（3）</span><span>3.6 × 99 + 3.6</span></div>
+    <div class="lines"></div>
+  </div>
+
+  <div class="solve">
+    <div class="stem"><span class="no">19.</span><span class="st">★★★★</span>（本题 14 分）</div>
+
+    <div class="sub" style="margin-left:0;">
+      <span class="tag">（1）</span>
+      <span>每千克苹果 8.5 元，妈妈买了 2.4 千克，付给营业员 30 元，应找回多少元？<span style="font-size:8.6pt;color:#5c655f;">（8 分）</span></span>
+    </div>
+    <div class="lines m" style="margin-left:20px;"></div>
+
+    <div class="sub" style="margin-left:0;">
+      <span class="tag">（2）</span>
+      <span>一块长方形玻璃长 1.25 米，宽 0.8 米，每平方米售价 45 元。这块玻璃的面积是多少平方米？买这块玻璃需要多少元？<span style="font-size:8.6pt;color:#5c655f;">（6 分）</span></span>
+    </div>
+    <div class="lines" style="margin-left:20px;"></div>
+  </div>
+
+  <div class="solve">
+    <div class="stem"><span class="no">20.</span><span class="st">★★★★★</span>（本题 14 分）</div>
+
+    <div class="sub" style="margin-left:0;">
+      <span class="tag">（1）</span>
+      <span>某市出租车收费标准：3 km 及以内 8 元；超过 3 km 的部分，每千米 1.8 元（不足 1 km 按 1 km 计算）。王叔叔乘出租车行驶了 6.4 km，应付车费多少元？<span style="font-size:8.6pt;color:#5c655f;">（7 分）</span></span>
+    </div>
+    <div class="lines m" style="margin-left:20px;"></div>
+
+    <div class="sub" style="margin-left:0;">
+      <span class="tag">（2）</span>
+      <span>小马虎在计算“3.6 乘一个数”时，把 3.6 看成了 36，结果比正确的积多了 324。正确的积是多少？<span style="font-size:8.6pt;color:#5c655f;">（7 分）</span></span>
+    </div>
+    <div class="lines m" style="margin-left:20px;"></div>
+  </div>
+
+  <div class="ansbar">
+    <div class="lab">教 师 用 · 答 案 与 易 错 提 示（可 沿 虚 线 裁 下）</div>
+    <div class="cols">
+      <div>
+        <p><b>答案速查　</b>1. B　2. D　3. A　4. C　5. B　6. D　7. C　8. A　9. B　10. D</p>
+        <p><b>11.</b> 2.8；10；0.54　<b>12.</b> 4.14；4.14；0.414　<b>13.</b> 3.9；0.08；4.86</p>
+        <p><b>14.</b> 1.476；1.48；1.5　<b>15.</b> ＜；＞；＜　<b>16.</b> 240；2400；24</p>
+        <p><b>17.</b>（1） 5.4　（2） 0.098　（3） 9.72</p>
+        <p><b>18.</b>（1） 0.36　（2） 11　（3） 360</p>
+        <p><b>19.</b>（1） 9.6 元　（2） 1；45</p>
+        <p><b>20.</b>（1） 15.2 元　（2） 36</p>
+      </div>
+      <div>
+        <p class="k"><b>易错提示</b></p>
+        <p>① 积的小数位数等于两个因数小数位数之和，位数不够用 0 补足：0.28 × 0.35 = 0.098（第 17 题）。</p>
+        <p>② 先按整数算出积，再点小数点；末尾的 0 要去掉（第 2、13 题）。</p>
+        <p>③ 一个数（0 除外）乘小于 1 的数，积比原数小；乘大于 1 的数，积比原数大（第 5、15 题）。</p>
+        <p>④ 分段计费中“不足 1 km 按 1 km 算”：6.4 km 超出部分要按 4 km 计算（第 9、20 题）。</p>
+        <p>⑤ 简算常用凑整：0.125 × 8 = 1，2.5 × 4 = 10；3.6 × 99 + 3.6 = 3.6 × 100（第 6、18 题）。</p>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<div class="screen-tip">按 Ctrl / ⌘ + P 打印，纸张选 A4、缩放 100%、边距“默认”，即为 2 页。</div>
+
+<script src="../assets/js/h5-data.js"></script>
+<script src="../assets/js/h5.js"></script>
+</body>
+</html>

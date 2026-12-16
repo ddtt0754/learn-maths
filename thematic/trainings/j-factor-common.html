@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-exam="j-factor-common">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>八年级上册 提公因式法 经典/易错/高频卷（A4两页）</title>
+<style>
+  @page { size: A4; margin: 14mm 15mm 12mm; }
+
+  :root{
+    --ink:#1a1d1a;
+    --sub:#5c655f;
+    --line:#c8cfc6;
+    --soft:#f5f7f3;
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+
+  body{
+    background:#e9ebe6;color:var(--ink);
+    font-family:"Times New Roman","Songti SC","SimSun",serif;
+    font-size:10pt;line-height:1.45;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact;
+  }
+
+  .sheet{
+    width:210mm;min-height:297mm;margin:16px auto;
+    padding:14mm 15mm 12mm;background:#fff;
+    box-shadow:0 4px 22px rgba(20,28,22,.13);position:relative;
+  }
+
+  /* ---------- 卷头 ---------- */
+  .doc-head{text-align:center;border-bottom:1.6pt solid var(--ink);padding-bottom:5px;}
+  .kicker{
+    font-family:"Heiti SC","Microsoft YaHei","SimHei",sans-serif;
+    font-size:7.8pt;letter-spacing:4px;color:#7b847d;margin-bottom:1px;
+  }
+  h1{font-family:"Heiti SC","Microsoft YaHei","SimHei",sans-serif;
+    font-size:16.5pt;font-weight:700;letter-spacing:2px;margin:0 0 3px;line-height:1.26;}
+  .doc-sub{font-size:8.8pt;color:var(--sub);letter-spacing:.5px;margin:0;}
+
+  .meta{display:flex;justify-content:space-between;gap:12px;font-size:9.2pt;color:#2b312c;
+    padding:6px 2px 5px;border-bottom:1px dashed #b5bdb4;margin-bottom:6px;}
+  .meta i{font-style:normal;display:inline-block;min-width:70px;border-bottom:1px solid #6d766f;height:13px;vertical-align:-2px;}
+
+  .notice{border:1px solid #d5dbd2;background:var(--soft);padding:3px 8px;
+    font-size:8.2pt;color:#4b544d;line-height:1.55;}
+  .notice b{font-weight:700;}
+
+  /* ---------- 大题 ---------- */
+  h2.sec{font-family:"Heiti SC","Microsoft YaHei","SimHei",sans-serif;
+    font-size:10.6pt;font-weight:700;letter-spacing:.4px;
+    margin:6px 0 4px;padding-bottom:2px;border-bottom:1px solid #9aa49b;
+    display:flex;align-items:baseline;justify-content:space-between;}
+  h2.sec em{font-style:normal;font-family:"Times New Roman","SimSun",serif;font-size:8.6pt;font-weight:400;color:var(--sub);}
+
+  /* ---------- 题目 ---------- */
+  .q{font-size:10.2pt;margin:0 0 4px;break-inside:avoid;page-break-inside:avoid;}
+  .q .no{font-weight:700;margin-right:2px;}
+  .st{font-family:"Segoe UI Symbol","Microsoft YaHei",sans-serif;font-size:7.8pt;color:#7d8a81;letter-spacing:.2px;margin-left:3px;}
+  .opts{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px;margin:0 0 0 18px;line-height:1.3;}
+  .opts.c4{grid-template-columns:repeat(4,1fr);gap:1px 8px;line-height:1.12;}
+  .opt{font-size:9.8pt;white-space:nowrap;line-height:1.3;}
+  .opts.c4 .opt{text-align:center;line-height:1.12;}
+  .opt b{font-weight:400;margin-right:2px;}
+
+  .blank{display:inline-block;min-width:56px;border-bottom:1px solid #5d665f;height:12px;vertical-align:-1px;margin:0 2px;}
+  .blank.w{min-width:96px;}
+  .blank.n{min-width:36px;}
+
+  /* ---------- 分数 ---------- */
+  .frac{
+    display:inline-flex;flex-direction:column;align-items:center;
+    vertical-align:-0.2em;line-height:1.02;font-size:.72em;margin:0 3px;
+  }
+  .frac em{font-style:normal;display:block;padding:0 4px;}
+  .frac em:first-child{border-bottom:1px solid currentColor;margin-bottom:1px;}
+  .mixed{white-space:nowrap;}
+
+  /* ---------- 解答题 ---------- */
+  .solve{margin:0 0 2px;break-inside:avoid;page-break-inside:avoid;}
+  .stem{font-size:10.2pt;margin-bottom:1px;}
+  .sub{display:flex;gap:4px;font-size:10.2pt;margin:0 0 0 16px;line-height:1.45;}
+  .sub .tag{flex:0 0 auto;}
+  .lines{margin:1px 0 3px 38px;height:34px;
+    background-image:repeating-linear-gradient(to bottom,#e2e6de 0 1px,#fff 1px 22px);}
+  .lines.m{height:46px;}
+  .lines.l{height:72px;}
+
+  /* ---------- 教师答案条 ---------- */
+  .ansbar{
+    margin-top:5px;border-top:1.2px dashed #a9b2aa;padding-top:5px;
+    font-size:7.4pt;line-height:1.42;color:#414a43;
+  }
+  .ansbar .lab{
+    font-family:"Heiti SC","Microsoft YaHei","SimHei",sans-serif;
+    font-size:7.2pt;color:#8a938c;letter-spacing:1px;text-align:right;margin-bottom:2px;
+  }
+  .ansbar .cols{display:grid;grid-template-columns:1.14fr 1fr;gap:0 12px;}
+  .ansbar b{font-family:"Heiti SC","Microsoft YaHei","SimHei",sans-serif;font-weight:700;}
+  .ansbar p{margin:0 0 2px;}
+  .ansbar .k{color:#7c887f;}
+
+  .screen-tip{width:210mm;margin:14px auto 0;font-family:"Heiti SC","Microsoft YaHei",sans-serif;
+    font-size:9pt;color:#68716a;text-align:center;}
+
+  /* ---------- 草稿区 ---------- */
+  .draft{
+    margin-top:8px;border:1px solid #d5dbd2;height:17mm;position:relative;
+    background-image:repeating-linear-gradient(to bottom,#eef1ea 0 1px,#fff 1px 22px);
+  }
+  .draft-title{
+    position:absolute;top:-9px;left:50%;transform:translateX(-50%);
+    background:#fff;padding:0 10px;font-size:7.8pt;color:#8a938c;letter-spacing:3px;
+    font-family:"Heiti SC","Microsoft YaHei","SimHei",sans-serif;
+  }
+
+  @media print{
+    body{background:#fff;}
+    .sheet{width:auto;min-height:0;margin:0;padding:0;box-shadow:none;}
+    .screen-tip{display:none;}
+  }
+  @media screen and (max-width:900px){
+    .sheet,.screen-tip{width:auto;margin:10px;}
+    .opts,.opts.c4{grid-template-columns:1fr;gap:0 12px;}
+    .opts.c4 .opt{text-align:left;}
+    .ansbar .cols{grid-template-columns:1fr;}
+  }
+</style>
+<!-- embed-host: 仅在训练主页 iframe 中优化屏幕阅读；打印样式保持原样 -->
+<style id="embed-host-style">
+  @media screen {
+    body { background: #eef3f1; }
+    .sheet {
+      box-shadow: 0 2px 6px rgba(20, 46, 34, .06), 0 22px 48px -18px rgba(20, 46, 34, .24);
+    }
+    .screen-tip { display: none; }
+  }
+  @media screen and (max-width: 640px) {
+    .sheet { margin: 10px; padding: 11mm 6mm 10mm; }
+    .doc-head { padding-bottom: 5px; }
+    .doc-head h1 {
+      font-size: 15pt;
+      line-height: 1.36;
+      letter-spacing: .4px;
+      text-wrap: balance;
+    }
+    .doc-sub { padding: 0 2px; line-height: 1.65; word-break: keep-all; }
+    .notice, .ansbar, .sub, .stem { overflow-wrap: anywhere; }
+    .opts, .opts.c4 { grid-template-columns: 1fr; gap: 2px 0; }
+    .opt {
+      white-space: normal;
+      overflow-wrap: anywhere;
+      line-height: 1.55;
+      padding-left: 1.35em;
+      text-indent: -1.35em;
+    }
+    .opts.c4 .opt { padding-left: 0; text-indent: 0; text-align: left; }
+    .opt b { display: inline-block; min-width: 1.1em; }
+    /* text-indent 会被 .frac 内的分子、分母继承，必须在此复位，否则分子会被裁掉 */
+    .opt .frac, .opt .frac em { text-indent: 0; }
+    .sub { margin-left: 10px; gap: 3px; }
+    .lines { margin-left: 30px; }
+    .lines.m, .lines.l { margin-left: 12px; }
+    .ansbar .cols { grid-template-columns: 1fr; }
+  }
+  @media screen and (max-width: 440px) {
+    .doc-head h1 { font-size: 14pt; letter-spacing: .2px; }
+    .kicker { letter-spacing: 3px; }
+  }
+</style>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/h5.css">
+</head>
+
+<body>
+
+<!-- ==================== 第 1 页：选择题 + 填空题 ==================== -->
+<section class="sheet">
+
+  <header class="doc-head">
+    <div class="kicker">M A T H E M A T I C S</div>
+    <h1><span class="h1-main">提公因式法</span> <span class="h1-tag">经典/易错/高频卷</span></h1>
+    <p class="doc-sub">八年级上册 · 第 14 章 · 满分 100 分 · 建议用时 60 分钟</p>
+  </header>
+
+  <div class="meta">
+    <div>姓名 <i></i>　班级 <i></i></div>
+    <div>得分 <i style="min-width:52px"></i></div>
+  </div>
+
+  <div class="notice">
+    <b>说明：</b>全卷 20 题按菁优网 2–5★ 经典/易错/高频考题改编（★★∶★★★∶★★★★∶★★★★★ 题量比 2∶8∶8∶2），题号后 ★★★ 为建议难度（选编者标注，非题库原始星级）。<b>作答要求：</b>把一个多项式化成几个整式的积的形式叫因式分解；公因式的系数取各项系数的最大公因数，字母取各项都含有的相同字母，指数取最低次；提公因式后括号里不能漏掉 1。
+  </div>
+
+  <h2 class="sec"><span>一、选择题</span><em>每小题 3 分，共 30 分</em></h2>
+
+  <div class="q">
+    <span class="no">1.</span><span class="st">★★</span>下列变形中，属于因式分解的是（　　）
+    <div class="opts">
+      <div class="opt"><b>A.</b>(x + 1)(x − 1) = x<sup>2</sup> − 1</div>
+      <div class="opt"><b>B.</b>x<sup>2</sup> − 2x + 1 = (x − 1)<sup>2</sup></div>
+      <div class="opt"><b>C.</b>x<sup>2</sup> + 2x + 1 = x(x + 2) + 1</div>
+      <div class="opt"><b>D.</b>x<sup>2</sup> − 4 + x = (x + 2)(x − 2) + x</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="no">2.</span><span class="st">★★★</span>多项式 6a<sup>2</sup>b − 3ab<sup>2</sup> 的公因式是（　　）
+    <div class="opts c4">
+      <div class="opt"><b>A.</b>3ab</div>
+      <div class="opt"><b>B.</b>3a<sup>2</sup>b<sup>2</sup></div>
+      <div class="opt"><b>C.</b>3a<sup>2</sup>b</div>
+      <div class="opt"><b>D.</b>ab<sup>2</sup></div>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="no">3.</span><span class="st">★★★</span>分解因式 4x<sup>2</sup> − 2x 的结果是（　　）
+    <div class="opts c4">
+      <div class="opt"><b>A.</b>2x(2x − 1)</div>
+      <div class="opt"><b>B.</b>2x(2x + 1)</div>
+      <div class="opt"><b>C.</b>2(2x<sup>2</sup> − x)</div>
+      <div class="opt"><b>D.</b>x(4x − 2)</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="no">4.</span><span class="st">★★★</span>分解因式 −3a<sup>2</sup> + 6ab 的结果是（　　）
+    <div class="opts c4">
+      <div class="opt"><b>A.</b>−3a(a − 2b)</div>
+      <div class="opt"><b>B.</b>−3a(a + 2b)</div>
+      <div class="opt"><b>C.</b>3a(a − 2b)</div>
+      <div class="opt"><b>D.</b>−3a(b + 2a)</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="no">5.</span><span class="st">★★★</span>多项式 m(a − b) + n(b − a) 的公因式是（　　）
+    <div class="opts c4">
+      <div class="opt"><b>A.</b>a − b</div>
+      <div class="opt"><b>B.</b>b − a</div>
+      <div class="opt"><b>C.</b>m + n</div>
+      <div class="opt"><b>D.</b>m − n</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="no">6.</span><span class="st">★★★</span>分解因式 x<sup>2</sup> − x 时，提出公因式 x 后，另一个因式是（　　）
+    <div class="opts c4">
+      <div class="opt"><b>A.</b>x</div>
+      <div class="opt"><b>B.</b>x − 1</div>
+      <div class="opt"><b>C.</b>x + 1</div>
+      <div class="opt"><b>D.</b>1</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="no">7.</span><span class="st">★★★★</span>分解因式 2a(x − y) − 3b(y − x) 的结果是（　　）
+    <div class="opts c4">
+      <div class="opt"><b>A.</b>(x − y)(2a + 3b)</div>
+      <div class="opt"><b>B.</b>(x − y)(2a − 3b)</div>
+      <div class="opt"><b>C.</b>(x + y)(2a − 3b)</div>
+      <div class="opt"><b>D.</b>(x − y)(3b − 2a)</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="no">8.</span><span class="st">★★★★</span>计算 2.4 × 98 + 2.4 × 2 的结果是（　　）
+    <div class="opts c4">
+      <div class="opt"><b>A.</b>240</div>
+      <div class="opt"><b>B.</b>24</div>
+      <div class="opt"><b>C.</b>230</div>
+      <div class="opt"><b>D.</b>250</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="no">9.</span><span class="st">★★★★</span>若 a − b = 3，则 a(a − b) − b(a − b) 的值为（　　）
+    <div class="opts c4">
+      <div class="opt"><b>A.</b>9</div>
+      <div class="opt"><b>B.</b>3</div>
+      <div class="opt"><b>C.</b>−9</div>
+      <div class="opt"><b>D.</b>6</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="no">10.</span><span class="st">★★★★</span>下列多项式中，能用提公因式法分解因式的是（　　）
+    <div class="opts c4">
+      <div class="opt"><b>A.</b>x<sup>2</sup> + 2x</div>
+      <div class="opt"><b>B.</b>x<sup>2</sup> − 4</div>
+      <div class="opt"><b>C.</b>x<sup>2</sup> + 2x + 1</div>
+      <div class="opt"><b>D.</b>x<sup>2</sup> + 4</div>
+    </div>
+  </div>
+
+  <h2 class="sec"><span>二、填空题</span><em>每小题 3 分，共 18 分</em></h2>
+
+  <div class="q">
+    <span class="no">11.</span><span class="st">★★</span>因式分解与整式乘法是 <span class="blank w"></span> 的变形；分解因式：3a + 6 = <span class="blank w"></span>。
+  </div>
+
+  <div class="q">
+    <span class="no">12.</span><span class="st">★★★</span>多项式 8a<sup>3</sup>b<sup>2</sup> − 12a<sup>2</sup>b 的公因式是 <span class="blank w"></span>。
+  </div>
+
+  <div class="q">
+    <span class="no">13.</span><span class="st">★★★</span>分解因式：m<sup>2</sup> − 3m = <span class="blank w"></span>；2x<sup>2</sup>y + 4xy = <span class="blank w"></span>。
+  </div>
+
+  <div class="q">
+    <span class="no">14.</span><span class="st">★★★★</span>分解因式：−6x<sup>2</sup> + 9x = <span class="blank w"></span>；a(a − b) − (b − a) = <span class="blank w"></span>。
+  </div>
+
+  <div class="q">
+    <span class="no">15.</span><span class="st">★★★★</span>计算：39 × 37 + 39 × 63 = <span class="blank n"></span>；若 a − b = 2，则 5a − 5b = <span class="blank n"></span>。
+  </div>
+
+  <div class="q">
+    <span class="no">16.</span><span class="st">★★★★★</span>已知 a + b = 3，ab = 2，则 a<sup>2</sup>b + ab<sup>2</sup> = <span class="blank n"></span>。
+  </div>
+
+</section>
+
+<!-- ==================== 第 2 页：解答题 + 教师答案条 ==================== -->
+<section class="sheet" style="break-before:page;page-break-before:always;">
+
+  <header class="doc-head" style="display:flex;justify-content:space-between;align-items:baseline;padding-bottom:4px;">
+    <span class="kicker" style="margin:0;letter-spacing:2px;">提 公 因 式 法 · 经 典 / 易 错 / 高 频 卷</span>
+    <span class="doc-sub" style="font-size:8.8pt;">第 2 页（共 2 页）</span>
+  </header>
+
+  <h2 class="sec" style="margin-top:8px;"><span>三、解答题</span><em>共 52 分（17 题 12 分，18 题 12 分，19 题 14 分，20 题 14 分）</em></h2>
+
+  <div class="solve">
+    <div class="stem"><span class="no">17.</span><span class="st">★★★</span>（每小题 4 分，共 12 分）</div>
+    <div class="sub"><span class="tag">（1）</span><span>分解因式：5x<sup>2</sup> − 10x。</span></div>
+    <div class="lines"></div>
+    <div class="sub"><span class="tag">（2）</span><span>分解因式：3a<sup>2</sup> + 6ab。</span></div>
+    <div class="lines"></div>
+    <div class="sub"><span class="tag">（3）</span><span>分解因式：x<sup>3</sup> − x<sup>2</sup>。</span></div>
+    <div class="lines"></div>
+  </div>
+
+  <div class="solve">
+    <div class="stem"><span class="no">18.</span><span class="st">★★★★</span>（每小题 4 分，共 12 分）</div>
+    <div class="sub"><span class="tag">（1）</span><span>分解因式：2m(x − y) + 3n(x − y)。</span></div>
+    <div class="lines"></div>
+    <div class="sub"><span class="tag">（2）</span><span>分解因式：a<sup>2</sup>(x − 2) − a(2 − x)。</span></div>
+    <div class="lines"></div>
+    <div class="sub"><span class="tag">（3）</span><span>分解因式：6a<sup>2</sup>b − 9ab<sup>2</sup> + 3ab。</span></div>
+    <div class="lines"></div>
+  </div>
+
+  <div class="solve">
+    <div class="stem"><span class="no">19.</span><span class="st">★★★★★</span>（本题 14 分）</div>
+
+    <div class="sub" style="margin-left:0;">
+      <span class="tag">（1）</span>
+      <span>利用因式分解计算：2.6 × 199 + 2.6；3.14 × 101 − 3.14。<span style="font-size:8.6pt;color:#5c655f;">（8 分）</span></span>
+    </div>
+    <div class="lines" style="margin-left:20px;"></div>
+
+    <div class="sub" style="margin-left:0;">
+      <span class="tag">（2）</span>
+      <span>已知 a + b = 5，ab = 3，求 a<sup>2</sup>b + ab<sup>2</sup> 的值。<span style="font-size:8.6pt;color:#5c655f;">（6 分）</span></span>
+    </div>
+    <div class="lines" style="margin-left:20px;"></div>
+  </div>
+
+  <div class="solve">
+    <div class="stem"><span class="no">20.</span><span class="st">★★★★</span>（本题 14 分）</div>
+
+    <div class="sub" style="margin-left:0;">
+      <span class="tag">（1）</span>
+      <span>已知 a − b = −1，求 a(a − b) + b(b − a) 的值；已知 x + y = 3，求 2x + 2y − 1 的值。<span style="font-size:8.6pt;color:#5c655f;">（8 分）</span></span>
+    </div>
+    <div class="lines" style="margin-left:20px;"></div>
+
+    <div class="sub" style="margin-left:0;">
+      <span class="tag">（2）</span>
+      <span>已知 m<sup>2</sup> + m − 1 = 0，求 m<sup>3</sup> + 2m<sup>2</sup> + 2024 的值。<span style="font-size:8.6pt;color:#5c655f;">（6 分）</span></span>
+    </div>
+    <div class="lines" style="margin-left:20px;"></div>
+  </div>
+
+  <div class="ansbar">
+    <div class="lab">教 师 用 · 答 案 与 易 错 提 示（可 沿 虚 线 裁 下）</div>
+    <div class="cols">
+      <div>
+        <p><b>答案速查　</b>1. B　2. A　3. A　4. A　5. A　6. B　7. A　8. A　9. A　10. A</p>
+        <p><b>11.</b> 互逆；3(a + 2)　<b>12.</b> 4a^2b　<b>13.</b> m(m − 3)；2xy(x + 2)</p>
+        <p><b>14.</b> −3x(2x − 3)；(a − b)(a + 1)　<b>15.</b> 3900；10　<b>16.</b> 6</p>
+        <p><b>17.</b>（1） 5x(x − 2)　（2） 3a(a + 2b)　（3） x^2(x − 1)</p>
+        <p><b>18.</b>（1） (x − y)(2m + 3n)　（2） a(x − 2)(a + 1)　（3） 3ab(2a − 3b + 1)</p>
+        <p><b>19.</b>（1） 520；314　（2） 15</p>
+        <p><b>20.</b>（1） 1；5　（2） 2025</p>
+      </div>
+      <div>
+        <p class="k"><b>易错提示</b></p>
+        <p>① 因式分解的结果必须是几个整式的积，且要分解到不能再分解（第 1 题）。</p>
+        <p>② 公因式：系数取最大公因数，字母取公共字母、指数取最低次（第 2、12 题）。</p>
+        <p>③ 首项是负的，通常先提负号，括号里各项都要变号（第 4、14 题）。</p>
+        <p>④ 提公因式后，某一项被全部提出时要补上 1（第 6、18 题）。</p>
+        <p>⑤ 互为相反数的式子，如 (b − a) = −(a − b)，先统一再提公因式（第 5、7、18 题）。</p>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<div class="screen-tip">按 Ctrl / ⌘ + P 打印，纸张选 A4、缩放 100%、边距“默认”，即为 2 页。</div>
+
+<script src="../assets/js/h5-data.js"></script>
+<script src="../assets/js/h5.js"></script>
+</body>
+</html>

@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-exam="primary-letter-algebra">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>五年级上册 用字母表示数 经典/易错/高频卷（A4两页）</title>
+<style>
+  @page { size: A4; margin: 14mm 15mm 12mm; }
+
+  :root{
+    --ink:#1a1d1a;
+    --sub:#5c655f;
+    --line:#c8cfc6;
+    --soft:#f5f7f3;
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+
+  body{
+    background:#e9ebe6;color:var(--ink);
+    font-family:"Times New Roman","Songti SC","SimSun",serif;
+    font-size:10pt;line-height:1.45;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact;
+  }
+
+  .sheet{
+    width:210mm;min-height:297mm;margin:16px auto;
+    padding:14mm 15mm 12mm;background:#fff;
+    box-shadow:0 4px 22px rgba(20,28,22,.13);position:relative;
+  }
+
+  /* ---------- 卷头 ---------- */
+  .doc-head{text-align:center;border-bottom:1.6pt solid var(--ink);padding-bottom:5px;}
+  .kicker{
+    font-family:"Heiti SC","Microsoft YaHei","SimHei",sans-serif;
+    font-size:7.8pt;letter-spacing:4px;color:#7b847d;margin-bottom:1px;
+  }
+  h1{font-family:"Heiti SC","Microsoft YaHei","SimHei",sans-serif;
+    font-size:16.5pt;font-weight:700;letter-spacing:2px;margin:0 0 3px;line-height:1.26;}
+  .doc-sub{font-size:8.8pt;color:var(--sub);letter-spacing:.5px;margin:0;}
+
+  .meta{display:flex;justify-content:space-between;gap:12px;font-size:9.2pt;color:#2b312c;
+    padding:6px 2px 5px;border-bottom:1px dashed #b5bdb4;margin-bottom:6px;}
+  .meta i{font-style:normal;display:inline-block;min-width:70px;border-bottom:1px solid #6d766f;height:13px;vertical-align:-2px;}
+
+  .notice{border:1px solid #d5dbd2;background:var(--soft);padding:3px 8px;
+    font-size:8.2pt;color:#4b544d;line-height:1.55;}
+  .notice b{font-weight:700;}
+
+  /* ---------- 大题 ---------- */
+  h2.sec{font-family:"Heiti SC","Microsoft YaHei","SimHei",sans-serif;
+    font-size:10.6pt;font-weight:700;letter-spacing:.4px;
+    margin:6px 0 4px;padding-bottom:2px;border-bottom:1px solid #9aa49b;
+    display:flex;align-items:baseline;justify-content:space-between;}
+  h2.sec em{font-style:normal;font-family:"Times New Roman","SimSun",serif;font-size:8.6pt;font-weight:400;color:var(--sub);}
+
+  /* ---------- 题目 ---------- */
+  .q{font-size:10.2pt;margin:0 0 4px;break-inside:avoid;page-break-inside:avoid;}
+  .q .no{font-weight:700;margin-right:2px;}
+  .st{font-family:"Segoe UI Symbol","Microsoft YaHei",sans-serif;font-size:7.8pt;color:#7d8a81;letter-spacing:.2px;margin-left:3px;}
+  .opts{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px;margin:0 0 0 18px;line-height:1.3;}
+  .opts.c4{grid-template-columns:repeat(4,1fr);gap:1px 8px;line-height:1.12;}
+  .opt{font-size:9.8pt;white-space:nowrap;line-height:1.3;}
+  .opts.c4 .opt{text-align:center;line-height:1.12;}
+  .opt b{font-weight:400;margin-right:2px;}
+
+  .blank{display:inline-block;min-width:56px;border-bottom:1px solid #5d665f;height:12px;vertical-align:-1px;margin:0 2px;}
+  .blank.w{min-width:96px;}
+  .blank.n{min-width:36px;}
+
+  /* ---------- 分数 ---------- */
+  .frac{
+    display:inline-flex;flex-direction:column;align-items:center;
+    vertical-align:-0.2em;line-height:1.02;font-size:.72em;margin:0 3px;
+  }
+  .frac em{font-style:normal;display:block;padding:0 4px;}
+  .frac em:first-child{border-bottom:1px solid currentColor;margin-bottom:1px;}
+  .mixed{white-space:nowrap;}
+
+  /* ---------- 解答题 ---------- */
+  .solve{margin:0 0 2px;break-inside:avoid;page-break-inside:avoid;}
+  .stem{font-size:10.2pt;margin-bottom:1px;}
+  .sub{display:flex;gap:4px;font-size:10.2pt;margin:0 0 0 16px;line-height:1.45;}
+  .sub .tag{flex:0 0 auto;}
+  .lines{margin:1px 0 3px 38px;height:34px;
+    background-image:repeating-linear-gradient(to bottom,#e2e6de 0 1px,#fff 1px 22px);}
+  .lines.m{height:46px;}
+  .lines.l{height:72px;}
+
+  /* ---------- 教师答案条 ---------- */
+  .ansbar{
+    margin-top:5px;border-top:1.2px dashed #a9b2aa;padding-top:5px;
+    font-size:7.4pt;line-height:1.42;color:#414a43;
+  }
+  .ansbar .lab{
+    font-family:"Heiti SC","Microsoft YaHei","SimHei",sans-serif;
+    font-size:7.2pt;color:#8a938c;letter-spacing:1px;text-align:right;margin-bottom:2px;
+  }
+  .ansbar .cols{display:grid;grid-template-columns:1.14fr 1fr;gap:0 12px;}
+  .ansbar b{font-family:"Heiti SC","Microsoft YaHei","SimHei",sans-serif;font-weight:700;}
+  .ansbar p{margin:0 0 2px;}
+  .ansbar .k{color:#7c887f;}
+
+  .screen-tip{width:210mm;margin:14px auto 0;font-family:"Heiti SC","Microsoft YaHei",sans-serif;
+    font-size:9pt;color:#68716a;text-align:center;}
+
+  /* ---------- 草稿区 ---------- */
+  .draft{
+    margin-top:8px;border:1px solid #d5dbd2;height:17mm;position:relative;
+    background-image:repeating-linear-gradient(to bottom,#eef1ea 0 1px,#fff 1px 22px);
+  }
+  .draft-title{
+    position:absolute;top:-9px;left:50%;transform:translateX(-50%);
+    background:#fff;padding:0 10px;font-size:7.8pt;color:#8a938c;letter-spacing:3px;
+    font-family:"Heiti SC","Microsoft YaHei","SimHei",sans-serif;
+  }
+
+  @media print{
+    body{background:#fff;}
+    .sheet{width:auto;min-height:0;margin:0;padding:0;box-shadow:none;}
+    .screen-tip{display:none;}
+  }
+  @media screen and (max-width:900px){
+    .sheet,.screen-tip{width:auto;margin:10px;}
+    .opts,.opts.c4{grid-template-columns:1fr;gap:0 12px;}
+    .opts.c4 .opt{text-align:left;}
+    .ansbar .cols{grid-template-columns:1fr;}
+  }
+</style>
+<!-- embed-host: 仅在训练主页 iframe 中优化屏幕阅读；打印样式保持原样 -->
+<style id="embed-host-style">
+  @media screen {
+    body { background: #eef3f1; }
+    .sheet {
+      box-shadow: 0 2px 6px rgba(20, 46, 34, .06), 0 22px 48px -18px rgba(20, 46, 34, .24);
+    }
+    .screen-tip { display: none; }
+  }
+  @media screen and (max-width: 640px) {
+    .sheet { margin: 10px; padding: 11mm 6mm 10mm; }
+    .doc-head { padding-bottom: 5px; }
+    .doc-head h1 {
+      font-size: 15pt;
+      line-height: 1.36;
+      letter-spacing: .4px;
+      text-wrap: balance;
+    }
+    .doc-sub { padding: 0 2px; line-height: 1.65; word-break: keep-all; }
+    .notice, .ansbar, .sub, .stem { overflow-wrap: anywhere; }
+    .opts, .opts.c4 { grid-template-columns: 1fr; gap: 2px 0; }
+    .opt {
+      white-space: normal;
+      overflow-wrap: anywhere;
+      line-height: 1.55;
+      padding-left: 1.35em;
+      text-indent: -1.35em;
+    }
+    .opts.c4 .opt { padding-left: 0; text-indent: 0; text-align: left; }
+    .opt b { display: inline-block; min-width: 1.1em; }
+    /* text-indent 会被 .frac 内的分子、分母继承，必须在此复位，否则分子会被裁掉 */
+    .opt .frac, .opt .frac em { text-indent: 0; }
+    .sub { margin-left: 10px; gap: 3px; }
+    .lines { margin-left: 30px; }
+    .lines.m, .lines.l { margin-left: 12px; }
+    .ansbar .cols { grid-template-columns: 1fr; }
+  }
+  @media screen and (max-width: 440px) {
+    .doc-head h1 { font-size: 14pt; letter-spacing: .2px; }
+    .kicker { letter-spacing: 3px; }
+  }
+</style>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/h5.css">
+</head>
+
+<body>
+
+<!-- ==================== 第 1 页：选择题 + 填空题 ==================== -->
+<section class="sheet">
+
+  <header class="doc-head">
+    <div class="kicker">M A T H E M A T I C S</div>
+    <h1><span class="h1-main">用字母表示数</span> <span class="h1-tag">经典/易错/高频卷</span></h1>
+    <p class="doc-sub">五年级上册 · 第 5 单元 · 满分 100 分 · 建议用时 60 分钟</p>
+  </header>
+
+  <div class="meta">
+    <div>姓名 <i></i>　班级 <i></i></div>
+    <div>得分 <i style="min-width:52px"></i></div>
+  </div>
+
+  <div class="notice">
+    <b>说明：</b>全卷 20 题按菁优网 2–5★ 经典/易错/高频考题改编（★★∶★★★∶★★★★∶★★★★★ 题量比 2∶8∶8∶2），题号后 ★★★ 为建议难度（选编者标注，非题库原始星级）。<b>作答要求：</b>字母与数字相乘省略乘号，数字写在字母前面；1 与字母相乘时 1 省略不写；结果能化简的要化简。
+  </div>
+
+  <h2 class="sec"><span>一、选择题</span><em>每小题 3 分，共 30 分</em></h2>
+
+  <div class="q">
+    <span class="no">1.</span><span class="st">★★</span>小红今年 a 岁，爸爸比小红大 30 岁，爸爸今年（　　）岁
+    <div class="opts c4">
+      <div class="opt"><b>A.</b>a + 30</div>
+      <div class="opt"><b>B.</b>30a</div>
+      <div class="opt"><b>C.</b>a − 30</div>
+      <div class="opt"><b>D.</b>30 − a</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="no">2.</span><span class="st">★★★</span>下面各式书写规范的是（　　）
+    <div class="opts c4">
+      <div class="opt"><b>A.</b>a × 8 写成 a8</div>
+      <div class="opt"><b>B.</b>1 × x 写成 1x</div>
+      <div class="opt"><b>C.</b>m × n 写成 mn</div>
+      <div class="opt"><b>D.</b>b + b + b 写成 b3</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="no">3.</span><span class="st">★★★</span>每本练习本 x 元，买 5 本付出 20 元，应找回（　　）元
+    <div class="opts c4">
+      <div class="opt"><b>A.</b>20 − 5x</div>
+      <div class="opt"><b>B.</b>5x − 20</div>
+      <div class="opt"><b>C.</b>20 − x</div>
+      <div class="opt"><b>D.</b>5x</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="no">4.</span><span class="st">★★★</span>一个长方形的长是 a 米，宽是 b 米，它的周长是（　　）米
+    <div class="opts c4">
+      <div class="opt"><b>A.</b>a + b</div>
+      <div class="opt"><b>B.</b>2(a + b)</div>
+      <div class="opt"><b>C.</b>ab</div>
+      <div class="opt"><b>D.</b>2a + b</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="no">5.</span><span class="st">★★★</span>当 a = 4 时，a² 与 2a 相比，（　　）
+    <div class="opts c4">
+      <div class="opt"><b>A.</b>a² 比 2a 大 8</div>
+      <div class="opt"><b>B.</b>2a 比 a² 大 8</div>
+      <div class="opt"><b>C.</b>一样大</div>
+      <div class="opt"><b>D.</b>无法比较</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="no">6.</span><span class="st">★★★</span>用小棒连排摆三角形：摆 1 个用 3 根，摆 2 个用 5 根，摆 3 个用 7 根……摆 a 个三角形用（　　）根小棒
+    <div class="opts c4">
+      <div class="opt"><b>A.</b>3a</div>
+      <div class="opt"><b>B.</b>2a + 1</div>
+      <div class="opt"><b>C.</b>2a + 3</div>
+      <div class="opt"><b>D.</b>3a − 1</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="no">7.</span><span class="st">★★★★</span>小华有 a 元零花钱，买文具用去 12 元，还剩 (a − 12) 元。下面说法正确的是（　　）
+    <div class="opts c4">
+      <div class="opt"><b>A.</b>a 可以是任意数</div>
+      <div class="opt"><b>B.</b>a 一定大于 12</div>
+      <div class="opt"><b>C.</b>a 可以小于 12</div>
+      <div class="opt"><b>D.</b>a 只能等于 12</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="no">8.</span><span class="st">★★★★</span>一个两位数，十位上的数字是 a，个位上的数字是 b，这个两位数是（　　）
+    <div class="opts c4">
+      <div class="opt"><b>A.</b>ab</div>
+      <div class="opt"><b>B.</b>a + b</div>
+      <div class="opt"><b>C.</b>10a + b</div>
+      <div class="opt"><b>D.</b>10b + a</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="no">9.</span><span class="st">★★★★</span>甲数是 a，乙数比甲数的 3 倍多 5，甲、乙两数的和是（　　）
+    <div class="opts c4">
+      <div class="opt"><b>A.</b>4a + 5</div>
+      <div class="opt"><b>B.</b>3a + 5</div>
+      <div class="opt"><b>C.</b>4a</div>
+      <div class="opt"><b>D.</b>3a + 5a</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="no">10.</span><span class="st">★★★★</span>用小棒连排摆六边形：摆 1 个用 6 根，摆 2 个用 11 根，摆 3 个用 16 根……摆 n 个六边形用（　　）根小棒
+    <div class="opts c4">
+      <div class="opt"><b>A.</b>6n</div>
+      <div class="opt"><b>B.</b>5n + 1</div>
+      <div class="opt"><b>C.</b>5n − 1</div>
+      <div class="opt"><b>D.</b>6n − 1</div>
+    </div>
+  </div>
+
+  <h2 class="sec"><span>二、填空题</span><em>每小题 3 分，共 18 分</em></h2>
+
+  <div class="q">
+    <span class="no">11.</span><span class="st">★★</span>用含有字母的式子表示：比 x 多 7 的数是 <span class="blank n"></span>；　比 y 的 3 倍少 4 的数是 <span class="blank n"></span>；　a 的 5 倍加上 6 是 <span class="blank n"></span>。
+  </div>
+
+  <div class="q">
+    <span class="no">12.</span><span class="st">★★★</span>用字母表示：加法交换律 <span class="blank w"></span>；　乘法分配律 <span class="blank w"></span>；　长方形的面积公式 <span class="blank w"></span>。
+  </div>
+
+  <div class="q">
+    <span class="no">13.</span><span class="st">★★★</span>当 x = 6 时，求下面各式的值：4x + 5 = <span class="blank n"></span>；　x² − 2x = <span class="blank n"></span>；　(x + 4) ÷ 2 = <span class="blank n"></span>。
+  </div>
+
+  <div class="q">
+    <span class="no">14.</span><span class="st">★★★★</span>每千克苹果 a 元，每千克梨 b 元。买 4 千克苹果和 3 千克梨一共要付 <span class="blank n"></span> 元；当 a = 8、b = 6 时，一共要付 <span class="blank n"></span> 元；付 100 元，应找回 <span class="blank w"></span> 元（用含 a、b 的式子表示）。
+  </div>
+
+  <div class="q">
+    <span class="no">15.</span><span class="st">★★★★</span>一个两位数，十位上的数字是 m，个位上的数字比十位上的数字大 3，这个两位数是 <span class="blank n"></span>；当 m = 5 时，这个两位数是 <span class="blank n"></span>。　一个三位数，百位、十位、个位上的数字分别是 a、b、c，这个三位数是 <span class="blank w"></span>。
+  </div>
+
+  <div class="q">
+    <span class="no">16.</span><span class="st">★★★★★</span>用小棒摆图形：第 1 个图形用 4 根，第 2 个图形用 10 根，第 3 个图形用 16 根……第 n 个图形用 <span class="blank n"></span> 根小棒，第 10 个图形用 <span class="blank n"></span> 根小棒。　已知 2x + y = 30，当 x = 4 时，y = <span class="blank n"></span>。
+  </div>
+
+</section>
+
+<!-- ==================== 第 2 页：解答题 + 教师答案条 ==================== -->
+<section class="sheet" style="break-before:page;page-break-before:always;">
+
+  <header class="doc-head" style="display:flex;justify-content:space-between;align-items:baseline;padding-bottom:4px;">
+    <span class="kicker" style="margin:0;letter-spacing:2px;">用 字 母 表 示 数 · 经 典 / 易 错 / 高 频 卷</span>
+    <span class="doc-sub" style="font-size:8.8pt;">第 2 页（共 2 页）</span>
+  </header>
+
+  <h2 class="sec" style="margin-top:8px;"><span>三、解答题</span><em>共 52 分（17 题 12 分，18 题 12 分，19 题 14 分，20 题 14 分）</em></h2>
+
+  <div class="solve">
+    <div class="stem"><span class="no">17.</span><span class="st">★★★</span>（每小题 4 分，共 12 分）</div>
+    <div class="sub"><span class="tag">（1）</span><span>当 a = 7，b = 5 时，求 3a − 2b 的值。</span></div>
+    <div class="lines"></div>
+    <div class="sub"><span class="tag">（2）</span><span>当 x = 4，y = 6 时，求 x² + 3y 的值。</span></div>
+    <div class="lines"></div>
+    <div class="sub"><span class="tag">（3）</span><span>用含有字母的式子表示：比 a 的 4 倍多 b 的数。</span></div>
+    <div class="lines"></div>
+  </div>
+
+  <div class="solve">
+    <div class="stem"><span class="no">18.</span><span class="st">★★★★</span>（每小题 4 分，共 12 分）</div>
+
+    <div class="sub" style="margin-left:0;">
+      <span class="tag">（1）</span>
+      <span>五（1）班有男生 x 人，女生 y 人。用含有字母的式子表示全班一共有多少人。<span style="font-size:8.6pt;color:#5c655f;">（4 分）</span></span>
+    </div>
+    <div class="lines" style="margin-left:20px;"></div>
+
+    <div class="sub" style="margin-left:0;">
+      <span class="tag">（2）</span>
+      <span>当 x = 24，y = 21 时，五（1）班一共有多少人？<span style="font-size:8.6pt;color:#5c655f;">（4 分）</span></span>
+    </div>
+    <div class="lines" style="margin-left:20px;"></div>
+
+    <div class="sub" style="margin-left:0;">
+      <span class="tag">（3）</span>
+      <span>五（2）班的人数比五（1）班的 2 倍少 8 人。用含有字母的式子表示五（2）班的人数；当五（1）班有 45 人时，五（2）班有多少人？<span style="font-size:8.6pt;color:#5c655f;">（4 分）</span></span>
+    </div>
+    <div class="lines" style="margin-left:20px;"></div>
+  </div>
+
+  <div class="solve">
+    <div class="stem"><span class="no">19.</span><span class="st">★★★★★</span>（本题 14 分）</div>
+
+    <div class="sub" style="margin-left:0;">
+      <span class="tag">（1）</span>
+      <span>用小圆点摆成三角形点阵：第 1 个图形有 1 个点，第 2 个图形有 3 个点，第 3 个图形有 6 个点，第 4 个图形有 10 个点……第 5 个图形有多少个点？第 n 个图形有多少个点？（用含 n 的式子表示）<span style="font-size:8.6pt;color:#5c655f;">（8 分）</span></span>
+    </div>
+    <div class="lines m" style="margin-left:20px;"></div>
+
+    <div class="sub" style="margin-left:0;">
+      <span class="tag">（2）</span>
+      <span>第 10 个图形有多少个点？<span style="font-size:8.6pt;color:#5c655f;">（6 分）</span></span>
+    </div>
+    <div class="lines" style="margin-left:20px;"></div>
+  </div>
+
+  <div class="solve">
+    <div class="stem"><span class="no">20.</span><span class="st">★★★★</span>（本题 14 分）</div>
+
+    <div class="sub" style="margin-left:0;">
+      <span class="tag">（1）</span>
+      <span>电影院第 1 排有 12 个座位，以后每排都比前一排多 2 个座位。第 n 排有多少个座位？（用含 n 的式子表示）第 10 排有多少个座位？<span style="font-size:8.6pt;color:#5c655f;">（8 分）</span></span>
+    </div>
+    <div class="lines m" style="margin-left:20px;"></div>
+
+    <div class="sub" style="margin-left:0;">
+      <span class="tag">（2）</span>
+      <span>小明看一本 100 页的故事书，第一天看了 b 页，第二天看的比第一天的 2 倍少 5 页。用含有字母的式子表示两天一共看了多少页；当 b = 20 时，还剩多少页没看？<span style="font-size:8.6pt;color:#5c655f;">（6 分）</span></span>
+    </div>
+    <div class="lines" style="margin-left:20px;"></div>
+  </div>
+
+  <div class="ansbar">
+    <div class="lab">教 师 用 · 答 案 与 易 错 提 示（可 沿 虚 线 裁 下）</div>
+    <div class="cols">
+      <div>
+        <p><b>答案速查　</b>1. A　2. C　3. A　4. B　5. A　6. B　7. B　8. C　9. A　10. B</p>
+        <p><b>11.</b> x+7；3y-4；5a+6　<b>12.</b> a+b=b+a；(a+b)c=ac+bc；S=ab　<b>13.</b> 29；24；5</p>
+        <p><b>14.</b> 4a+3b；50；100-4a-3b　<b>15.</b> 11m+3；58；100a+10b+c　<b>16.</b> 6n-2；58；22</p>
+        <p><b>17.</b>（1） 11　（2） 34　（3） 4a+b</p>
+        <p><b>18.</b>（1） x+y　（2） 45 人　（3） 2(x+y)-8；82</p>
+        <p><b>19.</b>（1） 15；n(n+1)÷2　（2） 55</p>
+        <p><b>20.</b>（1） 2n+10；30　（2） 3b-5；45</p>
+      </div>
+      <div>
+        <p class="k"><b>易错提示</b></p>
+        <p>① 数字与字母相乘省略乘号且数字写在前面：a × 8 写成 8a，1 × x 写成 x（第 2 题）。</p>
+        <p>② a² = a × a，2a = a + a，两者不能混淆（第 5 题）。</p>
+        <p>③ 字母的取值要符合实际：还剩 a − 12 元，说明 a 一定大于 12（第 7 题）。</p>
+        <p>④ 两位数 = 10 × 十位数字 + 个位数字，不要写成 ab（第 8、15 题）。</p>
+        <p>⑤ 找图形规律先看每次增加几根：三角形 2a + 1，六边形 5n + 1（第 6、10 题）。</p>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<div class="screen-tip">按 Ctrl / ⌘ + P 打印，纸张选 A4、缩放 100%、边距“默认”，即为 2 页。</div>
+
+<script src="../assets/js/h5-data.js"></script>
+<script src="../assets/js/h5.js"></script>
+</body>
+</html>

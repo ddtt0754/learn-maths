@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-exam="j-circle">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>九年级上册 圆 经典/易错/高频卷（A4两页）</title>
+<style>
+  @page { size: A4; margin: 14mm 15mm 12mm; }
+
+  :root{
+    --ink:#1a1d1a;
+    --sub:#5c655f;
+    --line:#c8cfc6;
+    --soft:#f5f7f3;
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+
+  body{
+    background:#e9ebe6;color:var(--ink);
+    font-family:"Times New Roman","Songti SC","SimSun",serif;
+    font-size:10pt;line-height:1.45;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact;
+  }
+
+  .sheet{
+    width:210mm;min-height:297mm;margin:16px auto;
+    padding:14mm 15mm 12mm;background:#fff;
+    box-shadow:0 4px 22px rgba(20,28,22,.13);position:relative;
+  }
+
+  /* ---------- 卷头 ---------- */
+  .doc-head{text-align:center;border-bottom:1.6pt solid var(--ink);padding-bottom:5px;}
+  .kicker{
+    font-family:"Heiti SC","Microsoft YaHei","SimHei",sans-serif;
+    font-size:7.8pt;letter-spacing:4px;color:#7b847d;margin-bottom:1px;
+  }
+  h1{font-family:"Heiti SC","Microsoft YaHei","SimHei",sans-serif;
+    font-size:16.5pt;font-weight:700;letter-spacing:2px;margin:0 0 3px;line-height:1.26;}
+  .doc-sub{font-size:8.8pt;color:var(--sub);letter-spacing:.5px;margin:0;}
+
+  .meta{display:flex;justify-content:space-between;gap:12px;font-size:9.2pt;color:#2b312c;
+    padding:6px 2px 5px;border-bottom:1px dashed #b5bdb4;margin-bottom:6px;}
+  .meta i{font-style:normal;display:inline-block;min-width:70px;border-bottom:1px solid #6d766f;height:13px;vertical-align:-2px;}
+
+  .notice{border:1px solid #d5dbd2;background:var(--soft);padding:3px 8px;
+    font-size:8.2pt;color:#4b544d;line-height:1.55;}
+  .notice b{font-weight:700;}
+
+  /* ---------- 大题 ---------- */
+  h2.sec{font-family:"Heiti SC","Microsoft YaHei","SimHei",sans-serif;
+    font-size:10.6pt;font-weight:700;letter-spacing:.4px;
+    margin:6px 0 4px;padding-bottom:2px;border-bottom:1px solid #9aa49b;
+    display:flex;align-items:baseline;justify-content:space-between;}
+  h2.sec em{font-style:normal;font-family:"Times New Roman","SimSun",serif;font-size:8.6pt;font-weight:400;color:var(--sub);}
+
+  /* ---------- 题目 ---------- */
+  .q{font-size:10.2pt;margin:0 0 4px;break-inside:avoid;page-break-inside:avoid;}
+  .q .no{font-weight:700;margin-right:2px;}
+  .st{font-family:"Segoe UI Symbol","Microsoft YaHei",sans-serif;font-size:7.8pt;color:#7d8a81;letter-spacing:.2px;margin-left:3px;}
+  .opts{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px;margin:0 0 0 18px;line-height:1.3;}
+  .opts.c4{grid-template-columns:repeat(4,1fr);gap:1px 8px;line-height:1.12;}
+  .opt{font-size:9.8pt;white-space:nowrap;line-height:1.3;}
+  .opts.c4 .opt{text-align:center;line-height:1.12;}
+  .opt b{font-weight:400;margin-right:2px;}
+
+  .blank{display:inline-block;min-width:56px;border-bottom:1px solid #5d665f;height:12px;vertical-align:-1px;margin:0 2px;}
+  .blank.w{min-width:96px;}
+  .blank.n{min-width:36px;}
+
+  /* ---------- 分数 ---------- */
+  .frac{
+    display:inline-flex;flex-direction:column;align-items:center;
+    vertical-align:-0.2em;line-height:1.02;font-size:.72em;margin:0 3px;
+  }
+  .frac em{font-style:normal;display:block;padding:0 4px;}
+  .frac em:first-child{border-bottom:1px solid currentColor;margin-bottom:1px;}
+  .mixed{white-space:nowrap;}
+
+  /* ---------- 解答题 ---------- */
+  .solve{margin:0 0 2px;break-inside:avoid;page-break-inside:avoid;}
+  .stem{font-size:10.2pt;margin-bottom:1px;}
+  .sub{display:flex;gap:4px;font-size:10.2pt;margin:0 0 0 16px;line-height:1.45;}
+  .sub .tag{flex:0 0 auto;}
+  .lines{margin:1px 0 3px 38px;height:34px;
+    background-image:repeating-linear-gradient(to bottom,#e2e6de 0 1px,#fff 1px 22px);}
+  .lines.m{height:46px;}
+  .lines.l{height:72px;}
+
+  /* ---------- 教师答案条 ---------- */
+  .ansbar{
+    margin-top:5px;border-top:1.2px dashed #a9b2aa;padding-top:5px;
+    font-size:7.4pt;line-height:1.42;color:#414a43;
+  }
+  .ansbar .lab{
+    font-family:"Heiti SC","Microsoft YaHei","SimHei",sans-serif;
+    font-size:7.2pt;color:#8a938c;letter-spacing:1px;text-align:right;margin-bottom:2px;
+  }
+  .ansbar .cols{display:grid;grid-template-columns:1.14fr 1fr;gap:0 12px;}
+  .ansbar b{font-family:"Heiti SC","Microsoft YaHei","SimHei",sans-serif;font-weight:700;}
+  .ansbar p{margin:0 0 2px;}
+  .ansbar .k{color:#7c887f;}
+
+  .screen-tip{width:210mm;margin:14px auto 0;font-family:"Heiti SC","Microsoft YaHei",sans-serif;
+    font-size:9pt;color:#68716a;text-align:center;}
+
+  /* ---------- 草稿区 ---------- */
+  .draft{
+    margin-top:8px;border:1px solid #d5dbd2;height:17mm;position:relative;
+    background-image:repeating-linear-gradient(to bottom,#eef1ea 0 1px,#fff 1px 22px);
+  }
+  .draft-title{
+    position:absolute;top:-9px;left:50%;transform:translateX(-50%);
+    background:#fff;padding:0 10px;font-size:7.8pt;color:#8a938c;letter-spacing:3px;
+    font-family:"Heiti SC","Microsoft YaHei","SimHei",sans-serif;
+  }
+
+  @media print{
+    body{background:#fff;}
+    .sheet{width:auto;min-height:0;margin:0;padding:0;box-shadow:none;}
+    .screen-tip{display:none;}
+  }
+  @media screen and (max-width:900px){
+    .sheet,.screen-tip{width:auto;margin:10px;}
+    .opts,.opts.c4{grid-template-columns:1fr;gap:0 12px;}
+    .opts.c4 .opt{text-align:left;}
+    .ansbar .cols{grid-template-columns:1fr;}
+  }
+</style>
+<!-- embed-host: 仅在训练主页 iframe 中优化屏幕阅读；打印样式保持原样 -->
+<style id="embed-host-style">
+  @media screen {
+    body { background: #eef3f1; }
+    .sheet {
+      box-shadow: 0 2px 6px rgba(20, 46, 34, .06), 0 22px 48px -18px rgba(20, 46, 34, .24);
+    }
+    .screen-tip { display: none; }
+  }
+  @media screen and (max-width: 640px) {
+    .sheet { margin: 10px; padding: 11mm 6mm 10mm; }
+    .doc-head { padding-bottom: 5px; }
+    .doc-head h1 {
+      font-size: 15pt;
+      line-height: 1.36;
+      letter-spacing: .4px;
+      text-wrap: balance;
+    }
+    .doc-sub { padding: 0 2px; line-height: 1.65; word-break: keep-all; }
+    .notice, .ansbar, .sub, .stem { overflow-wrap: anywhere; }
+    .opts, .opts.c4 { grid-template-columns: 1fr; gap: 2px 0; }
+    .opt {
+      white-space: normal;
+      overflow-wrap: anywhere;
+      line-height: 1.55;
+      padding-left: 1.35em;
+      text-indent: -1.35em;
+    }
+    .opts.c4 .opt { padding-left: 0; text-indent: 0; text-align: left; }
+    .opt b { display: inline-block; min-width: 1.1em; }
+    /* text-indent 会被 .frac 内的分子、分母继承，必须在此复位，否则分子会被裁掉 */
+    .opt .frac, .opt .frac em { text-indent: 0; }
+    .sub { margin-left: 10px; gap: 3px; }
+    .lines { margin-left: 30px; }
+    .lines.m, .lines.l { margin-left: 12px; }
+    .ansbar .cols { grid-template-columns: 1fr; }
+  }
+  @media screen and (max-width: 440px) {
+    .doc-head h1 { font-size: 14pt; letter-spacing: .2px; }
+    .kicker { letter-spacing: 3px; }
+  }
+</style>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/h5.css">
+</head>
+
+<body>
+
+<!-- ==================== 第 1 页：选择题 + 填空题 ==================== -->
+<section class="sheet">
+
+  <header class="doc-head">
+    <div class="kicker">M A T H E M A T I C S</div>
+    <h1><span class="h1-main">圆</span> <span class="h1-tag">经典/易错/高频卷</span></h1>
+    <p class="doc-sub">九年级上册 · 第 24 章 · 满分 100 分 · 建议用时 60 分钟</p>
+  </header>
+
+  <div class="meta">
+    <div>姓名 <i></i>　班级 <i></i></div>
+    <div>得分 <i style="min-width:52px"></i></div>
+  </div>
+
+  <div class="notice">
+    <b>说明：</b>全卷 20 题按菁优网 2–5★ 经典/易错/高频考题改编（★★∶★★★∶★★★★∶★★★★★ 题量比 2∶8∶8∶2），题号后 ★★★ 为建议难度（选编者标注，非题库原始星级）。<b>作答要求：</b>垂直于弦的直径平分弦，并且平分弦所对的两条弧；同弧所对的圆周角等于圆心角的一半，直径所对的圆周角是直角；点与圆位置关系看 d 与 r 的大小；切线垂直于过切点的半径；弧长 l = nπr/180，扇形面积 S = nπr<sup>2</sup>/360。
+  </div>
+
+  <h2 class="sec"><span>一、选择题</span><em>每小题 3 分，共 30 分</em></h2>
+
+  <div class="q">
+    <span class="no">1.</span><span class="st">★★</span>下列说法正确的是（　　）
+    <div class="opts">
+      <div class="opt"><b>A.</b>经过圆心的弧叫优弧</div>
+      <div class="opt"><b>B.</b>连接圆上任意两点的线段叫直径</div>
+      <div class="opt"><b>C.</b>经过圆心的弦是直径</div>
+      <div class="opt"><b>D.</b>长度相等的弧是等弧</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="no">2.</span><span class="st">★★★</span>在 ⊙O 中，弦 AB 的长为 8，圆心 O 到 AB 的距离为 3，则 ⊙O 的半径是（　　）
+    <div class="opts c4">
+      <div class="opt"><b>A.</b>4</div>
+      <div class="opt"><b>B.</b>5</div>
+      <div class="opt"><b>C.</b>6</div>
+      <div class="opt"><b>D.</b>3</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="no">3.</span><span class="st">★★★</span>在 ⊙O 中，∠AOB = 100°，点 C 在优弧 AB 上（不与 A、B 重合），则 ∠ACB 的度数是（　　）
+    <div class="opts c4">
+      <div class="opt"><b>A.</b>50°</div>
+      <div class="opt"><b>B.</b>100°</div>
+      <div class="opt"><b>C.</b>80°</div>
+      <div class="opt"><b>D.</b>130°</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="no">4.</span><span class="st">★★★</span>在同圆中，同弧或等弧所对的圆周角（　　）
+    <div class="opts c4">
+      <div class="opt"><b>A.</b>相等</div>
+      <div class="opt"><b>B.</b>互补</div>
+      <div class="opt"><b>C.</b>互余</div>
+      <div class="opt"><b>D.</b>成倍数</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="no">5.</span><span class="st">★★★</span>已知 ⊙O 的半径为 5，点 P 到圆心 O 的距离为 6，则点 P（　　）
+    <div class="opts c4">
+      <div class="opt"><b>A.</b>在圆上</div>
+      <div class="opt"><b>B.</b>在圆内</div>
+      <div class="opt"><b>C.</b>在圆外</div>
+      <div class="opt"><b>D.</b>无法确定</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="no">6.</span><span class="st">★★★</span>三角形的外心是（　　）
+    <div class="opts">
+      <div class="opt"><b>A.</b>三条高的交点</div>
+      <div class="opt"><b>B.</b>三条中线的交点</div>
+      <div class="opt"><b>C.</b>三条边的垂直平分线的交点</div>
+      <div class="opt"><b>D.</b>三条角平分线的交点</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="no">7.</span><span class="st">★★★★</span>⊙O 的半径为 10，弦 AB 的长为 16，则圆心 O 到弦 AB 的距离是（　　）
+    <div class="opts c4">
+      <div class="opt"><b>A.</b>4</div>
+      <div class="opt"><b>B.</b>6</div>
+      <div class="opt"><b>C.</b>8</div>
+      <div class="opt"><b>D.</b>12</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="no">8.</span><span class="st">★★★★</span>已知直线 l 与 ⊙O 的半径 OD 垂直，垂足为 D，若 OD = 3，⊙O 的半径为 3，则直线 l 与 ⊙O 的位置关系是（　　）
+    <div class="opts c4">
+      <div class="opt"><b>A.</b>相离</div>
+      <div class="opt"><b>B.</b>相切</div>
+      <div class="opt"><b>C.</b>相交</div>
+      <div class="opt"><b>D.</b>无法确定</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="no">9.</span><span class="st">★★★★</span>点 P 在 ⊙O 外，PA 切 ⊙O 于点 A，若 PA = 4，OA = 3，则 OP 的长是（　　）
+    <div class="opts c4">
+      <div class="opt"><b>A.</b>5</div>
+      <div class="opt"><b>B.</b>7</div>
+      <div class="opt"><b>C.</b>4</div>
+      <div class="opt"><b>D.</b>3</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="no">10.</span><span class="st">★★★★</span>半径为 3，圆心角为 120° 的扇形的面积是（　　）
+    <div class="opts c4">
+      <div class="opt"><b>A.</b>2π</div>
+      <div class="opt"><b>B.</b>3π</div>
+      <div class="opt"><b>C.</b>6π</div>
+      <div class="opt"><b>D.</b>9π</div>
+    </div>
+  </div>
+
+  <h2 class="sec"><span>二、填空题</span><em>每小题 3 分，共 18 分</em></h2>
+
+  <div class="q">
+    <span class="no">11.</span><span class="st">★★</span>连接圆上任意两点的线段叫做 <span class="blank w"></span>；经过圆心的弦叫做 <span class="blank w"></span>。
+  </div>
+
+  <div class="q">
+    <span class="no">12.</span><span class="st">★★★</span>垂直于弦的直径平分这条 <span class="blank w"></span>，并且平分弦所对的两条 <span class="blank w"></span>。
+  </div>
+
+  <div class="q">
+    <span class="no">13.</span><span class="st">★★★</span>同弧所对的圆周角等于它所对圆心角的 <span class="blank w"></span>；直径所对的圆周角是 <span class="blank w"></span>°。
+  </div>
+
+  <div class="q">
+    <span class="no">14.</span><span class="st">★★★★</span>设 ⊙O 的半径为 r，点 P 到圆心 O 的距离为 d：当 d <span class="blank w"></span> r 时，点 P 在圆内；当 d = r 时，点 P 在 <span class="blank w"></span> 上。
+  </div>
+
+  <div class="q">
+    <span class="no">15.</span><span class="st">★★★★</span>半径为 6，圆心角为 60° 的弧长是 <span class="blank w"></span>；半径为 4 的圆的面积是 <span class="blank w"></span>。
+  </div>
+
+  <div class="q">
+    <span class="no">16.</span><span class="st">★★★★★</span>经过半径的外端并且 <span class="blank w"></span> 于这条半径的直线是圆的切线；圆的切线垂直于过切点的 <span class="blank w"></span>。
+  </div>
+
+</section>
+
+<!-- ==================== 第 2 页：解答题 + 教师答案条 ==================== -->
+<section class="sheet" style="break-before:page;page-break-before:always;">
+
+  <header class="doc-head" style="display:flex;justify-content:space-between;align-items:baseline;padding-bottom:4px;">
+    <span class="kicker" style="margin:0;letter-spacing:2px;">圆 · 经 典 / 易 错 / 高 频 卷</span>
+    <span class="doc-sub" style="font-size:8.8pt;">第 2 页（共 2 页）</span>
+  </header>
+
+  <h2 class="sec" style="margin-top:8px;"><span>三、解答题</span><em>共 52 分（17 题 12 分，18 题 12 分，19 题 14 分，20 题 14 分）</em></h2>
+
+  <div class="solve">
+    <div class="stem"><span class="no">17.</span><span class="st">★★★</span>（每小题 4 分，共 12 分）</div>
+    <div class="sub"><span class="tag">（1）</span><span>⊙O 的半径为 5，弦 AB = 8，求圆心到 AB 的距离。</span></div>
+    <div class="lines"></div>
+    <div class="sub"><span class="tag">（2）</span><span>⊙O 的半径为 13，弦长为 24，求圆心到这条弦的距离。</span></div>
+    <div class="lines"></div>
+    <div class="sub"><span class="tag">（3）</span><span>在半径为 10 的圆中，圆心到一条弦的距离为 6，求这条弦的长。</span></div>
+    <div class="lines"></div>
+  </div>
+
+  <div class="solve">
+    <div class="stem"><span class="no">18.</span><span class="st">★★★★</span>（每小题 4 分，共 12 分）</div>
+    <div class="sub"><span class="tag">（1）</span><span>在 ⊙O 中，∠AOB = 60°，点 C 在优弧 AB 上，求 ∠ACB 的度数。</span></div>
+    <div class="lines"></div>
+    <div class="sub"><span class="tag">（2）</span><span>AB 是 ⊙O 的直径，点 C 在 ⊙O 上，若 ∠A = 35°，求 ∠B 的度数。</span></div>
+    <div class="lines"></div>
+    <div class="sub"><span class="tag">（3）</span><span>在半径为 4 的 ⊙O 中，弦 AB 所对的圆心角为 90°，求弦 AB 的长。</span></div>
+    <div class="lines"></div>
+  </div>
+
+  <div class="solve">
+    <div class="stem"><span class="no">19.</span><span class="st">★★★★★</span>（本题 14 分）</div>
+
+    <div class="sub" style="margin-left:0;">
+      <span class="tag">（1）</span>
+      <span>在 Rt△ABC 中，∠C = 90°，AC = 6，BC = 8。求 AB 的长；若以 C 为圆心、r 为半径的圆与 AB 相切，求 r 的值。<span style="font-size:8.6pt;color:#5c655f;">（8 分）</span></span>
+    </div>
+    <div class="lines" style="margin-left:20px;"></div>
+
+    <div class="sub" style="margin-left:0;">
+      <span class="tag">（2）</span>
+      <span>点 P 到圆心 O 的距离为 5，⊙O 的半径为 3，过点 P 作 ⊙O 的切线 PA，A 为切点，求 PA 的长。<span style="font-size:8.6pt;color:#5c655f;">（6 分）</span></span>
+    </div>
+    <div class="lines" style="margin-left:20px;"></div>
+  </div>
+
+  <div class="solve">
+    <div class="stem"><span class="no">20.</span><span class="st">★★★★</span>（本题 14 分）</div>
+
+    <div class="sub" style="margin-left:0;">
+      <span class="tag">（1）</span>
+      <span>扇形的半径为 6，圆心角为 120°，求扇形的弧长和面积。<span style="font-size:8.6pt;color:#5c655f;">（8 分）</span></span>
+    </div>
+    <div class="lines" style="margin-left:20px;"></div>
+
+    <div class="sub" style="margin-left:0;">
+      <span class="tag">（2）</span>
+      <span>半径为 2，圆心角为 90° 的扇形的面积是多少？（结果保留 π）<span style="font-size:8.6pt;color:#5c655f;">（6 分）</span></span>
+    </div>
+    <div class="lines" style="margin-left:20px;"></div>
+  </div>
+
+  <div class="ansbar">
+    <div class="lab">教 师 用 · 答 案 与 易 错 提 示（可 沿 虚 线 裁 下）</div>
+    <div class="cols">
+      <div>
+        <p><b>答案速查　</b>1. C　2. B　3. A　4. A　5. C　6. C　7. B　8. B　9. A　10. B</p>
+        <p><b>11.</b> 弦；直径　<b>12.</b> 弦；弧　<b>13.</b> 一半；90</p>
+        <p><b>14.</b> <；圆　<b>15.</b> 2π；16π　<b>16.</b> 垂直；半径</p>
+        <p><b>17.</b>（1） 3　（2） 5　（3） 16</p>
+        <p><b>18.</b>（1） 30　（2） 55　（3） 4√2</p>
+        <p><b>19.</b>（1） 10；4.8　（2） 4</p>
+        <p><b>20.</b>（1） 4π；12π　（2） π</p>
+      </div>
+      <div>
+        <p class="k"><b>易错提示</b></p>
+        <p>① 垂径定理常与勾股定理结合：半径、半弦、弦心距构成直角三角形（第 2、7、17 题）。</p>
+        <p>② 圆周角定理：同弧所对圆周角是圆心角的一半；直径所对圆周角是 90°（第 3、4、13、18 题）。</p>
+        <p>③ 点与圆位置关系看 d 与 r：d < r 圆内，d = r 圆上，d > r 圆外（第 5、14 题）。</p>
+        <p>④ 切线垂直于过切点的半径，出现切线就连半径构造直角（第 8、9、16、19 题）。</p>
+        <p>⑤ 弧长 l = nπr/180，扇形面积 S = nπr<sup>2</sup>/360，注意公式中 π 不代入近似值（第 10、15、20 题）。</p>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<div class="screen-tip">按 Ctrl / ⌘ + P 打印，纸张选 A4、缩放 100%、边距“默认”，即为 2 页。</div>
+
+<script src="../assets/js/h5-data.js"></script>
+<script src="../assets/js/h5.js"></script>
+</body>
+</html>

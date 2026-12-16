@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-exam="primary-fraction-addsub">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>五年级下册 分数的意义和性质·分数的加法和减法 经典/易错/高频卷（A4打印版）</title>
+<style>
+  @page { size: A4; margin: 15mm 16mm 13mm; }
+
+  :root{
+    --ink:#1a1d1a;
+    --sub:#5c655f;
+    --line:#c8cfc6;
+    --soft:#f5f7f3;
+  }
+
+  *{box-sizing:border-box;}
+
+  html,body{margin:0;padding:0;}
+
+  body{
+    background:#e9ebe6;
+    color:var(--ink);
+    font-family:"Times New Roman","Songti SC","SimSun",serif;
+    font-size:11pt;
+    line-height:1.75;
+    -webkit-print-color-adjust:exact;
+    print-color-adjust:exact;
+  }
+
+  .sheet{
+    width:210mm;
+    min-height:297mm;
+    margin:16px auto;
+    padding:15mm 16mm 13mm;
+    background:#fff;
+    box-shadow:0 4px 22px rgba(20,28,22,.13);
+    position:relative;
+  }
+
+  /* ---------- 卷头 ---------- */
+  .doc-head{text-align:center;border-bottom:1.6pt solid var(--ink);padding-bottom:7px;}
+  .kicker{
+    font-family:"Heiti SC","Microsoft YaHei","SimHei",sans-serif;
+    font-size:8.6pt;letter-spacing:4px;color:#7b847d;margin-bottom:3px;
+  }
+  h1{
+    font-family:"Heiti SC","Microsoft YaHei","SimHei",sans-serif;
+    font-size:19pt;font-weight:700;letter-spacing:3px;
+    margin:0 0 5px;line-height:1.3;
+  }
+  .doc-sub{font-size:9.6pt;color:var(--sub);letter-spacing:.6px;}
+
+  .meta{
+    display:flex;justify-content:space-between;gap:14px;
+    font-size:9.8pt;color:#2b312c;
+    padding:8px 2px 7px;border-bottom:1px dashed #b5bdb4;margin-bottom:11px;
+  }
+  .meta i{font-style:normal;display:inline-block;min-width:78px;border-bottom:1px solid #6d766f;height:15px;vertical-align:-2px;}
+
+  .notice{
+    border:1px solid #d5dbd2;background:var(--soft);
+    padding:6px 10px;font-size:9pt;color:#4b544d;line-height:1.7;margin-bottom:6px;
+  }
+  .notice b{font-weight:700;}
+
+  /* ---------- 大题 ---------- */
+  h2.sec{
+    font-family:"Heiti SC","Microsoft YaHei","SimHei",sans-serif;
+    font-size:11.6pt;font-weight:700;letter-spacing:.6px;
+    margin:12px 0 7px;padding-bottom:4px;
+    border-bottom:1px solid #9aa49b;
+    display:flex;align-items:baseline;justify-content:space-between;
+  }
+  h2.sec em{font-style:normal;font-family:"Times New Roman","SimSun",serif;font-size:9pt;font-weight:400;color:var(--sub);}
+
+  /* ---------- 题目 ---------- */
+  .q{font-size:11pt;margin:0 0 9px;break-inside:avoid;page-break-inside:avoid;}
+  .q .no{font-weight:700;margin-right:3px;}
+  .opts{display:grid;grid-template-columns:1fr 1fr;gap:1px 18px;margin:2px 0 0 21px;}
+  .opts.c4{grid-template-columns:repeat(4,1fr);}
+  .opt{font-size:10.6pt;white-space:nowrap;}
+  .opts.c4 .opt{text-align:center;padding-left:0;}
+  .opt b{font-weight:400;margin-right:3px;}
+
+  .blank{
+    display:inline-block;min-width:74px;border-bottom:1px solid #5d665f;
+    height:14px;vertical-align:-2px;margin:0 3px;
+  }
+
+  .frac{
+    display:inline-flex;flex-direction:column;align-items:center;
+    vertical-align:-0.34em;line-height:1.04;font-size:.78em;
+    margin:0 4px;
+  }
+  .frac em{font-style:normal;display:block;padding:0 5px;}
+  .frac em:first-child{border-bottom:1px solid currentColor;margin-bottom:1px;}
+  .opts.one{grid-template-columns:1fr;}
+  .ci{
+    display:inline-block;width:15px;height:15px;border:1px solid #4b544d;
+    border-radius:50%;vertical-align:-3px;margin:0 4px;
+  }
+  .blank.w{min-width:150px;}
+
+  /* ---------- 解答题 ---------- */
+  .solve{margin:0 0 4px;break-inside:avoid;page-break-inside:avoid;}
+  .stem{font-size:11pt;margin-bottom:2px;}
+  .sub{display:flex;gap:6px;font-size:11pt;margin:2px 0 0 20px;}
+  .sub .tag{flex:0 0 auto;}
+  .lines{
+    margin:2px 0 9px 44px;height:52px;
+    background-image:repeating-linear-gradient(to bottom,#e2e6de 0 1px,#fff 1px 26px);
+  }
+  .lines.m{height:78px;}
+  .lines.l{height:98px;}
+
+  /* ---------- 答案页 ---------- */
+  .answers{break-before:page;page-break-before:always;}
+  .ans-head{
+    text-align:center;border-bottom:1.6pt solid var(--ink);
+    padding-bottom:6px;margin-bottom:10px;
+  }
+  .ans-head h2{
+    font-family:"Heiti SC","Microsoft YaHei","SimHei",sans-serif;
+    font-size:15pt;margin:0 0 3px;letter-spacing:2px;
+  }
+  .ans-head p{margin:0;font-size:9pt;color:var(--sub);letter-spacing:.5px;}
+
+  .quick{
+    border:1px solid #cfd6cd;background:var(--soft);
+    padding:7px 10px;font-size:9.6pt;line-height:1.9;margin-bottom:10px;
+  }
+  .quick b{font-family:"Heiti SC","Microsoft YaHei","SimHei",sans-serif;}
+  .quick span{display:inline-block;margin-right:12px;white-space:nowrap;}
+
+  .ans-item{
+    font-size:10pt;line-height:1.75;margin:0 0 7px;
+    break-inside:avoid;page-break-inside:avoid;
+  }
+  .ans-item .an{
+    font-family:"Heiti SC","Microsoft YaHei","SimHei",sans-serif;
+    font-weight:700;margin-right:4px;
+  }
+  .ans-item .res{font-weight:700;}
+  .ans-item .why{color:#3d453f;}
+
+  .draft{
+    margin-top:12px;border:1px solid #d5dbd2;
+    height:44mm;position:relative;
+    background-image:repeating-linear-gradient(to bottom,#eef1ea 0 1px,#fff 1px 26px);
+  }
+  .draft-title{
+    position:absolute;top:-9px;left:50%;transform:translateX(-50%);
+    background:#fff;padding:0 12px;font-size:8.6pt;color:#8a938c;letter-spacing:3px;
+    font-family:"Heiti SC","Microsoft YaHei","SimHei",sans-serif;
+  }
+
+  .foot-note{
+    margin-top:12px;border-top:1px dashed #b5bdb4;padding-top:7px;
+    font-size:8.6pt;color:#6d766f;line-height:1.7;
+  }
+
+  /* 屏幕提示条（不打印） */
+  .screen-tip{
+    width:210mm;margin:18px auto 0;
+    font-family:"Heiti SC","Microsoft YaHei","SimHei",sans-serif;
+    font-size:9pt;color:#68716a;text-align:center;
+  }
+  @media print{
+    body{background:#fff;}
+    .sheet{width:auto;min-height:0;margin:0;padding:0;box-shadow:none;}
+    .screen-tip{display:none;}
+    .answers{break-before:page;}
+  }
+  @media screen and (max-width:900px){
+    .sheet,.screen-tip{width:auto;margin:10px;}
+    .opts,.opts.c4{grid-template-columns:1fr;}
+  }
+</style>
+<!-- embed-host: 仅在训练主页 iframe 中优化屏幕阅读；打印样式保持原样 -->
+<style id="embed-host-style">
+  @media screen {
+    body { background: #eef3f1; }
+    .sheet {
+      box-shadow: 0 2px 6px rgba(20, 46, 34, .06), 0 22px 48px -18px rgba(20, 46, 34, .24);
+    }
+    .screen-tip { display: none; }
+  }
+  @media screen and (max-width: 640px) {
+    .sheet { margin: 10px; padding: 11mm 6mm 10mm; }
+    .doc-head { padding-bottom: 5px; }
+    .doc-head h1 {
+      font-size: 15pt;
+      line-height: 1.36;
+      letter-spacing: .4px;
+      text-wrap: balance;
+    }
+    .doc-sub { padding: 0 2px; line-height: 1.65; word-break: keep-all; }
+    .notice, .ansbar, .sub, .stem { overflow-wrap: anywhere; }
+    .opts, .opts.c4 { grid-template-columns: 1fr; gap: 2px 0; }
+    .opt {
+      white-space: normal;
+      overflow-wrap: anywhere;
+      line-height: 1.55;
+      padding-left: 1.35em;
+      text-indent: -1.35em;
+    }
+    .opts.c4 .opt { padding-left: 0; text-indent: 0; text-align: left; }
+    .opt b { display: inline-block; min-width: 1.1em; }
+    /* text-indent 会被 .frac 内的分子、分母继承，必须在此复位，否则分子会被裁掉 */
+    .opt .frac, .opt .frac em { text-indent: 0; }
+    .sub { margin-left: 10px; gap: 3px; }
+    .lines { margin-left: 30px; }
+    .lines.m, .lines.l { margin-left: 12px; }
+    .ansbar .cols { grid-template-columns: 1fr; }
+  }
+  @media screen and (max-width: 440px) {
+    .doc-head h1 { font-size: 14pt; letter-spacing: .2px; }
+    .kicker { letter-spacing: 3px; }
+  }
+</style>
+
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/h5.css">
+
+
+<!-- ==================== 第 1 页：选择题 + 填空题 ==================== -->
+<section class="sheet">
+
+  <header class="doc-head">
+    <div class="kicker">M A T H E M A T I C S</div>
+    <h1><span class="h1-main">分数的意义与加减法</span> <span class="h1-tag">经典/易错/高频卷</span></h1>
+    <p class="doc-sub">五年级下册 · 第 4 单元 + 第 6 单元 · 满分 100 分 · 建议用时 45 分钟</p>
+  </header>
+
+  <div class="meta">
+    <div>姓名 <i></i>　班级 <i></i></div>
+    <div>得分 <i style="min-width:56px"></i></div>
+  </div>
+
+  <div class="notice">
+    <b>作答提示：</b>计算结果是分数的，一定要化成<b>最简分数</b>；异分母分数相加减，先通分再算；注意区分“占全长的几分之几”和“长几米”。
+  </div>
+
+  <h2 class="sec"><span>一、选择题</span><em>每小题 5 分，共 20 分</em></h2>
+
+  <div class="q">
+    <span class="no">1.</span>下列说法正确的是（　　）
+    <div class="opts one">
+      <div class="opt"><b>A.</b>分数的分子和分母同时乘或除以相同的数，分数的大小不变</div>
+      <div class="opt"><b>B.</b>真分数一定小于 1，假分数一定大于 1</div>
+      <div class="opt"><b>C.</b>分子和分母都是质数的分数，一定是最简分数</div>
+      <div class="opt"><b>D.</b>分数单位是 <span class="frac"><em>1</em><em>8</em></span> 的最大真分数是 <span class="frac"><em>7</em><em>8</em></span></div>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="no">2.</span>下列分数中，是最简分数的是（　　）
+    <div class="opts c4">
+      <div class="opt"><b>A.</b><span class="frac"><em>18</em><em>24</em></span></div>
+      <div class="opt"><b>B.</b><span class="frac"><em>17</em><em>51</em></span></div>
+      <div class="opt"><b>C.</b><span class="frac"><em>21</em><em>28</em></span></div>
+      <div class="opt"><b>D.</b><span class="frac"><em>15</em><em>28</em></span></div>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="no">3.</span>25 分 =（　　）时
+    <div class="opts c4">
+      <div class="opt"><b>A.</b><span class="frac"><em>25</em><em>100</em></span></div>
+      <div class="opt"><b>B.</b><span class="frac"><em>5</em><em>12</em></span></div>
+      <div class="opt"><b>C.</b><span class="frac"><em>25</em><em>12</em></span></div>
+      <div class="opt"><b>D.</b><span class="frac"><em>1</em><em>25</em></span></div>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="no">4.</span>计算 1 − <span class="frac"><em>3</em><em>8</em></span> − <span class="frac"><em>1</em><em>4</em></span> 的结果是（　　）
+    <div class="opts c4">
+      <div class="opt"><b>A.</b><span class="frac"><em>3</em><em>8</em></span></div>
+      <div class="opt"><b>B.</b><span class="frac"><em>5</em><em>8</em></span></div>
+      <div class="opt"><b>C.</b><span class="frac"><em>1</em><em>2</em></span></div>
+      <div class="opt"><b>D.</b><span class="frac"><em>3</em><em>4</em></span></div>
+    </div>
+  </div>
+
+  <h2 class="sec"><span>二、填空题</span><em>每小题 5 分，共 15 分</em></h2>
+
+  <div class="q">
+    <span class="no">5.</span><span class="frac"><em>3</em><em>4</em></span> = <span class="frac"><em>(　)</em><em>12</em></span> = <span class="frac"><em>15</em><em>(　)</em></span>。
+  </div>
+
+  <div class="q">
+    <span class="no">6.</span>在 <span class="ci" data-demo="1"></span> 里填上“＞”“＜”或“＝”：<span class="frac"><em>5</em><em>8</em></span><span class="ci"></span>0.6　　　<span class="frac"><em>7</em><em>20</em></span><span class="ci"></span>0.35　　　<span class="frac"><em>4</em><em>9</em></span><span class="ci"></span>0.4
+  </div>
+
+  <div class="q">
+    <span class="no">7.</span>计算：<span class="frac"><em>5</em><em>7</em></span> + <span class="frac"><em>3</em><em>8</em></span> + <span class="frac"><em>2</em><em>7</em></span> + <span class="frac"><em>5</em><em>8</em></span> = <span class="blank"></span>
+  </div>
+
+  <div class="draft">
+    <div class="draft-title">草 稿 区</div>
+  </div>
+
+</section>
+
+<!-- ==================== 第 2 页：解答题 ==================== -->
+<section class="sheet" style="break-before:page;page-break-before:always;">
+
+  <header class="doc-head" style="display:flex;justify-content:space-between;align-items:baseline;padding-bottom:4px;">
+    <span class="kicker" style="margin:0;letter-spacing:2px;">五 年 级 下 册 · 分 数 · 经 典 / 易 错 / 高 频 卷</span>
+    <span class="doc-sub" style="font-size:9pt;">第 2 页（共 3 页）</span>
+  </header>
+
+  <h2 class="sec" style="margin-top:10px;"><span>三、解答题</span><em>共 65 分（第 8 题 15 分，第 9 题 20 分，第 10 题 30 分）</em></h2>
+
+  <div class="solve">
+    <div class="stem"><span class="no">8.</span>计算（每小题 5 分，共 15 分）：</div>
+    <div class="sub"><span class="tag">（1）</span><span><span class="frac"><em>7</em><em>9</em></span> − <span class="frac"><em>4</em><em>9</em></span> + <span class="frac"><em>2</em><em>9</em></span></span></div>
+    <div class="lines"></div>
+    <div class="sub"><span class="tag">（2）</span><span><span class="frac"><em>5</em><em>6</em></span> − （<span class="frac"><em>1</em><em>3</em></span> + <span class="frac"><em>1</em><em>4</em></span>）</span></div>
+    <div class="lines"></div>
+    <div class="sub"><span class="tag">（3）</span><span><span class="frac"><em>7</em><em>8</em></span> − <span class="frac"><em>5</em><em>12</em></span> + <span class="frac"><em>1</em><em>6</em></span></span></div>
+    <div class="lines"></div>
+  </div>
+
+  <div class="solve">
+    <div class="stem"><span class="no">9.</span>（每小题 10 分，共 20 分）</div>
+    <div class="sub"><span class="tag">（1）</span><span>把下面各分数约分成最简分数：<span class="frac"><em>24</em><em>36</em></span>　　　<span class="frac"><em>45</em><em>60</em></span>　　　<span class="frac"><em>39</em><em>65</em></span></span></div>
+    <div class="lines"></div>
+    <div class="sub"><span class="tag">（2）</span><span>先通分，再比较大小：<span class="frac"><em>3</em><em>7</em></span> 和 <span class="frac"><em>4</em><em>9</em></span>；<span class="frac"><em>5</em><em>8</em></span> 和 <span class="frac"><em>7</em><em>12</em></span>。</span></div>
+    <div class="lines m"></div>
+  </div>
+
+  <div class="solve">
+    <div class="stem"><span class="no">10.</span>（本题 30 分）</div>
+
+    <div class="sub" style="margin-left:0;">
+      <span class="tag">（1）</span>
+      <span>一本书共 240 页，小明第一天看了全书的 <span class="frac"><em>1</em><em>4</em></span>，第二天看了全书的 <span class="frac"><em>3</em><em>8</em></span>。<br>两天一共看了全书的几分之几？还剩全书的几分之几没有看？<span style="font-size:9pt;color:#5c655f;">（12 分）</span></span>
+    </div>
+    <div class="lines m" style="margin-left:22px;"></div>
+
+    <div class="sub" style="margin-left:0;margin-top:4px;">
+      <span class="tag">（2）</span>
+      <span>一根彩带，第一次用去全长的 <span class="frac"><em>2</em><em>5</em></span>，第二次用去的比第一次少全长的 <span class="frac"><em>1</em><em>4</em></span>。① 第二次用去全长的几分之几？② 两次用完后还剩全长的几分之几？<span style="font-size:9pt;color:#5c655f;">（18 分）</span></span>
+    </div>
+    <div class="lines l" style="margin-left:22px;"></div>
+  </div>
+
+</section>
+
+<!-- ==================== 第 3 页：参考答案与解析 ==================== -->
+<section class="sheet answers">
+
+  <div class="ans-head">
+    <h2>参考答案与解析</h2>
+    <p>分数的意义与加减法 经典/易错/高频卷 · 五年级下册</p>
+  </div>
+
+  <div class="quick">
+    <b>答案速查　</b>
+    <span>1. D</span><span>2. D</span><span>3. B</span><span>4. A</span>
+    <span>5. 9；20</span><span>6. ＞；＝；＞</span><span>7. 2</span>
+  </div>
+
+  <div class="ans-item">
+    <span class="an">1.</span><span class="res">D。</span>
+    <span class="why">A 少了“0 除外”，除以 0 没有意义；B 中假分数可以等于 1，如 <span class="frac"><em>3</em><em>3</em></span>；C 中分子分母是相同的质数时不是最简分数，如 <span class="frac"><em>3</em><em>3</em></span>、<span class="frac"><em>5</em><em>5</em></span>；D 中分母是 8 的真分数里最大的是 <span class="frac"><em>7</em><em>8</em></span>。</span>
+  </div>
+
+  <div class="ans-item">
+    <span class="an">2.</span><span class="res">D。</span>
+    <span class="why"><span class="frac"><em>18</em><em>24</em></span> = <span class="frac"><em>3</em><em>4</em></span>（分子分母除以 6）；<span class="frac"><em>17</em><em>51</em></span> = <span class="frac"><em>1</em><em>3</em></span>（除以 17）；<span class="frac"><em>21</em><em>28</em></span> = <span class="frac"><em>3</em><em>4</em></span>（除以 7）；<span class="frac"><em>15</em><em>28</em></span> 的分子分母只有公因数 1，已经是最简分数。</span>
+  </div>
+
+  <div class="ans-item">
+    <span class="an">3.</span><span class="res">B。</span>
+    <span class="why">1 时 = 60 分，25 分 = <span class="frac"><em>25</em><em>60</em></span> 时，分子分母同时除以 5 得 <span class="frac"><em>5</em><em>12</em></span> 时。A 把进率当成 100 了，C 没有除以进率，D 把“分”当成了“时的几分之一”。</span>
+  </div>
+
+  <div class="ans-item">
+    <span class="an">4.</span><span class="res">A。</span>
+    <span class="why">先通分再依次相减：1 − <span class="frac"><em>3</em><em>8</em></span> − <span class="frac"><em>2</em><em>8</em></span> = <span class="frac"><em>8</em><em>8</em></span> − <span class="frac"><em>3</em><em>8</em></span> − <span class="frac"><em>2</em><em>8</em></span> = <span class="frac"><em>3</em><em>8</em></span>。注意把 1 看成 <span class="frac"><em>8</em><em>8</em></span>。</span>
+  </div>
+
+  <div class="ans-item">
+    <span class="an">5.</span><span class="res">9；20。</span>
+    <span class="why">依据分数的基本性质：<span class="frac"><em>3</em><em>4</em></span> = <span class="frac"><em>3×3</em><em>4×3</em></span> = <span class="frac"><em>9</em><em>12</em></span>；<span class="frac"><em>3</em><em>4</em></span> = <span class="frac"><em>3×5</em><em>4×5</em></span> = <span class="frac"><em>15</em><em>20</em></span>。分子分母要乘同一个数。</span>
+  </div>
+
+  <div class="ans-item">
+    <span class="an">6.</span><span class="res">＞；＝；＞。</span>
+    <span class="why"><span class="frac"><em>5</em><em>8</em></span> = 0.625，0.625 ＞ 0.6；<span class="frac"><em>7</em><em>20</em></span> = <span class="frac"><em>35</em><em>100</em></span> = 0.35，所以相等；<span class="frac"><em>4</em><em>9</em></span> ≈ 0.444，0.444 ＞ 0.4。分数与小数比较，一般先把分数化成小数。</span>
+  </div>
+
+  <div class="ans-item">
+    <span class="an">7.</span><span class="res">2。</span>
+    <span class="why">用加法交换律、结合律把同分母的放在一起：（<span class="frac"><em>5</em><em>7</em></span> + <span class="frac"><em>2</em><em>7</em></span>）+（<span class="frac"><em>3</em><em>8</em></span> + <span class="frac"><em>5</em><em>8</em></span>）= 1 + 1 = 2。</span>
+  </div>
+
+  <div class="ans-item">
+    <span class="an">8.</span>
+    <span class="why">
+      （1）同分母分数相加减，分母不变、分子相加减：<span class="frac"><em>7−4+2</em><em>9</em></span> = <span class="res"><span class="frac"><em>5</em><em>9</em></span></span>。<br>
+      （2）先算括号：<span class="frac"><em>1</em><em>3</em></span> + <span class="frac"><em>1</em><em>4</em></span> = <span class="frac"><em>4</em><em>12</em></span> + <span class="frac"><em>3</em><em>12</em></span> = <span class="frac"><em>7</em><em>12</em></span>；再算 <span class="frac"><em>5</em><em>6</em></span> − <span class="frac"><em>7</em><em>12</em></span> = <span class="frac"><em>10</em><em>12</em></span> − <span class="frac"><em>7</em><em>12</em></span> = <span class="res"><span class="frac"><em>1</em><em>4</em></span></span>。<br>
+      （3）通分成分母 24：<span class="frac"><em>21</em><em>24</em></span> − <span class="frac"><em>10</em><em>24</em></span> + <span class="frac"><em>4</em><em>24</em></span> = <span class="frac"><em>15</em><em>24</em></span> = <span class="res"><span class="frac"><em>5</em><em>8</em></span></span>。
+    </span>
+  </div>
+
+  <div class="ans-item">
+    <span class="an">9.</span>
+    <span class="why">
+      （1）<span class="frac"><em>24</em><em>36</em></span> = <span class="res"><span class="frac"><em>2</em><em>3</em></span></span>（除以 12）；<span class="frac"><em>45</em><em>60</em></span> = <span class="res"><span class="frac"><em>3</em><em>4</em></span></span>（除以 15）；<span class="frac"><em>39</em><em>65</em></span> = <span class="res"><span class="frac"><em>3</em><em>5</em></span></span>（除以 13）。<br>
+      （2）<span class="frac"><em>3</em><em>7</em></span> = <span class="frac"><em>27</em><em>63</em></span>，<span class="frac"><em>4</em><em>9</em></span> = <span class="frac"><em>28</em><em>63</em></span>，所以 <span class="res"><span class="frac"><em>3</em><em>7</em></span> ＜ <span class="frac"><em>4</em><em>9</em></span></span>；<br>
+      　　<span class="frac"><em>5</em><em>8</em></span> = <span class="frac"><em>15</em><em>24</em></span>，<span class="frac"><em>7</em><em>12</em></span> = <span class="frac"><em>14</em><em>24</em></span>，所以 <span class="res"><span class="frac"><em>5</em><em>8</em></span> ＞ <span class="frac"><em>7</em><em>12</em></span></span>。
+    </span>
+  </div>
+
+  <div class="ans-item">
+    <span class="an">10.</span>
+    <span class="why">
+      （1）<span class="frac"><em>1</em><em>4</em></span> + <span class="frac"><em>3</em><em>8</em></span> = <span class="frac"><em>2</em><em>8</em></span> + <span class="frac"><em>3</em><em>8</em></span> = <span class="res"><span class="frac"><em>5</em><em>8</em></span></span>，两天共看了全书的 <span class="frac"><em>5</em><em>8</em></span>；<br>
+      　1 − <span class="frac"><em>5</em><em>8</em></span> = <span class="res"><span class="frac"><em>3</em><em>8</em></span></span>，还剩全书的 <span class="frac"><em>3</em><em>8</em></span> 没有看。<br>
+      　（说明：这里问的是“占全书的几分之几”，与 240 页无关；若问“还剩多少页”，则用 240 × <span class="frac"><em>3</em><em>8</em></span> = 90 页。）<br>
+      （2）① <span class="frac"><em>2</em><em>5</em></span> − <span class="frac"><em>1</em><em>4</em></span> = <span class="frac"><em>8</em><em>20</em></span> − <span class="frac"><em>5</em><em>20</em></span> = <span class="res"><span class="frac"><em>3</em><em>20</em></span></span>；<br>
+      　　② 1 − <span class="frac"><em>2</em><em>5</em></span> − <span class="frac"><em>3</em><em>20</em></span> = <span class="frac"><em>20</em><em>20</em></span> − <span class="frac"><em>8</em><em>20</em></span> − <span class="frac"><em>3</em><em>20</em></span> = <span class="res"><span class="frac"><em>9</em><em>20</em></span></span>。
+    </span>
+  </div>
+
+  <div class="foot-note">
+    评分建议：第 8 题每小题 5 分（过程 3 分、结果 2 分，结果未化成最简分数扣 1 分）；第 9 题（1）每个 2 分，（2）每组 7 分（通分 4 分、比较 3 分）；第 10 题（1）列式 5 分、两问各 3 分、答 1 分，（2）每问 9 分（列式 5 分、计算 3 分、答 1 分）。
+  </div>
+
+</section>
+
+<div class="screen-tip">按 Ctrl / ⌘ + P 打印，纸张选 A4、缩放 100%、边距“默认”即可获得与预览一致的效果。</div>
+
+<script src="../assets/js/h5-data.js"></script>
+<script src="../assets/js/h5.js"></script>
+</body>
+</html>

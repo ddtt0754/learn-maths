@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f2f8f5">
+  <meta name="description" content="专项突破练习主页：按小学、初中数学知识点展开，右侧默认展示小学 + 初中知识点上下关联点状网络动态图，点击动点即可进入对应训练页。">
+  <title>专项突破练习 · 精准练，逐个破</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+  <div class="app" id="app">
+    <div class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true"></div>
+
+    <!-- ==================== 左侧：抽屉式知识点导航 ==================== -->
+    <aside class="sidebar" id="sidebar" aria-label="知识点导航">
+      <div class="sidebar-head">
+        <a class="brand" id="brandHome" href="index.html" title="返回主页 · 知识网络总览" aria-label="返回主页：知识网络总览">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <circle cx="10.8" cy="13.2" r="6.4" stroke="currentColor" stroke-width="1.9"/>
+              <circle cx="10.8" cy="13.2" r="2.3" fill="currentColor"/>
+              <path d="M14.8 9.2 19.8 4.2M15.6 4.2h4.2v4.2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="brand-copy">
+            <strong>专项突破练习卷</strong>
+            <small>精准练 · 逐个破</small>
+          </span>
+        </a>
+        <button class="icon-btn sidebar-toggle" id="sidebarToggle" type="button" aria-label="收起知识点导航" title="收起导航">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="3.5" y="4.5" width="17" height="15" rx="3" stroke="currentColor" stroke-width="1.7"/>
+            <path d="M9.5 4.5v15M15.8 9.6 13.4 12l2.4 2.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="side-heading">
+        <div class="side-tab" aria-current="page">
+          知识点列表
+          <span class="side-tab-badge" id="sideTotalBadge">— 个考点</span>
+        </div>
+        <button class="help-round" id="helpBtnTop" type="button" aria-label="查看使用说明" title="使用说明">?</button>
+      </div>
+
+      <div class="nav-controls">
+        <div class="search-box" id="searchBox">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.8"/>
+            <path d="m16 16 3.8 3.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <input id="searchInput" type="search" placeholder="请输入2-10个考点关键字" aria-label="搜索考点关键字" autocomplete="off" spellcheck="false">
+          <button class="search-clear" id="searchClear" type="button" aria-label="清空搜索" hidden>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+
+      </div>
+
+      <div class="tree-scroll" id="treeScroll">
+        <div class="search-summary" id="searchSummary" hidden></div>
+        <div class="tree-root" id="treeRoot"></div>
+        <div class="search-empty" id="searchEmpty" hidden></div>
+      </div>
+
+      <div class="sidebar-foot">
+        <a class="foot-home" id="footHome" href="../index.html" title="返回主页 · 模型思维">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M3.8 10.9 12 4l8.2 6.9" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M5.6 9.8V19a1.4 1.4 0 0 0 1.4 1.4h10a1.4 1.4 0 0 0 1.4-1.4V9.8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M9.8 20.4v-5.2h4.4v5.2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>返回主页</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- ==================== 右侧：训练页主体 ==================== -->
+    <div class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="打开知识点导航" aria-controls="sidebar" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h11" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+            </svg>
+          </button>
+          <div class="mobile-brand" aria-hidden="true">
+            <span class="brand-mark small">
+              <svg viewBox="0 0 24 24" fill="none">
+                <circle cx="10.8" cy="13.2" r="6.4" stroke="currentColor" stroke-width="1.9"/>
+                <circle cx="10.8" cy="13.2" r="2.3" fill="currentColor"/>
+                <path d="M14.8 9.2 19.8 4.2M15.6 4.2h4.2v4.2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <strong>专项突破练习</strong>
+          </div>
+          <nav class="crumbs" id="crumbs" aria-label="当前位置"></nav>
+        </div>
+        <div class="topbar-right">
+          <button class="term-chip net-chip" id="netHomeBtn" type="button" title="查看小学 + 初中数学知识网络总览" aria-label="查看知识网络总览">
+            <span class="term-dot" aria-hidden="true"></span>知识网络
+          </button>
+        </div>
+      </header>
+
+      <section class="viewer" aria-label="训练页">
+        <div class="viewer-head">
+          <div class="viewer-info">
+            <div class="eyebrow" id="docEyebrow"></div>
+            <div class="title-row">
+              <h1 id="docTitle">专项突破练习</h1>
+              <span class="kind-badge" id="docKind">加载中</span>
+            </div>
+            <div class="doc-meta" id="docMeta"></div>
+          </div>
+          <div class="viewer-actions" role="group" aria-label="训练页操作">
+            <button class="action-btn primary" id="pdfBtn" type="button" title="下载或打印当前训练页 PDF" aria-label="下载或打印当前训练页 PDF">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M13.5 3.5H7A1.5 1.5 0 0 0 5.5 5v14A1.5 1.5 0 0 0 7 20.5h10a1.5 1.5 0 0 0 1.5-1.5V8.5z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+                <path d="M13.5 3.5v5h5" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+                <path d="M12 11v5.2M9.6 14l2.4 2.4 2.4-2.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span class="action-label">PDF下载打印</span>
+            </button>
+            <button class="action-btn" id="openBtn" type="button" title="在新窗口打开" aria-label="在新窗口打开训练页">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M14 4h6v6M20 4l-9 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M18 14v4.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+              </svg>
+            </button>
+            <button class="action-btn" id="fullBtn" type="button" title="全屏查看" aria-label="全屏查看训练页">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="stage" id="stage">
+          <div class="stage-frame" id="stageFrame">
+            <div class="frame-loading" id="frameLoading" role="status">
+              <span class="loader" aria-hidden="true"></span>
+              <span>正在展开训练页…</span>
+            </div>
+            <iframe id="trainingFrame" class="training-frame" title="专项训练页" loading="eager" referrerpolicy="no-referrer"></iframe>
+            <button class="fullscreen-exit" id="fullscreenExit" type="button" aria-label="退出全屏">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>退出全屏</span>
+            </button>
+          </div>
+          <div class="empty-view" id="emptyView" hidden></div>
+
+          <!-- 默认视图：小学 + 初中知识点上下关联点状网络动态图 -->
+          <div class="network-view" id="networkView" hidden aria-label="知识网络总览">
+            <div class="net-toolbar">
+              <div class="net-legend" aria-hidden="true">
+                <span class="net-legend-item primary"><i></i>小学数学</span>
+                <span class="net-legend-item junior"><i></i>初中数学</span>
+                <span class="net-legend-item link"><i></i>跨学段衔接</span>
+              </div>
+              <div class="net-hint-inline">移动光标看考点名称 · 点击动点进入训练页</div>
+            </div>
+            <div class="net-canvas" id="netCanvas" role="region" aria-label="小学数学与初中数学知识点点状网络"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <dialog class="help-dialog" id="helpDialog" aria-labelledby="helpTitle">
+    <div class="dialog-head">
+      <div>
+        <div class="dialog-kicker">使用说明</div>
+        <h3 id="helpTitle">怎么用这份训练主页？</h3>
+      </div>
+      <form method="dialog">
+        <button class="dialog-close" type="submit" aria-label="关闭使用说明">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </form>
+    </div>
+    <div class="dialog-body">
+      <ol class="help-list">
+        <li class="help-item">
+          <span class="help-num">01</span>
+          <div><strong>知识网络与考点训练</strong><p>右侧默认展示「小学数学 + 初中数学」知识点上下关联的点状网络：移动光标可查看考点名称，点击动点即可进入对应训练页；也可在左侧展开「小学数学 / 初中数学」逐级选择。标注「待上线」的考点正在编排训练页。</p></div>
+        </li>
+        <li class="help-item">
+          <span class="help-num">02</span>
+          <div><strong>关键词快速筛选</strong><p>输入 2–10 个关键词，用空格隔开；考点需同时包含全部关键词，才会出现在筛选结果中。</p></div>
+        </li>
+        <li class="help-item">
+          <span class="help-num">03</span>
+          <div><strong>PDF 下载与打印</strong><p>点击「PDF下载打印」保存电子版到本地；需要纸质练习时打开 PDF，按 A4 纸、缩放 100% 打印当前训练页。</p></div>
+        </li>
+        <li class="help-item">
+          <span class="help-num">04</span>
+          <div><strong>新窗口与全屏</strong><p>「新窗口」可单独打开当前训练页，方便批注与分发；「全屏」可放大阅读，按 Esc 退出。</p></div>
+        </li>
+      </ol>
+      <p class="dialog-tip">点击顶栏「知识网络」或面包屑「知识网络」可随时返回知识网络总览。手机端：点左上角菜单图标打开知识点抽屉；也可直接在知识网络里点选动点；训练页已针对窄屏做单列自适应，上下滑动即可阅读。</p>
+    </div>
+    <div class="dialog-foot">
+      <form method="dialog"><button class="btn-confirm" type="submit">知道了</button></form>
+    </div>
+  </dialog>
+
+  <noscript>
+    <div class="noscript">需要启用 JavaScript 才能展开知识点并查看训练页，请启用后刷新页面。</div>
+  </noscript>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/network.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

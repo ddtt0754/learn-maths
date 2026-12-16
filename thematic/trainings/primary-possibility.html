@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-exam="primary-possibility">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>五年级上册 可能性 经典/易错/高频卷（A4两页）</title>
+<style>
+  @page { size: A4; margin: 14mm 15mm 12mm; }
+
+  :root{
+    --ink:#1a1d1a;
+    --sub:#5c655f;
+    --line:#c8cfc6;
+    --soft:#f5f7f3;
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+
+  body{
+    background:#e9ebe6;color:var(--ink);
+    font-family:"Times New Roman","Songti SC","SimSun",serif;
+    font-size:10pt;line-height:1.45;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact;
+  }
+
+  .sheet{
+    width:210mm;min-height:297mm;margin:16px auto;
+    padding:14mm 15mm 12mm;background:#fff;
+    box-shadow:0 4px 22px rgba(20,28,22,.13);position:relative;
+  }
+
+  /* ---------- 卷头 ---------- */
+  .doc-head{text-align:center;border-bottom:1.6pt solid var(--ink);padding-bottom:5px;}
+  .kicker{
+    font-family:"Heiti SC","Microsoft YaHei","SimHei",sans-serif;
+    font-size:7.8pt;letter-spacing:4px;color:#7b847d;margin-bottom:1px;
+  }
+  h1{font-family:"Heiti SC","Microsoft YaHei","SimHei",sans-serif;
+    font-size:16.5pt;font-weight:700;letter-spacing:2px;margin:0 0 3px;line-height:1.26;}
+  .doc-sub{font-size:8.8pt;color:var(--sub);letter-spacing:.5px;margin:0;}
+
+  .meta{display:flex;justify-content:space-between;gap:12px;font-size:9.2pt;color:#2b312c;
+    padding:6px 2px 5px;border-bottom:1px dashed #b5bdb4;margin-bottom:6px;}
+  .meta i{font-style:normal;display:inline-block;min-width:70px;border-bottom:1px solid #6d766f;height:13px;vertical-align:-2px;}
+
+  .notice{border:1px solid #d5dbd2;background:var(--soft);padding:3px 8px;
+    font-size:8.2pt;color:#4b544d;line-height:1.55;}
+  .notice b{font-weight:700;}
+
+  /* ---------- 大题 ---------- */
+  h2.sec{font-family:"Heiti SC","Microsoft YaHei","SimHei",sans-serif;
+    font-size:10.6pt;font-weight:700;letter-spacing:.4px;
+    margin:6px 0 4px;padding-bottom:2px;border-bottom:1px solid #9aa49b;
+    display:flex;align-items:baseline;justify-content:space-between;}
+  h2.sec em{font-style:normal;font-family:"Times New Roman","SimSun",serif;font-size:8.6pt;font-weight:400;color:var(--sub);}
+
+  /* ---------- 题目 ---------- */
+  .q{font-size:10.2pt;margin:0 0 4px;break-inside:avoid;page-break-inside:avoid;}
+  .q .no{font-weight:700;margin-right:2px;}
+  .st{font-family:"Segoe UI Symbol","Microsoft YaHei",sans-serif;font-size:7.8pt;color:#7d8a81;letter-spacing:.2px;margin-left:3px;}
+  .opts{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px;margin:0 0 0 18px;line-height:1.3;}
+  .opts.c4{grid-template-columns:repeat(4,1fr);gap:1px 8px;line-height:1.12;}
+  .opt{font-size:9.8pt;white-space:nowrap;line-height:1.3;}
+  .opts.c4 .opt{text-align:center;line-height:1.12;}
+  .opt b{font-weight:400;margin-right:2px;}
+
+  .blank{display:inline-block;min-width:56px;border-bottom:1px solid #5d665f;height:12px;vertical-align:-1px;margin:0 2px;}
+  .blank.w{min-width:96px;}
+  .blank.n{min-width:36px;}
+
+  /* ---------- 分数 ---------- */
+  .frac{
+    display:inline-flex;flex-direction:column;align-items:center;
+    vertical-align:-0.2em;line-height:1.02;font-size:.72em;margin:0 3px;
+  }
+  .frac em{font-style:normal;display:block;padding:0 4px;}
+  .frac em:first-child{border-bottom:1px solid currentColor;margin-bottom:1px;}
+  .mixed{white-space:nowrap;}
+
+  /* ---------- 解答题 ---------- */
+  .solve{margin:0 0 2px;break-inside:avoid;page-break-inside:avoid;}
+  .stem{font-size:10.2pt;margin-bottom:1px;}
+  .sub{display:flex;gap:4px;font-size:10.2pt;margin:0 0 0 16px;line-height:1.45;}
+  .sub .tag{flex:0 0 auto;}
+  .lines{margin:1px 0 3px 38px;height:34px;
+    background-image:repeating-linear-gradient(to bottom,#e2e6de 0 1px,#fff 1px 22px);}
+  .lines.m{height:46px;}
+  .lines.l{height:72px;}
+
+  /* ---------- 教师答案条 ---------- */
+  .ansbar{
+    margin-top:5px;border-top:1.2px dashed #a9b2aa;padding-top:5px;
+    font-size:7.4pt;line-height:1.42;color:#414a43;
+  }
+  .ansbar .lab{
+    font-family:"Heiti SC","Microsoft YaHei","SimHei",sans-serif;
+    font-size:7.2pt;color:#8a938c;letter-spacing:1px;text-align:right;margin-bottom:2px;
+  }
+  .ansbar .cols{display:grid;grid-template-columns:1.14fr 1fr;gap:0 12px;}
+  .ansbar b{font-family:"Heiti SC","Microsoft YaHei","SimHei",sans-serif;font-weight:700;}
+  .ansbar p{margin:0 0 2px;}
+  .ansbar .k{color:#7c887f;}
+
+  .screen-tip{width:210mm;margin:14px auto 0;font-family:"Heiti SC","Microsoft YaHei",sans-serif;
+    font-size:9pt;color:#68716a;text-align:center;}
+
+  /* ---------- 草稿区 ---------- */
+  .draft{
+    margin-top:8px;border:1px solid #d5dbd2;height:17mm;position:relative;
+    background-image:repeating-linear-gradient(to bottom,#eef1ea 0 1px,#fff 1px 22px);
+  }
+  .draft-title{
+    position:absolute;top:-9px;left:50%;transform:translateX(-50%);
+    background:#fff;padding:0 10px;font-size:7.8pt;color:#8a938c;letter-spacing:3px;
+    font-family:"Heiti SC","Microsoft YaHei","SimHei",sans-serif;
+  }
+
+  @media print{
+    body{background:#fff;}
+    .sheet{width:auto;min-height:0;margin:0;padding:0;box-shadow:none;}
+    .screen-tip{display:none;}
+  }
+  @media screen and (max-width:900px){
+    .sheet,.screen-tip{width:auto;margin:10px;}
+    .opts,.opts.c4{grid-template-columns:1fr;gap:0 12px;}
+    .opts.c4 .opt{text-align:left;}
+    .ansbar .cols{grid-template-columns:1fr;}
+  }
+</style>
+<!-- embed-host: 仅在训练主页 iframe 中优化屏幕阅读；打印样式保持原样 -->
+<style id="embed-host-style">
+  @media screen {
+    body { background: #eef3f1; }
+    .sheet {
+      box-shadow: 0 2px 6px rgba(20, 46, 34, .06), 0 22px 48px -18px rgba(20, 46, 34, .24);
+    }
+    .screen-tip { display: none; }
+  }
+  @media screen and (max-width: 640px) {
+    .sheet { margin: 10px; padding: 11mm 6mm 10mm; }
+    .doc-head { padding-bottom: 5px; }
+    .doc-head h1 {
+      font-size: 15pt;
+      line-height: 1.36;
+      letter-spacing: .4px;
+      text-wrap: balance;
+    }
+    .doc-sub { padding: 0 2px; line-height: 1.65; word-break: keep-all; }
+    .notice, .ansbar, .sub, .stem { overflow-wrap: anywhere; }
+    .opts, .opts.c4 { grid-template-columns: 1fr; gap: 2px 0; }
+    .opt {
+      white-space: normal;
+      overflow-wrap: anywhere;
+      line-height: 1.55;
+      padding-left: 1.35em;
+      text-indent: -1.35em;
+    }
+    .opts.c4 .opt { padding-left: 0; text-indent: 0; text-align: left; }
+    .opt b { display: inline-block; min-width: 1.1em; }
+    /* text-indent 会被 .frac 内的分子、分母继承，必须在此复位，否则分子会被裁掉 */
+    .opt .frac, .opt .frac em { text-indent: 0; }
+    .sub { margin-left: 10px; gap: 3px; }
+    .lines { margin-left: 30px; }
+    .lines.m, .lines.l { margin-left: 12px; }
+    .ansbar .cols { grid-template-columns: 1fr; }
+  }
+  @media screen and (max-width: 440px) {
+    .doc-head h1 { font-size: 14pt; letter-spacing: .2px; }
+    .kicker { letter-spacing: 3px; }
+  }
+</style>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/h5.css">
+</head>
+
+<body>
+
+<!-- ==================== 第 1 页：选择题 + 填空题 ==================== -->
+<section class="sheet">
+
+  <header class="doc-head">
+    <div class="kicker">M A T H E M A T I C S</div>
+    <h1><span class="h1-main">可能性</span> <span class="h1-tag">经典/易错/高频卷</span></h1>
+    <p class="doc-sub">五年级上册 · 第 4 单元 · 满分 100 分 · 建议用时 60 分钟</p>
+  </header>
+
+  <div class="meta">
+    <div>姓名 <i></i>　班级 <i></i></div>
+    <div>得分 <i style="min-width:52px"></i></div>
+  </div>
+
+  <div class="notice">
+    <b>说明：</b>全卷 20 题按菁优网 2–5★ 经典/易错/高频考题改编（★★∶★★★∶★★★★∶★★★★★ 题量比 2∶8∶8∶2），题号后 ★★★ 为建议难度（选编者标注，非题库原始星级）。<b>作答要求：</b>用“一定”“可能”“不可能”描述事件；可能性的大小与数量多少有关；求可能性用除法，游戏规则是否公平看双方获胜的可能性是否相等。
+  </div>
+
+  <h2 class="sec"><span>一、选择题</span><em>每小题 3 分，共 30 分</em></h2>
+
+  <div class="q">
+    <span class="no">1.</span><span class="st">★★</span>太阳从东方升起，这件事是（　　）
+    <div class="opts c4">
+      <div class="opt"><b>A.</b>一定</div>
+      <div class="opt"><b>B.</b>可能</div>
+      <div class="opt"><b>C.</b>不可能</div>
+      <div class="opt"><b>D.</b>无法确定</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="no">2.</span><span class="st">★★★</span>从装有 5 个红球和 1 个白球的袋子里任意摸出一个球，摸出白球是（　　）
+    <div class="opts c4">
+      <div class="opt"><b>A.</b>一定</div>
+      <div class="opt"><b>B.</b>可能</div>
+      <div class="opt"><b>C.</b>不可能</div>
+      <div class="opt"><b>D.</b>无法确定</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="no">3.</span><span class="st">★★★</span>下面事件中，不可能发生的是（　　）
+    <div class="opts">
+      <div class="opt"><b>A.</b>明天会下雨</div>
+      <div class="opt"><b>B.</b>抛一枚硬币正面朝上</div>
+      <div class="opt"><b>C.</b>太阳从西边升起</div>
+      <div class="opt"><b>D.</b>掷一枚骰子出现 6 点</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="no">4.</span><span class="st">★★★</span>袋子里有 3 个红球、2 个黄球、1 个绿球，任意摸出一个球，摸到（　　）球的可能性最大
+    <div class="opts c4">
+      <div class="opt"><b>A.</b>红</div>
+      <div class="opt"><b>B.</b>黄</div>
+      <div class="opt"><b>C.</b>绿</div>
+      <div class="opt"><b>D.</b>一样</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="no">5.</span><span class="st">★★★</span>抛一枚均匀的硬币，正面朝上和反面朝上的可能性（　　）
+    <div class="opts c4">
+      <div class="opt"><b>A.</b>正面大</div>
+      <div class="opt"><b>B.</b>反面大</div>
+      <div class="opt"><b>C.</b>相等</div>
+      <div class="opt"><b>D.</b>无法确定</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="no">6.</span><span class="st">★★★</span>一个袋子里装有红、黄两种颜色的球共 10 个，任意摸出一个球，摸到红球的可能性比黄球大，袋子里红球可能有（　　）个
+    <div class="opts c4">
+      <div class="opt"><b>A.</b>4</div>
+      <div class="opt"><b>B.</b>5</div>
+      <div class="opt"><b>C.</b>6</div>
+      <div class="opt"><b>D.</b>10</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="no">7.</span><span class="st">★★★★</span>一个袋子里有红、黄、白三种球，摸到红球的可能性最大，摸到黄球的可能性最小，下面数量可能是（　　）
+    <div class="opts c4">
+      <div class="opt"><b>A.</b>红 4、黄 6、白 3</div>
+      <div class="opt"><b>B.</b>红 5、黄 1、白 3</div>
+      <div class="opt"><b>C.</b>红 1、黄 5、白 3</div>
+      <div class="opt"><b>D.</b>红 3、黄 3、白 3</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="no">8.</span><span class="st">★★★★</span>两人玩摸球游戏，袋子里有 4 个红球和 4 个白球，摸到红球甲赢，摸到白球乙赢，这个游戏（　　）
+    <div class="opts">
+      <div class="opt"><b>A.</b>公平</div>
+      <div class="opt"><b>B.</b>不公平，甲赢的可能性大</div>
+      <div class="opt"><b>C.</b>不公平，乙赢的可能性大</div>
+      <div class="opt"><b>D.</b>无法判断</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="no">9.</span><span class="st">★★★★</span>掷一枚骰子，点数大于 3 甲赢，点数小于 3 乙赢，点数是 3 重掷。这个游戏（　　）
+    <div class="opts c4">
+      <div class="opt"><b>A.</b>公平</div>
+      <div class="opt"><b>B.</b>甲赢的可能性大</div>
+      <div class="opt"><b>C.</b>乙赢的可能性大</div>
+      <div class="opt"><b>D.</b>无法判断</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="no">10.</span><span class="st">★★★★</span>一个转盘被平均分成 8 份，其中红色 4 份、蓝色 2 份、黄色 2 份，任意转动指针一次，指针停在红色区域的可能性是（　　）
+    <div class="opts c4">
+      <div class="opt"><b>A.</b><span class="frac"><em>1</em><em>2</em></span></div>
+      <div class="opt"><b>B.</b><span class="frac"><em>1</em><em>4</em></span></div>
+      <div class="opt"><b>C.</b><span class="frac"><em>1</em><em>8</em></span></div>
+      <div class="opt"><b>D.</b><span class="frac"><em>1</em><em>3</em></span></div>
+    </div>
+  </div>
+
+  <h2 class="sec"><span>二、填空题</span><em>每小题 3 分，共 18 分</em></h2>
+
+  <div class="q">
+    <span class="no">11.</span><span class="st">★★</span>有些事件的发生是确定的，用“<span class="blank w"></span>”或“<span class="blank w"></span>”来描述；有些事件的发生是不确定的，用“可能”来描述。
+  </div>
+
+  <div class="q">
+    <span class="no">12.</span><span class="st">★★★</span>袋子里有 6 个红球、2 个白球，任意摸出一个球，摸到红球的可能性比摸到白球的可能性 <span class="blank w"></span>，摸到白球的可能性 <span class="blank w"></span>。（填“大”或“小”）
+  </div>
+
+  <div class="q">
+    <span class="no">13.</span><span class="st">★★★</span>抛一枚均匀的硬币，正面朝上的可能性是 <span class="blank w"></span>，反面朝上的可能性是 <span class="blank w"></span>。
+  </div>
+
+  <div class="q">
+    <span class="no">14.</span><span class="st">★★★★</span>一个袋子里有 5 个红球和 5 个白球，任意摸出一个球，摸到红球和摸到白球的可能性 <span class="blank w"></span>，这个游戏规则 <span class="blank w"></span>。（填“相等/不相等”“公平/不公平”）
+  </div>
+
+  <div class="q">
+    <span class="no">15.</span><span class="st">★★★★</span>盒子里有 10 个白球，任意摸出一个球，摸到白球是 <span class="blank w"></span> 的，摸到红球是 <span class="blank w"></span> 的。
+  </div>
+
+  <div class="q">
+    <span class="no">16.</span><span class="st">★★★★★</span>一个袋子里有红球和白球共 8 个，任意摸出一个球，摸到红球的可能性比白球大。袋子里红球最少有 <span class="blank n"></span> 个；如果摸到红球的可能性是 3/4，那么红球有 <span class="blank n"></span> 个。
+  </div>
+
+</section>
+
+<!-- ==================== 第 2 页：解答题 + 教师答案条 ==================== -->
+<section class="sheet" style="break-before:page;page-break-before:always;">
+
+  <header class="doc-head" style="display:flex;justify-content:space-between;align-items:baseline;padding-bottom:4px;">
+    <span class="kicker" style="margin:0;letter-spacing:2px;">可 能 性 · 经 典 / 易 错 / 高 频 卷</span>
+    <span class="doc-sub" style="font-size:8.8pt;">第 2 页（共 2 页）</span>
+  </header>
+
+  <h2 class="sec" style="margin-top:8px;"><span>三、解答题</span><em>共 52 分（17 题 12 分，18 题 12 分，19 题 14 分，20 题 14 分）</em></h2>
+
+  <div class="solve">
+    <div class="stem"><span class="no">17.</span><span class="st">★★★</span>（每小题 4 分，共 12 分）</div>
+    <div class="sub"><span class="tag">（1）</span><span>袋子里有 6 个红球和 2 个白球，任意摸一个，摸到哪种颜色的球可能性大？</span></div>
+    <div class="lines"></div>
+    <div class="sub"><span class="tag">（2）</span><span>抛一枚均匀的硬币，正面朝上的可能性是多少？（用分数表示）</span></div>
+    <div class="lines"></div>
+    <div class="sub"><span class="tag">（3）</span><span>掷一枚骰子，朝上的点数是 3 的倍数的可能性是多少？（用分数表示）</span></div>
+    <div class="lines"></div>
+  </div>
+
+  <div class="solve">
+    <div class="stem"><span class="no">18.</span><span class="st">★★★★</span>（每小题 4 分，共 12 分）</div>
+    <div class="sub"><span class="tag">（1）</span><span>袋子里有 5 个红球和 3 个白球，摸到红球甲赢，摸到白球乙赢，游戏公平吗？</span></div>
+    <div class="lines"></div>
+    <div class="sub"><span class="tag">（2）</span><span>要使摸到红球和白球的可能性相等，两种球的个数应怎样？（填“相等”或“不相等”）</span></div>
+    <div class="lines"></div>
+    <div class="sub"><span class="tag">（3）</span><span>转盘平均分成 8 份，4 份红色，其余蓝、绿色。停在红色甲赢，停在非红色乙赢，公平吗？</span></div>
+    <div class="lines"></div>
+  </div>
+
+  <div class="solve">
+    <div class="stem"><span class="no">19.</span><span class="st">★★★★★</span>（本题 14 分）</div>
+
+    <div class="sub" style="margin-left:0;">
+      <span class="tag">（1）</span>
+      <span>一个盒子里有 3 个红球、2 个白球和 1 个黄球，这些球除颜色外都相同。任意摸出一个球，摸到红球的可能性是几分之几？摸到白球的可能性是几分之几？<span style="font-size:8.6pt;color:#5c655f;">（8 分）</span></span>
+    </div>
+    <div class="lines m" style="margin-left:20px;"></div>
+
+    <div class="sub" style="margin-left:0;">
+      <span class="tag">（2）</span>
+      <span>箱子里有 8 个球，其中 5 个红球、3 个白球。要使摸到红球和白球的可能性相等，至少要再放进多少个白球？<span style="font-size:8.6pt;color:#5c655f;">（6 分）</span></span>
+    </div>
+    <div class="lines" style="margin-left:20px;"></div>
+  </div>
+
+  <div class="solve">
+    <div class="stem"><span class="no">20.</span><span class="st">★★★★</span>（本题 14 分）</div>
+
+    <div class="sub" style="margin-left:0;">
+      <span class="tag">（1）</span>
+      <span>一个袋子里有红、黄、蓝三种颜色的球共 12 个，任意摸出一个球，摸到红球的可能性最大，摸到蓝球的可能性最小。如果蓝球有 2 个，红球最多有多少个？这时黄球有多少个？<span style="font-size:8.6pt;color:#5c655f;">（8 分）</span></span>
+    </div>
+    <div class="lines m" style="margin-left:20px;"></div>
+
+    <div class="sub" style="margin-left:0;">
+      <span class="tag">（2）</span>
+      <span>一个转盘被平均分成 6 份，其中黄色 3 份、红色 2 份、蓝色 1 份。任意转动一次，指针停在黄色区域的可能性是多少？停在红色区域的可能性是多少？<span style="font-size:8.6pt;color:#5c655f;">（6 分）</span></span>
+    </div>
+    <div class="lines" style="margin-left:20px;"></div>
+  </div>
+
+  <div class="ansbar">
+    <div class="lab">教 师 用 · 答 案 与 易 错 提 示（可 沿 虚 线 裁 下）</div>
+    <div class="cols">
+      <div>
+        <p><b>答案速查　</b>1. A　2. B　3. C　4. A　5. C　6. C　7. B　8. A　9. B　10. A</p>
+        <p><b>11.</b> 一定；不可能　<b>12.</b> 大；小　<b>13.</b> 1/2；1/2</p>
+        <p><b>14.</b> 相等；公平　<b>15.</b> 一定；不可能　<b>16.</b> 5；6</p>
+        <p><b>17.</b>（1） 红球　（2） 1/2　（3） 1/3</p>
+        <p><b>18.</b>（1） 不公平　（2） 相等　（3） 公平</p>
+        <p><b>19.</b>（1） 1/2；1/3　（2） 2 个</p>
+        <p><b>20.</b>（1） 7；3　（2） 1/2；1/3</p>
+      </div>
+      <div>
+        <p class="k"><b>易错提示</b></p>
+        <p>① 确定事件用“一定”或“不可能”描述，不确定事件用“可能”描述（第 1、11 题）。</p>
+        <p>② 数量多的那种球被摸到的可能性大，数量相等的可能性相等（第 4、12 题）。</p>
+        <p>③ 抛硬币正面、反面朝上的可能性都是 1/2（第 5、13 题）。</p>
+        <p>④ 游戏规则公平是指双方获胜的可能性相等（第 8、18 题）。</p>
+        <p>⑤ 可能性 = 符合条件的数量 ÷ 总数量（第 10、16、19 题）。</p>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<div class="screen-tip">按 Ctrl / ⌘ + P 打印，纸张选 A4、缩放 100%、边距“默认”，即为 2 页。</div>
+
+<script src="../assets/js/h5-data.js"></script>
+<script src="../assets/js/h5.js"></script>
+</body>
+</html>

@@ -32,6 +32,18 @@ body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;backgr
 .hdr::after{width:70px;height:70px;bottom:-24px;left:-16px}
 .hdr h1{position:relative;font-size:22px;letter-spacing:1.5px;font-weight:700}
 .hdr .sub{position:relative;margin-top:8px;font-size:13px;opacity:.95}
+/* 页头内顶部按钮：玻璃质感胶囊（与 calculation 页 .hdr .badge 同款） */
+.hdr-link{
+  position:relative;display:inline-flex;align-items:center;gap:4px;
+  margin-top:10px;padding:6px 16px;
+  background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.35);
+  border-radius:999px;color:#fff;font-size:12.5px;font-weight:600;
+  text-decoration:none;white-space:nowrap;
+  -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+  transition:background .2s,transform .15s;
+}
+.hdr-link:hover{background:rgba(255,255,255,.38)}
+.hdr-link:active{transform:scale(.96)}
 
 /* back btn */
 .back-btn{display:inline-flex;align-items:center;gap:4px;padding:6px 12px;font-size:.8rem;
@@ -327,7 +339,8 @@ function renderHome(){
   '</a>';
 
   return ''+
-    '<div class="hdr"><h1>🎯 模型思维</h1><p class="sub">小学 · 初中数学模型系统化训练</p></div>'+
+    '<div class="hdr"><h1>🎯 模型思维</h1><p class="sub">小学 · 初中数学模型系统化训练</p>'+
+    '<a class="hdr-link" href="simulation/index.html">🔬 模拟实验</a></div>'+
     '<div class="section-label">小学模型 <span class="badge">5 大专题</span></div>'+
     '<div class="section-cards">'+pHtml+vHtml+'</div>'+
     '<div class="section-label">初中模型 <span class="badge">15 大专题</span></div>'+

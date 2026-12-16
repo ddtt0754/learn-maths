@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-exam="j-probability">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>九年级上册 概率初步 经典/易错/高频卷（A4两页）</title>
+<style>
+  @page { size: A4; margin: 14mm 15mm 12mm; }
+
+  :root{
+    --ink:#1a1d1a;
+    --sub:#5c655f;
+    --line:#c8cfc6;
+    --soft:#f5f7f3;
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+
+  body{
+    background:#e9ebe6;color:var(--ink);
+    font-family:"Times New Roman","Songti SC","SimSun",serif;
+    font-size:10pt;line-height:1.45;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact;
+  }
+
+  .sheet{
+    width:210mm;min-height:297mm;margin:16px auto;
+    padding:14mm 15mm 12mm;background:#fff;
+    box-shadow:0 4px 22px rgba(20,28,22,.13);position:relative;
+  }
+
+  /* ---------- 卷头 ---------- */
+  .doc-head{text-align:center;border-bottom:1.6pt solid var(--ink);padding-bottom:5px;}
+  .kicker{
+    font-family:"Heiti SC","Microsoft YaHei","SimHei",sans-serif;
+    font-size:7.8pt;letter-spacing:4px;color:#7b847d;margin-bottom:1px;
+  }
+  h1{font-family:"Heiti SC","Microsoft YaHei","SimHei",sans-serif;
+    font-size:16.5pt;font-weight:700;letter-spacing:2px;margin:0 0 3px;line-height:1.26;}
+  .doc-sub{font-size:8.8pt;color:var(--sub);letter-spacing:.5px;margin:0;}
+
+  .meta{display:flex;justify-content:space-between;gap:12px;font-size:9.2pt;color:#2b312c;
+    padding:6px 2px 5px;border-bottom:1px dashed #b5bdb4;margin-bottom:6px;}
+  .meta i{font-style:normal;display:inline-block;min-width:70px;border-bottom:1px solid #6d766f;height:13px;vertical-align:-2px;}
+
+  .notice{border:1px solid #d5dbd2;background:var(--soft);padding:3px 8px;
+    font-size:8.2pt;color:#4b544d;line-height:1.55;}
+  .notice b{font-weight:700;}
+
+  /* ---------- 大题 ---------- */
+  h2.sec{font-family:"Heiti SC","Microsoft YaHei","SimHei",sans-serif;
+    font-size:10.6pt;font-weight:700;letter-spacing:.4px;
+    margin:6px 0 4px;padding-bottom:2px;border-bottom:1px solid #9aa49b;
+    display:flex;align-items:baseline;justify-content:space-between;}
+  h2.sec em{font-style:normal;font-family:"Times New Roman","SimSun",serif;font-size:8.6pt;font-weight:400;color:var(--sub);}
+
+  /* ---------- 题目 ---------- */
+  .q{font-size:10.2pt;margin:0 0 4px;break-inside:avoid;page-break-inside:avoid;}
+  .q .no{font-weight:700;margin-right:2px;}
+  .st{font-family:"Segoe UI Symbol","Microsoft YaHei",sans-serif;font-size:7.8pt;color:#7d8a81;letter-spacing:.2px;margin-left:3px;}
+  .opts{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px;margin:0 0 0 18px;line-height:1.3;}
+  .opts.c4{grid-template-columns:repeat(4,1fr);gap:1px 8px;line-height:1.12;}
+  .opt{font-size:9.8pt;white-space:nowrap;line-height:1.3;}
+  .opts.c4 .opt{text-align:center;line-height:1.12;}
+  .opt b{font-weight:400;margin-right:2px;}
+
+  .blank{display:inline-block;min-width:56px;border-bottom:1px solid #5d665f;height:12px;vertical-align:-1px;margin:0 2px;}
+  .blank.w{min-width:96px;}
+  .blank.n{min-width:36px;}
+
+  /* ---------- 分数 ---------- */
+  .frac{
+    display:inline-flex;flex-direction:column;align-items:center;
+    vertical-align:-0.2em;line-height:1.02;font-size:.72em;margin:0 3px;
+  }
+  .frac em{font-style:normal;display:block;padding:0 4px;}
+  .frac em:first-child{border-bottom:1px solid currentColor;margin-bottom:1px;}
+  .mixed{white-space:nowrap;}
+
+  /* ---------- 解答题 ---------- */
+  .solve{margin:0 0 2px;break-inside:avoid;page-break-inside:avoid;}
+  .stem{font-size:10.2pt;margin-bottom:1px;}
+  .sub{display:flex;gap:4px;font-size:10.2pt;margin:0 0 0 16px;line-height:1.45;}
+  .sub .tag{flex:0 0 auto;}
+  .lines{margin:1px 0 3px 38px;height:34px;
+    background-image:repeating-linear-gradient(to bottom,#e2e6de 0 1px,#fff 1px 22px);}
+  .lines.m{height:46px;}
+  .lines.l{height:72px;}
+
+  /* ---------- 教师答案条 ---------- */
+  .ansbar{
+    margin-top:5px;border-top:1.2px dashed #a9b2aa;padding-top:5px;
+    font-size:7.4pt;line-height:1.42;color:#414a43;
+  }
+  .ansbar .lab{
+    font-family:"Heiti SC","Microsoft YaHei","SimHei",sans-serif;
+    font-size:7.2pt;color:#8a938c;letter-spacing:1px;text-align:right;margin-bottom:2px;
+  }
+  .ansbar .cols{display:grid;grid-template-columns:1.14fr 1fr;gap:0 12px;}
+  .ansbar b{font-family:"Heiti SC","Microsoft YaHei","SimHei",sans-serif;font-weight:700;}
+  .ansbar p{margin:0 0 2px;}
+  .ansbar .k{color:#7c887f;}
+
+  .screen-tip{width:210mm;margin:14px auto 0;font-family:"Heiti SC","Microsoft YaHei",sans-serif;
+    font-size:9pt;color:#68716a;text-align:center;}
+
+  /* ---------- 草稿区 ---------- */
+  .draft{
+    margin-top:8px;border:1px solid #d5dbd2;height:17mm;position:relative;
+    background-image:repeating-linear-gradient(to bottom,#eef1ea 0 1px,#fff 1px 22px);
+  }
+  .draft-title{
+    position:absolute;top:-9px;left:50%;transform:translateX(-50%);
+    background:#fff;padding:0 10px;font-size:7.8pt;color:#8a938c;letter-spacing:3px;
+    font-family:"Heiti SC","Microsoft YaHei","SimHei",sans-serif;
+  }
+
+  @media print{
+    body{background:#fff;}
+    .sheet{width:auto;min-height:0;margin:0;padding:0;box-shadow:none;}
+    .screen-tip{display:none;}
+  }
+  @media screen and (max-width:900px){
+    .sheet,.screen-tip{width:auto;margin:10px;}
+    .opts,.opts.c4{grid-template-columns:1fr;gap:0 12px;}
+    .opts.c4 .opt{text-align:left;}
+    .ansbar .cols{grid-template-columns:1fr;}
+  }
+</style>
+<!-- embed-host: 仅在训练主页 iframe 中优化屏幕阅读；打印样式保持原样 -->
+<style id="embed-host-style">
+  @media screen {
+    body { background: #eef3f1; }
+    .sheet {
+      box-shadow: 0 2px 6px rgba(20, 46, 34, .06), 0 22px 48px -18px rgba(20, 46, 34, .24);
+    }
+    .screen-tip { display: none; }
+  }
+  @media screen and (max-width: 640px) {
+    .sheet { margin: 10px; padding: 11mm 6mm 10mm; }
+    .doc-head { padding-bottom: 5px; }
+    .doc-head h1 {
+      font-size: 15pt;
+      line-height: 1.36;
+      letter-spacing: .4px;
+      text-wrap: balance;
+    }
+    .doc-sub { padding: 0 2px; line-height: 1.65; word-break: keep-all; }
+    .notice, .ansbar, .sub, .stem { overflow-wrap: anywhere; }
+    .opts, .opts.c4 { grid-template-columns: 1fr; gap: 2px 0; }
+    .opt {
+      white-space: normal;
+      overflow-wrap: anywhere;
+      line-height: 1.55;
+      padding-left: 1.35em;
+      text-indent: -1.35em;
+    }
+    .opts.c4 .opt { padding-left: 0; text-indent: 0; text-align: left; }
+    .opt b { display: inline-block; min-width: 1.1em; }
+    /* text-indent 会被 .frac 内的分子、分母继承，必须在此复位，否则分子会被裁掉 */
+    .opt .frac, .opt .frac em { text-indent: 0; }
+    .sub { margin-left: 10px; gap: 3px; }
+    .lines { margin-left: 30px; }
+    .lines.m, .lines.l { margin-left: 12px; }
+    .ansbar .cols { grid-template-columns: 1fr; }
+  }
+  @media screen and (max-width: 440px) {
+    .doc-head h1 { font-size: 14pt; letter-spacing: .2px; }
+    .kicker { letter-spacing: 3px; }
+  }
+</style>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/h5.css">
+</head>
+
+<body>
+
+<!-- ==================== 第 1 页：选择题 + 填空题 ==================== -->
+<section class="sheet">
+
+  <header class="doc-head">
+    <div class="kicker">M A T H E M A T I C S</div>
+    <h1><span class="h1-main">概率初步</span> <span class="h1-tag">经典/易错/高频卷</span></h1>
+    <p class="doc-sub">九年级上册 · 第 25 章 · 满分 100 分 · 建议用时 60 分钟</p>
+  </header>
+
+  <div class="meta">
+    <div>姓名 <i></i>　班级 <i></i></div>
+    <div>得分 <i style="min-width:52px"></i></div>
+  </div>
+
+  <div class="notice">
+    <b>说明：</b>全卷 20 题按菁优网 2–5★ 经典/易错/高频考题改编（★★∶★★★∶★★★★∶★★★★★ 题量比 2∶8∶8∶2），题号后 ★★★ 为建议难度（选编者标注，非题库原始星级）。<b>作答要求：</b>必然事件概率为 1，不可能事件概率为 0，随机事件概率在 0 与 1 之间；古典概率 P(A) = 事件 A 包含的结果数 ÷ 所有等可能结果总数；两步试验用列表法或树状图不重不漏地列出所有结果；大量重复试验时用频率估计概率。
+  </div>
+
+  <h2 class="sec"><span>一、选择题</span><em>每小题 3 分，共 30 分</em></h2>
+
+  <div class="q">
+    <span class="no">1.</span><span class="st">★★</span>下列事件中，是必然事件的是（　　）
+    <div class="opts">
+      <div class="opt"><b>A.</b>明天会下雨</div>
+      <div class="opt"><b>B.</b>抛一枚硬币正面朝上</div>
+      <div class="opt"><b>C.</b>太阳从东方升起</div>
+      <div class="opt"><b>D.</b>掷一枚骰子出现 7 点</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="no">2.</span><span class="st">★★★</span>下列事件中，是不可能事件的是（　　）
+    <div class="opts">
+      <div class="opt"><b>A.</b>任意画一个三角形，内角和是 180°</div>
+      <div class="opt"><b>B.</b>掷一枚均匀骰子，向上一面是 6 点</div>
+      <div class="opt"><b>C.</b>从一个只装有红球的袋中摸出白球</div>
+      <div class="opt"><b>D.</b>抛一枚硬币反面朝上</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="no">3.</span><span class="st">★★★</span>掷一枚均匀的骰子，向上一面的点数是偶数的概率是（　　）
+    <div class="opts c4">
+      <div class="opt"><b>A.</b>1/6</div>
+      <div class="opt"><b>B.</b>1/3</div>
+      <div class="opt"><b>C.</b>1/2</div>
+      <div class="opt"><b>D.</b>2/3</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="no">4.</span><span class="st">★★★</span>一个不透明的袋子中有 3 个红球和 2 个白球，这些球除颜色外都相同，任意摸出一个球是红球的概率是（　　）
+    <div class="opts c4">
+      <div class="opt"><b>A.</b>2/5</div>
+      <div class="opt"><b>B.</b>3/5</div>
+      <div class="opt"><b>C.</b>1/2</div>
+      <div class="opt"><b>D.</b>3/2</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="no">5.</span><span class="st">★★★</span>从 1，2，3，4，5 这五个数中任取一个，取到的数是奇数的概率是（　　）
+    <div class="opts c4">
+      <div class="opt"><b>A.</b>1/5</div>
+      <div class="opt"><b>B.</b>2/5</div>
+      <div class="opt"><b>C.</b>3/5</div>
+      <div class="opt"><b>D.</b>4/5</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="no">6.</span><span class="st">★★★</span>同时抛掷两枚均匀的硬币，两枚都正面朝上的概率是（　　）
+    <div class="opts c4">
+      <div class="opt"><b>A.</b>1/2</div>
+      <div class="opt"><b>B.</b>1/3</div>
+      <div class="opt"><b>C.</b>1/4</div>
+      <div class="opt"><b>D.</b>1</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="no">7.</span><span class="st">★★★★</span>掷两枚均匀的骰子，点数之和为 7 的概率是（　　）
+    <div class="opts c4">
+      <div class="opt"><b>A.</b>1/6</div>
+      <div class="opt"><b>B.</b>1/8</div>
+      <div class="opt"><b>C.</b>1/12</div>
+      <div class="opt"><b>D.</b>7/36</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="no">8.</span><span class="st">★★★★</span>某射击运动员射击 1000 次，中靶 920 次，估计他射击一次中靶的概率约为（　　）
+    <div class="opts c4">
+      <div class="opt"><b>A.</b>0.08</div>
+      <div class="opt"><b>B.</b>0.92</div>
+      <div class="opt"><b>C.</b>0.9</div>
+      <div class="opt"><b>D.</b>1</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="no">9.</span><span class="st">★★★★</span>一个转盘被平均分成 6 个扇形，其中 2 个红色、1 个黄色、3 个蓝色。任意转动指针一次，指针停在黄色区域的概率是（　　）
+    <div class="opts c4">
+      <div class="opt"><b>A.</b>1/6</div>
+      <div class="opt"><b>B.</b>1/3</div>
+      <div class="opt"><b>C.</b>1/2</div>
+      <div class="opt"><b>D.</b>2/3</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="no">10.</span><span class="st">★★★★</span>从甲、乙、丙三名同学中任选两名参加演讲比赛，恰好选到甲和乙的概率是（　　）
+    <div class="opts c4">
+      <div class="opt"><b>A.</b>1/3</div>
+      <div class="opt"><b>B.</b>1/2</div>
+      <div class="opt"><b>C.</b>2/3</div>
+      <div class="opt"><b>D.</b>1/6</div>
+    </div>
+  </div>
+
+  <h2 class="sec"><span>二、填空题</span><em>每小题 3 分，共 18 分</em></h2>
+
+  <div class="q">
+    <span class="no">11.</span><span class="st">★★</span>在一定条件下必然会发生的事件叫做 <span class="blank w"></span> 事件；在一定条件下不可能发生的事件叫做 <span class="blank w"></span> 事件。
+  </div>
+
+  <div class="q">
+    <span class="no">12.</span><span class="st">★★★</span>必然事件的概率是 <span class="blank n"></span>，不可能事件的概率是 <span class="blank n"></span>。
+  </div>
+
+  <div class="q">
+    <span class="no">13.</span><span class="st">★★★</span>一个不透明的袋子中有 4 个黑球和 6 个白球，除颜色外都相同，任摸一个球是白球的概率是 <span class="blank w"></span>。
+  </div>
+
+  <div class="q">
+    <span class="no">14.</span><span class="st">★★★★</span>从 −2，−1，0，1，2 这五个数中任取一个，取到的数是负数的概率是 <span class="blank w"></span>。
+  </div>
+
+  <div class="q">
+    <span class="no">15.</span><span class="st">★★★★</span>同时抛掷两枚均匀的硬币，出现一正一反的概率是 <span class="blank w"></span>。
+  </div>
+
+  <div class="q">
+    <span class="no">16.</span><span class="st">★★★★★</span>某种油菜籽在相同条件下进行发芽试验，试验 2000 粒，发芽 1940 粒，由此估计这种油菜籽发芽的概率约为 <span class="blank w"></span>。
+  </div>
+
+</section>
+
+<!-- ==================== 第 2 页：解答题 + 教师答案条 ==================== -->
+<section class="sheet" style="break-before:page;page-break-before:always;">
+
+  <header class="doc-head" style="display:flex;justify-content:space-between;align-items:baseline;padding-bottom:4px;">
+    <span class="kicker" style="margin:0;letter-spacing:2px;">概 率 初 步 · 经 典 / 易 错 / 高 频 卷</span>
+    <span class="doc-sub" style="font-size:8.8pt;">第 2 页（共 2 页）</span>
+  </header>
+
+  <h2 class="sec" style="margin-top:8px;"><span>三、解答题</span><em>共 52 分（17 题 12 分，18 题 12 分，19 题 14 分，20 题 14 分）</em></h2>
+
+  <div class="solve">
+    <div class="stem"><span class="no">17.</span><span class="st">★★★</span>（每小题 4 分，共 12 分）</div>
+    <div class="sub"><span class="tag">（1）</span><span>掷一枚均匀的骰子，向上一面的点数是 3 的倍数的概率是多少？</span></div>
+    <div class="lines"></div>
+    <div class="sub"><span class="tag">（2）</span><span>一个不透明的袋子中有 2 个红球和 3 个黄球，任摸一个球，摸到红球的概率是多少？</span></div>
+    <div class="lines"></div>
+    <div class="sub"><span class="tag">（3）</span><span>从 1~10 这 10 个整数中任取一个，取到的数是素数的概率是多少？</span></div>
+    <div class="lines"></div>
+  </div>
+
+  <div class="solve">
+    <div class="stem"><span class="no">18.</span><span class="st">★★★★</span>（每小题 4 分，共 12 分）</div>
+    <div class="sub"><span class="tag">（1）</span><span>同时抛掷两枚均匀的硬币，两枚都反面朝上的概率是多少？</span></div>
+    <div class="lines"></div>
+    <div class="sub"><span class="tag">（2）</span><span>同时抛掷两枚均匀的骰子，两枚骰子点数相同的概率是多少？</span></div>
+    <div class="lines"></div>
+    <div class="sub"><span class="tag">（3）</span><span>袋中有 1 个红球和 2 个白球，任摸出一个球不放回，再摸出一个球，求两球都是白球的概率。</span></div>
+    <div class="lines"></div>
+  </div>
+
+  <div class="solve">
+    <div class="stem"><span class="no">19.</span><span class="st">★★★★★</span>（本题 14 分）</div>
+
+    <div class="sub" style="margin-left:0;">
+      <span class="tag">（1）</span>
+      <span>同时掷两枚均匀的骰子。求两枚骰子点数之和为 8 的概率；求点数之和为 7 的概率。<span style="font-size:8.6pt;color:#5c655f;">（8 分）</span></span>
+    </div>
+    <div class="lines" style="margin-left:20px;"></div>
+
+    <div class="sub" style="margin-left:0;">
+      <span class="tag">（2）</span>
+      <span>一个不透明的箱子里有 2 个红球和 1 个黄球，除颜色外无差别。先摸出一个球不放回，再摸出一个球，求两次都摸到红球的概率。<span style="font-size:8.6pt;color:#5c655f;">（6 分）</span></span>
+    </div>
+    <div class="lines" style="margin-left:20px;"></div>
+  </div>
+
+  <div class="solve">
+    <div class="stem"><span class="no">20.</span><span class="st">★★★★</span>（本题 14 分）</div>
+
+    <div class="sub" style="margin-left:0;">
+      <span class="tag">（1）</span>
+      <span>一个转盘被平均分成 8 个扇形，其中 3 个红色、2 个黄色、3 个蓝色。任意转动指针一次，求指针停在红色区域的概率和停在黄色区域的概率。<span style="font-size:8.6pt;color:#5c655f;">（8 分）</span></span>
+    </div>
+    <div class="lines" style="margin-left:20px;"></div>
+
+    <div class="sub" style="margin-left:0;">
+      <span class="tag">（2）</span>
+      <span>某工厂抽查一批产品，抽取 400 件，发现 8 件次品。估计从这批产品中任取一件是次品的概率约为多少？<span style="font-size:8.6pt;color:#5c655f;">（6 分）</span></span>
+    </div>
+    <div class="lines" style="margin-left:20px;"></div>
+  </div>
+
+  <div class="ansbar">
+    <div class="lab">教 师 用 · 答 案 与 易 错 提 示（可 沿 虚 线 裁 下）</div>
+    <div class="cols">
+      <div>
+        <p><b>答案速查　</b>1. C　2. C　3. C　4. B　5. C　6. C　7. A　8. B　9. A　10. A</p>
+        <p><b>11.</b> 必然；不可能　<b>12.</b> 1；0　<b>13.</b> 3/5</p>
+        <p><b>14.</b> 2/5　<b>15.</b> 1/2　<b>16.</b> 0.97</p>
+        <p><b>17.</b>（1） 1/3　（2） 2/5　（3） 2/5</p>
+        <p><b>18.</b>（1） 1/4　（2） 1/6　（3） 1/3</p>
+        <p><b>19.</b>（1） 5/36；1/6　（2） 1/3</p>
+        <p><b>20.</b>（1） 3/8；1/4　（2） 0.02</p>
+      </div>
+      <div>
+        <p class="k"><b>易错提示</b></p>
+        <p>① 事件分类：必然事件、不可能事件、随机事件；概率依次为 1、0、0~1 之间（第 1、2、11、12 题）。</p>
+        <p>② 一步试验：P = 所求结果数 ÷ 所有等可能结果数（第 3、4、5、13、14 题）。</p>
+        <p>③ 两步试验：用列表或树状图不重不漏列出所有等可能结果，注意“放回”与“不放回”（第 6、7、10、15、18 题）。</p>
+        <p>④ 频率与概率：大量重复试验时，事件发生的频率稳定在某个常数附近，用这个常数估计概率（第 8、16、20 题）。</p>
+        <p>⑤ 转盘、摸球等实际模型先求总面积（总数）与目标面积（个数）之比（第 9、20 题）。</p>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<div class="screen-tip">按 Ctrl / ⌘ + P 打印，纸张选 A4、缩放 100%、边距“默认”，即为 2 页。</div>
+
+<script src="../assets/js/h5-data.js"></script>
+<script src="../assets/js/h5.js"></script>
+</body>
+</html>
