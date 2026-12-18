@@ -42,13 +42,17 @@ body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;backgr
 .feedback .explain{margin-top:6px;font-size:12.5px;color:#555;line-height:1.6}
 .bt-home{display:block;width:fit-content;margin:18px auto 8px;padding:11px 26px;background:linear-gradient(135deg,#35d29a,#2f9df0);color:#fff;border:none;border-radius:999px;font-size:14px;font-weight:600;cursor:pointer;text-decoration:none;box-shadow:0 4px 14px rgba(47,157,240,.22)}
 .site-footer{text-align:center;padding:12px 0 22px;color:var(--l);font-size:.72rem;border-top:1px solid var(--border);margin-top:6px;width:100%}
+.hdr-exam{position:relative;display:inline-flex;align-items:center;gap:5px;margin-top:9px;padding:6px 16px;border-radius:999px;background:rgba(255,255,255,.96);color:#12805f;font-size:12.5px;font-weight:700;line-height:1.4;text-decoration:none;box-shadow:0 3px 10px rgba(15,60,90,.16);transition:transform .15s,box-shadow .15s}
+.hdr-exam:hover{transform:translateY(-1px);box-shadow:0 5px 14px rgba(15,60,90,.22)}
+.hdr-exam:active{transform:scale(.96)}
+@media print{.hdr-exam{display:none!important}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<header class="hdr"><h1>🧮 整式的乘法与因式分解</h1><p class="sub">八年级上册 · 2 类题型共 10 题</p></header>
+<header class="hdr"><h1>🦿 轴对称</h1><p class="sub">八年级上册 · 2 类题型共 10 题</p><a class="hdr-exam" href="test/8a-unit3.html">📝 单元测评卷</a></header>
 <div><a class="back-link" href="index.html">← 返回专题导航</a><a class="back-link" href="../index.html">🏠 回到首页</a></div>
-<div class="know-card"><h3>📖 知识要点与难点突破</h3><div class="rule"><b>同底数幂：</b>a^m·a^n=a^(m+n)；(a^m)^n=a^(mn)；(ab)^n=a^n·b^n<br><b>乘法公式：</b>(a+b)(a-b)=a²-b²；(a±b)²=a²±2ab+b²<br><b>因式分解：</b>提公因式法、公式法<br><b>因式：</b>分解到不能再分为止</div></div>
+<div class="know-card"><h3>📖 知识要点与难点突破</h3><div class="rule"><b>轴对称图形：</b>沿一条直线折叠，两旁部分能重合<br><b>垂直平分线性质：</b>线上点到线段两端距离相等<br><b>等腰三角形：</b>等边对等角；三线合一<br><b>等边三角形：</b>三角均为 60°，三边相等<br><b>最短路径：</b>利用轴对称化折为直</div></div>
 <div id="qContainer"></div>
 <a class="bt-home" href="index.html">← 返回专题导航</a>
 <footer class="site-footer">&copy; 两英豆豆教练</footer>
@@ -58,74 +62,74 @@ body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;backgr
 'use strict';
 const TOPICS = [
  {
-  "name": "幂的运算与乘法",
-  "title": "题型1 · 幂的运算与乘法",
+  "name": "轴对称与垂直平分线",
+  "title": "题型1 · 轴对称与垂直平分线",
   "items": [
    {
     "qid": "1",
-    "stem": "计算 a³·a⁴ = ______。",
-    "ans": "a^7",
-    "explain": "同底数幂相乘，底数不变指数相加，3+4=7。"
+    "stem": "线段有______条对称轴。",
+    "ans": "2",
+    "explain": "一条是垂直平分线，另一条是自身所在直线。"
    },
    {
     "qid": "2",
-    "stem": "(a²)³ = ______。",
-    "ans": "a^6",
-    "explain": "幂的乘方，指数相乘 2×3=6。"
+    "stem": "角平分线上的点到角两边的______相等。",
+    "ans": "距离",
+    "explain": "角平分线性质。"
    },
    {
     "qid": "3",
-    "stem": "(-2a²b)³ = ______。",
-    "ans": "-8a^6b^3",
-    "explain": "(-2)^3=-8，(a²)^3=a^6，b^3。"
+    "stem": "点 P 在线段 AB 的垂直平分线上，则 PA ______ PB（填 =、>、<）。",
+    "ans": "=",
+    "explain": "垂直平分线上的点到两端距离相等。"
    },
    {
     "qid": "4",
-    "stem": "计算 (x+3)(x-3) = ______。",
-    "ans": "x^2-9",
-    "explain": "平方差公式。"
+    "stem": "下列不是轴对称图形的是______（填\"等腰三角形\"\"平行四边形\"\"圆\"）。",
+    "ans": "平行四边形",
+    "explain": "平行四边形是中心对称图形而非轴对称。"
    },
    {
     "qid": "5",
-    "stem": "计算 (2a+b)² = ______。",
-    "ans": "4a^2+4ab+b^2",
-    "explain": "完全平方公式展开。"
+    "stem": "等边三角形有______条对称轴。",
+    "ans": "3",
+    "explain": "三条高（中线、角平分线）所在直线。"
    }
   ]
  },
  {
-  "name": "因式分解",
-  "title": "题型2 · 因式分解",
+  "name": "等腰三角形",
+  "title": "题型2 · 等腰三角形",
   "items": [
    {
     "qid": "1",
-    "stem": "分解因式：3x²+6x = ______。",
-    "ans": "3x(x+2)",
-    "explain": "提公因式 3x。"
+    "stem": "等腰三角形一个角为 50°，则底角可能为______° 或 ______°。",
+    "ans": "50,65",
+    "explain": "若 50° 为顶角，底角=(180-50)/2=65；若 50° 为底角则底角 50。"
    },
    {
     "qid": "2",
-    "stem": "分解因式：x²-9 = ______。",
-    "ans": "(x+3)(x-3)",
-    "explain": "平方差公式。"
+    "stem": "等腰三角形顶角为 80°，则底角为______°。",
+    "ans": "50",
+    "explain": "(180-80)/2=50。"
    },
    {
     "qid": "3",
-    "stem": "分解因式：a²+2ab+b² = ______。",
-    "ans": "(a+b)^2",
-    "explain": "完全平方。"
+    "stem": "等腰三角形\"三线合一\"指______、底边上的中线、底边上的高互相重合。",
+    "ans": "顶角平分线",
+    "explain": "等腰三角形重要性质。"
    },
    {
     "qid": "4",
-    "stem": "分解因式：x²-4x+4 = ______。",
-    "ans": "(x-2)^2",
-    "explain": "完全平方。"
+    "stem": "等边三角形的每个内角都是______°。",
+    "ans": "60",
+    "explain": "三角相等且和为 180。"
    },
    {
     "qid": "5",
-    "stem": "分解因式：2a²-8 = ______。",
-    "ans": "2(a+2)(a-2)",
-    "explain": "先提 2 得 2(a²-4) 再用平方差。"
+    "stem": "已知等腰△两边长为 2 和 5，则第三边长为______。",
+    "ans": "5",
+    "explain": "若第三边为 2，则 2+2<5 不满足三边关系，故第三边为 5。"
    }
   ]
  }

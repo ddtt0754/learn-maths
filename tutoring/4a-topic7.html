@@ -42,12 +42,16 @@ body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;backgr
 .feedback .explain{margin-top:6px;font-size:12.5px;color:#555;line-height:1.6}
 .bt-home{display:block;width:fit-content;margin:18px auto 8px;padding:11px 26px;background:linear-gradient(135deg,#35d29a,#2f9df0);color:#fff;border:none;border-radius:999px;font-size:14px;font-weight:600;cursor:pointer;text-decoration:none;box-shadow:0 4px 14px rgba(47,157,240,.22)}
 .site-footer{text-align:center;padding:12px 0 22px;color:var(--l);font-size:.72rem;border-top:1px solid var(--border);margin-top:6px;width:100%}
+.hdr-exam{position:relative;display:inline-flex;align-items:center;gap:5px;margin-top:9px;padding:6px 16px;border-radius:999px;background:rgba(255,255,255,.96);color:#12805f;font-size:12.5px;font-weight:700;line-height:1.4;text-decoration:none;box-shadow:0 3px 10px rgba(15,60,90,.16);transition:transform .15s,box-shadow .15s}
+.hdr-exam:hover{transform:translateY(-1px);box-shadow:0 5px 14px rgba(15,60,90,.22)}
+.hdr-exam:active{transform:scale(.96)}
+@media print{.hdr-exam{display:none!important}}
 </style>
 </head><body>
 <div class="wrap">
-<header class="hdr"><h1>🌟 一亿有多大</h1><p class="sub">四年级上册 · 2 类题型共 10 题</p></header>
+<header class="hdr"><h1>📊 条形统计图</h1><p class="sub">四年级上册 · 2 类题型共 10 题</p><a class="hdr-exam" href="test/4a-unit6.html">📝 单元测评卷</a></header>
 <div><a class="back-link" href="index.html">← 返回专题导航</a><a class="back-link" href="../index.html">🏠 回到首页</a></div>
-<div class="know-card"><h3>📖 知识要点与难点突破</h3><div class="rule"><b>研究方法:</b>猜想—实验—推算。把大数'拆小',用具体实物感受1亿的大小。</div></div>
+<div class="know-card"><h3>📖 知识要点与难点突破</h3><div class="rule"><b>条形统计图:</b>用直条长短表示数量多少;一格可代表1个或多个单位。</div></div>
 <div id="qContainer"></div>
 <a class="bt-home" href="index.html">← 返回专题导航</a>
 <footer class="site-footer">&copy; 两英豆豆教练</footer>
@@ -57,8 +61,8 @@ body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;backgr
 (function(){
 'use strict';
 const TOPICS = [
-{id:1, name:'推算', title:'题型1 · 推一推、算一算', items:[{qid:'1', stem:'100张纸约厚1厘米,10000张纸约厚______厘米。', ans:'100', explain:'10000÷100=100,100×1=100'},{qid:'2', stem:'100张纸厚1厘米,1亿张纸约厚______厘米=______米。(100厘米=1米)', ans:'1000000,10000', explain:'1亿÷100=100万厘米=10000米'},{qid:'3', stem:'每秒数1个数,数1亿个约需______秒≈______小时(3600秒=1时)。', ans:'100000000,27778', explain:'1亿秒÷3600≈27778小时'},{qid:'4', stem:'1亿粒大米约重2000千克,也就是______吨。(1000千克=1吨)', ans:'2', explain:'2000千克=2吨'},{qid:'5', stem:'1000步约长500米,1亿步约长______米=______千米。', ans:'50000000,50000', explain:'1亿÷1000×500=5000万米=5万千米'}]},
-{id:2, name:'感受大数', title:'题型2 · 感受大数', items:[{qid:'1', stem:'1亿=______个千万。', ans:'10', explain:'10个千万是一亿'},{qid:'2', stem:'1亿张A4纸叠起来约( )层楼高。(很高/很矮)', ans:'很高', explain:'约1万米很高'},{qid:'3', stem:'地球赤道周长约4万千米,1亿步约5万千米可绕赤道约______圈(取整数)。', ans:'1', explain:'5万÷4万≈1圈'},{qid:'4', stem:'1亿枚1元硬币约重600吨,相当于( )头大象(每头约3吨)。', ans:'200', explain:'600÷3=200头'},{qid:'5', stem:'感受1亿最合适的方法是( )。(直接数/实验推算)', ans:'实验推算', explain:'用实验推算感受大数'}]}
+{id:1, name:'读图', title:'题型1 · 读图', items:[{qid:'1', stem:'条形统计图中直条越长表示数量越( )。(多/少)', ans:'多', explain:'越长越多'},{qid:'2', stem:'一格代表2人,某直条5格高,表示______人。', ans:'10', explain:'5×2=10人'},{qid:'3', stem:'A条形高3格B条形高5格,( )表示数量多。', ans:'B', explain:'B更高数量多'},{qid:'4', stem:'比较四个小组人数用( )最直观。(条形图/文字)', ans:'条形图', explain:'条形图直观比多少'},{qid:'5', stem:'一格代表5,条形高4格表示______。', ans:'20', explain:'5×4=20'}]},
+{id:2, name:'作图与分析', title:'题型2 · 作图与分析', items:[{qid:'1', stem:'某班足球12篮球8,足球比篮球多______人。', ans:'4', explain:'12-8=4'},{qid:'2', stem:'统计表红15黄10蓝5,合计______人。', ans:'30', explain:'15+10+5=30'},{qid:'3', stem:'一格代表1,画15人应画______格高。', ans:'15', explain:'15人画15格'},{qid:'4', stem:'每周阅读时间8、10、9、11小时,平均约______小时(取近似整数)。', ans:'10', explain:'(8+10+9+11)÷4=9.5≈10'},{qid:'5', stem:'条形图横轴一般放( )。(月份/降水量)', ans:'月份', explain:'横轴放类别月份'}]}
 ];
 let currentTopic = 0;
 let currentItem = 0;

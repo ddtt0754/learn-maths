@@ -42,12 +42,16 @@ body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;backgr
 .feedback .explain{margin-top:6px;font-size:12.5px;color:#555;line-height:1.6}
 .bt-home{display:block;width:fit-content;margin:18px auto 8px;padding:11px 26px;background:linear-gradient(135deg,#35d29a,#2f9df0);color:#fff;border:none;border-radius:999px;font-size:14px;font-weight:600;cursor:pointer;text-decoration:none;box-shadow:0 4px 14px rgba(47,157,240,.22)}
 .site-footer{text-align:center;padding:12px 0 22px;color:var(--l);font-size:.72rem;border-top:1px solid var(--border);margin-top:6px;width:100%}
+.hdr-exam{position:relative;display:inline-flex;align-items:center;gap:5px;margin-top:9px;padding:6px 16px;border-radius:999px;background:rgba(255,255,255,.96);color:#12805f;font-size:12.5px;font-weight:700;line-height:1.4;text-decoration:none;box-shadow:0 3px 10px rgba(15,60,90,.16);transition:transform .15s,box-shadow .15s}
+.hdr-exam:hover{transform:translateY(-1px);box-shadow:0 5px 14px rgba(15,60,90,.22)}
+.hdr-exam:active{transform:scale(.96)}
+@media print{.hdr-exam{display:none!important}}
 </style>
 </head><body>
 <div class="wrap">
-<header class="hdr"><h1>🧩 加法模型和乘法模型</h1><p class="sub">四年级上册 · 2 类题型共 10 题</p></header>
+<header class="hdr"><h1>✖️ 多位数乘两位数</h1><p class="sub">四年级上册 · 2 类题型共 10 题</p><a class="hdr-exam" href="test/4a-unit3.html">📝 单元测评卷</a></header>
 <div><a class="back-link" href="index.html">← 返回专题导航</a><a class="back-link" href="../index.html">🏠 回到首页</a></div>
-<div class="know-card"><h3>📖 知识要点与难点突破</h3><div class="rule"><b>加法模型:</b>总量=部分+部分。<br><b>乘法模型:</b>总价=单价×数量;路程=速度×时间;工作总量=效率×时间。</div></div>
+<div class="know-card"><h3>📖 知识要点与难点突破</h3><div class="rule"><b>笔算:</b>用两位数个位上的数去乘,再用十位上的数去乘(得数末位与十位对齐),最后两次的积相加。</div></div>
 <div id="qContainer"></div>
 <a class="bt-home" href="index.html">← 返回专题导航</a>
 <footer class="site-footer">&copy; 两英豆豆教练</footer>
@@ -57,8 +61,8 @@ body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;backgr
 (function(){
 'use strict';
 const TOPICS = [
-{id:1, name:'加法模型', title:'题型1 · 加法模型', items:[{qid:'1', stem:'图书馆原有书245本又买130本,现在有______本。', ans:'375', explain:'245+130=375'},{qid:'2', stem:'一班42人二班45人三班43人,共______人。', ans:'130', explain:'42+45+43=130'},{qid:'3', stem:'果园苹果树186棵梨树154棵,两种树共______棵。', ans:'340', explain:'186+154=340'},{qid:'4', stem:'买科技书208本文艺书196本,一共______本。', ans:'404', explain:'208+196=404'},{qid:'5', stem:'男生156人女生144人,全校______人。', ans:'300', explain:'156+144=300'}]},
-{id:2, name:'乘法模型', title:'题型2 · 乘法模型', items:[{qid:'1', stem:'每支笔5元买8支要______元。(总价=单价×数量)', ans:'40', explain:'5×8=40'},{qid:'2', stem:'汽车每小时60千米,3小时行______千米。(路程=速度×时间)', ans:'180', explain:'60×3=180'},{qid:'3', stem:'工人每小时做12个零件,8小时做______个。(总量=效率×时间)', ans:'96', explain:'12×8=96'},{qid:'4', stem:'每千克苹果6元买5千克要______元。', ans:'30', explain:'6×5=30'},{qid:'5', stem:'一份稿件每天打15页12天打完,共______页。', ans:'180', explain:'15×12=180'}]}
+{id:1, name:'笔算', title:'题型1 · 笔算乘法', items:[{qid:'1', stem:'23 × 12 = ______。', ans:'276', explain:'23×2=46,23×10=230,46+230=276'},{qid:'2', stem:'45 × 20 = ______。', ans:'900', explain:'45×2=90,加0得900'},{qid:'3', stem:'134 × 15 = ______。', ans:'2010', explain:'134×5=670,134×10=1340,670+1340=2010'},{qid:'4', stem:'36 × 25 = ______。', ans:'900', explain:'36×25=900'},{qid:'5', stem:'208 × 11 = ______。', ans:'2288', explain:'208×11=2288'}]},
+{id:2, name:'解决问题', title:'题型2 · 解决问题', items:[{qid:'1', stem:'一套桌椅128元,买24套共______元。', ans:'3072', explain:'128×24=3072'},{qid:'2', stem:'一箱牛奶12盒每盒25元,30箱共______元。', ans:'9000', explain:'12×25=300,300×30=9000'},{qid:'3', stem:'电影院25排每排36座,共______座。', ans:'900', explain:'25×36=900'},{qid:'4', stem:'汽车每小时行85千米,13小时行______千米。', ans:'1105', explain:'85×13=1105'},{qid:'5', stem:'买15个篮球每个68元,带1000元( )。(够/不够)', ans:'不够', explain:'15×68=1020元,超过1000不够'}]}
 ];
 let currentTopic = 0;
 let currentItem = 0;

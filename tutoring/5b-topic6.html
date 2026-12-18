@@ -45,10 +45,11 @@ body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;backgr
 </style>
 </head><body>
 <div class="wrap">
-<header class="hdr"><h1>📏 度量衡的故事</h1><p class="sub">五年级下册 · 2 类题型共 10 题</p></header>
+<header class="hdr"><h1>🔄 图形的运动（三）</h1><p class="sub">五年级下册 · 配套练习整理中</p></header>
 <div><a class="back-link" href="index.html">← 返回专题导航</a><a class="back-link" href="../index.html">🏠 回到首页</a></div>
-<div class="know-card"><h3>📖 知识要点与难点突破</h3><div class="rule"><b>度量:</b>长度(毫米/厘米/分米/米/千米)、面积(平方)、质量(克/千克/吨)、体积(立方)。古今度量不同,统一单位便于交流。</div></div>
+<div class="know-card"><h3>📖 知识要点与难点突破</h3><div class="rule"><b>旋转：</b>图形绕某一点按一定方向和角度转动<br><b>三要素：</b>旋转中心、旋转方向、旋转角度<br><b>画图：</b>关键点绕旋转中心按同一方向和角度旋转，再连线</div></div>
 <div id="qContainer"></div>
+<div class="q-card" id="pendingCard"><div class="q-head"><span class="q-badge">整理中</span><span class="q-title">本单元配套练习正在整理</span></div><div style="font-size:13px;line-height:1.75;color:#555;margin-top:6px">可先对照上方「知识要点」复习本单元内容，配套练习随后补齐。</div></div>
 <a class="bt-home" href="index.html">← 返回专题导航</a>
 <footer class="site-footer">&copy; 两英豆豆教练</footer>
 </div>
@@ -56,10 +57,7 @@ body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;backgr
 
 (function(){
 'use strict';
-const TOPICS = [
-{id:1, name:'单位进率', title:'题型1 · 单位进率', items:[{qid:'1', stem:'1千米=______米。', ans:'1000', explain:'1千米=1000米'},{qid:'2', stem:'1米=______厘米。', ans:'100', explain:'1米=100厘米'},{qid:'3', stem:'1吨=______千克。', ans:'1000', explain:'1吨=1000千克'},{qid:'4', stem:'1平方米=______平方分米。', ans:'100', explain:'1平方米=100平方分米'},{qid:'5', stem:'1立方分米=______立方厘米。', ans:'1000', explain:'1立方分米=1000立方厘米'}]},
-{id:2, name:'换算应用', title:'题型2 · 换算应用', items:[{qid:'1', stem:'3吨=______千克。', ans:'3000', explain:'3×1000=3000'},{qid:'2', stem:'5000米=______千米。', ans:'5', explain:'5000÷1000=5'},{qid:'3', stem:'2平方米=______平方分米。', ans:'200', explain:'2×100=200'},{qid:'4', stem:'古代用\'步\'量地现代用\'米\',说明度量需要( )单位。(统一/多种)', ans:'统一', explain:'统一单位便于交流'},{qid:'5', stem:'一颗鸡蛋约重50( )。(克/千克)', ans:'克', explain:'鸡蛋约50克'}]}
-];
+const TOPICS = [];
 let currentTopic = 0;
 let currentItem = 0;
 let answered = {};

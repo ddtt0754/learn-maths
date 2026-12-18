@@ -90,13 +90,13 @@
   .opening{background:linear-gradient(135deg,#2ebd85,#22a06f)!important;border-color:#1fa873!important;box-shadow:0 10px 22px rgba(46,189,133,.35)!important}
   .opening .num{color:rgba(255,255,255,.75)!important}
   .opening .name,.opening .hint{color:#fff!important}
-  .grid{width:100%;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .grid{width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
   .cell{
     position:relative;display:flex;flex-direction:column;align-items:center;
-    justify-content:center;gap:4px;
+    justify-content:center;gap:6px;
     background:var(--card);border-radius:14px;
     box-shadow:0 6px 16px rgba(47,157,240,.08);
-    padding:20px 6px 16px;text-align:center;
+    padding:24px 10px 20px;text-align:center;
     text-decoration:none;color:var(--text);cursor:pointer;
     border:1.5px solid transparent;
     transition:transform .15s,box-shadow .25s,border-color .2s;
@@ -106,10 +106,19 @@
   .cell:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(47,157,240,.16);border-color:#a7f3d0}
   .cell:active{transform:scale(.95)}
   .cell .num{position:absolute;top:7px;left:10px;font-size:10px;font-weight:700;color:#b3d4c3}
-  .cell .icon{font-size:24px;line-height:1}
-  .cell .name{font-size:14px;font-weight:600}
-  .cell .hint{font-size:10px;color:#b3c4be}
+  .cell .icon{font-size:28px;line-height:1}
+  .cell .name{font-size:15px;font-weight:600}
+  .cell .hint{font-size:11px;color:#b3c4be}
+  .cell.final{border-color:#c7e7fb;background:linear-gradient(180deg,#fff 55%,#eef8ff)}
+  .cell.final .name{color:#1f7fc4}
   footer{width:100%;margin-top:20px;text-align:center;font-size:12px;color:#a8bcb4;letter-spacing:1px}
+  @media (max-width:480px){
+    .grid{gap:10px}
+    .cell{padding:20px 6px 16px;gap:5px}
+    .cell .icon{font-size:26px}
+    .cell .name{font-size:13px}
+    .cell .hint{font-size:10px}
+  }
   @media (max-width:380px){
     .title-card h1{font-size:20px;letter-spacing:2px}
     .tab{font-size:11px;padding:8px 0}
@@ -276,8 +285,8 @@ html{-webkit-text-size-adjust:100%;}
 
   <p class="info" id="info"></p>
 
-                        <div class="semester-row" id="sem-2a" style="display:none">
-      <div class="sem-label">二年级 · 上册（7 个专题）</div>
+                <div class="semester-row" id="sem-2a" style="display:none">
+      <div class="sem-label">二年级 · 上册（8 个板块）</div>
       <div class="grid">
       <a class="cell" href="2a-topic1.html" style="animation-delay:30ms">
         <span class="num">01</span>
@@ -318,13 +327,19 @@ html{-webkit-text-size-adjust:100%;}
       <a class="cell" href="2a-topic7.html" style="animation-delay:210ms">
         <span class="num">07</span>
         <span class="icon">🔢</span>
-        <span class="name">7~9的表内乘除法</span>
+        <span class="name">7~9的表内乘、除法</span>
         <span class="hint">乘除口诀</span>
+      </a>
+      <a class="cell final" href="test/2a-final.html" style="animation-delay:240ms">
+        <span class="num">08</span>
+        <span class="icon">📝</span>
+        <span class="name">期末测试</span>
+        <span class="hint">期末测评卷</span>
       </a>
       </div>
     </div>
                 <div class="semester-row" id="sem-2b" style="display:none">
-      <div class="sem-label">二年级 · 下册（6 个专题）</div>
+      <div class="sem-label">二年级 · 下册（7 个板块）</div>
       <div class="grid">
       <a class="cell" href="2b-topic1.html" style="animation-delay:30ms">
         <span class="num">01</span>
@@ -362,10 +377,16 @@ html{-webkit-text-size-adjust:100%;}
         <span class="name">数学连环画</span>
         <span class="hint">综合与实践</span>
       </a>
+      <a class="cell final" href="test/2b-final.html" style="animation-delay:210ms">
+        <span class="num">07</span>
+        <span class="icon">📝</span>
+        <span class="name">期末测试</span>
+        <span class="hint">期末测评卷</span>
+      </a>
       </div>
     </div>
-        <div class="semester-row" id="sem-3a" style="display:none">
-      <div class="sem-label">三年级 · 上册（8 个专题）</div>
+                <div class="semester-row" id="sem-3a" style="display:none">
+      <div class="sem-label">三年级 · 上册（10 个板块）</div>
       <div class="grid">
       <a class="cell" href="3a-topic1.html" style="animation-delay:30ms">
         <span class="num">01</span>
@@ -387,38 +408,50 @@ html{-webkit-text-size-adjust:100%;}
       </a>
       <a class="cell" href="3a-topic4.html" style="animation-delay:120ms">
         <span class="num">04</span>
-        <span class="icon">✖️</span>
-        <span class="name">多位数乘一位数</span>
-        <span class="hint">笔算乘法</span>
-      </a>
-      <a class="cell" href="3a-topic5.html" style="animation-delay:150ms">
-        <span class="num">05</span>
-        <span class="icon">📐</span>
-        <span class="name">线和角</span>
-        <span class="hint">认识线与角</span>
-      </a>
-      <a class="cell" href="3a-topic6.html" style="animation-delay:180ms">
-        <span class="num">06</span>
-        <span class="icon">🍰</span>
-        <span class="name">分数的初步认识</span>
-        <span class="hint">认识分数</span>
-      </a>
-      <a class="cell" href="3a-topic7.html" style="animation-delay:210ms">
-        <span class="num">07</span>
         <span class="icon">⚖️</span>
         <span class="name">曹冲称象的故事</span>
         <span class="hint">综合与实践</span>
       </a>
-      <a class="cell" href="3a-topic8.html" style="animation-delay:240ms">
-        <span class="num">08</span>
+      <a class="cell" href="3a-topic5.html" style="animation-delay:150ms">
+        <span class="num">05</span>
+        <span class="icon">✖️</span>
+        <span class="name">多位数乘一位数</span>
+        <span class="hint">笔算乘法</span>
+      </a>
+      <a class="cell" href="3a-topic6.html" style="animation-delay:180ms">
+        <span class="num">06</span>
         <span class="icon">🔢</span>
         <span class="name">数字编码</span>
         <span class="hint">综合与实践</span>
       </a>
+      <a class="cell" href="3a-topic7.html" style="animation-delay:210ms">
+        <span class="num">07</span>
+        <span class="icon">📐</span>
+        <span class="name">线和角</span>
+        <span class="hint">认识线与角</span>
+      </a>
+      <a class="cell" href="3a-topic8.html" style="animation-delay:240ms">
+        <span class="num">08</span>
+        <span class="icon">🍰</span>
+        <span class="name">分数的初步认识</span>
+        <span class="hint">认识分数</span>
+      </a>
+      <a class="cell" href="3a-topic10.html" style="animation-delay:270ms">
+        <span class="num">09</span>
+        <span class="icon">🧠</span>
+        <span class="name">数学广角：搭配问题</span>
+        <span class="hint">数学广角</span>
+      </a>
+      <a class="cell final" href="test/3a-final.html" style="animation-delay:300ms">
+        <span class="num">10</span>
+        <span class="icon">📝</span>
+        <span class="name">期末测试</span>
+        <span class="hint">期末测评卷</span>
+      </a>
       </div>
     </div>
                 <div class="semester-row" id="sem-3b" style="display:none">
-      <div class="sem-label">三年级 · 下册（7 个专题）</div>
+      <div class="sem-label">三年级 · 下册（8 个板块）</div>
       <div class="grid">
       <a class="cell" href="3b-topic1.html" style="animation-delay:30ms">
         <span class="num">01</span>
@@ -452,20 +485,26 @@ html{-webkit-text-size-adjust:100%;}
       </a>
       <a class="cell" href="3b-topic6.html" style="animation-delay:180ms">
         <span class="num">06</span>
-        <span class="icon">🔢</span>
-        <span class="name">小数的初步认识</span>
-        <span class="hint">认识小数</span>
-      </a>
-      <a class="cell" href="3b-topic7.html" style="animation-delay:210ms">
-        <span class="num">07</span>
         <span class="icon">📅</span>
         <span class="name">年、月、日的秘密</span>
         <span class="hint">综合与实践</span>
       </a>
+      <a class="cell" href="3b-topic7.html" style="animation-delay:210ms">
+        <span class="num">07</span>
+        <span class="icon">🔢</span>
+        <span class="name">小数的初步认识</span>
+        <span class="hint">认识小数</span>
+      </a>
+      <a class="cell final" href="test/3b-final.html" style="animation-delay:240ms">
+        <span class="num">08</span>
+        <span class="icon">📝</span>
+        <span class="name">期末测试</span>
+        <span class="hint">期末测评卷</span>
+      </a>
       </div>
     </div>
                 <div class="semester-row" id="sem-4a" style="display:none">
-      <div class="sem-label">四年级 · 上册（8 个专题）</div>
+      <div class="sem-label">四年级 · 上册（9 个板块）</div>
       <div class="grid">
       <a class="cell" href="4a-topic1.html" style="animation-delay:30ms">
         <span class="num">01</span>
@@ -475,39 +514,39 @@ html{-webkit-text-size-adjust:100%;}
       </a>
       <a class="cell" href="4a-topic2.html" style="animation-delay:60ms">
         <span class="num">02</span>
+        <span class="icon">🌟</span>
+        <span class="name">1亿有多大</span>
+        <span class="hint">综合与实践</span>
+      </a>
+      <a class="cell" href="4a-topic3.html" style="animation-delay:90ms">
+        <span class="num">03</span>
         <span class="icon">📐</span>
         <span class="name">角的度量</span>
         <span class="hint">量角画角</span>
       </a>
-      <a class="cell" href="4a-topic3.html" style="animation-delay:90ms">
-        <span class="num">03</span>
+      <a class="cell" href="4a-topic4.html" style="animation-delay:120ms">
+        <span class="num">04</span>
         <span class="icon">✖️</span>
         <span class="name">多位数乘两位数</span>
         <span class="hint">笔算乘法</span>
       </a>
-      <a class="cell" href="4a-topic4.html" style="animation-delay:120ms">
-        <span class="num">04</span>
+      <a class="cell" href="4a-topic5.html" style="animation-delay:150ms">
+        <span class="num">05</span>
         <span class="icon">🧩</span>
         <span class="name">加法模型和乘法模型</span>
         <span class="hint">数量关系</span>
       </a>
-      <a class="cell" href="4a-topic5.html" style="animation-delay:150ms">
-        <span class="num">05</span>
+      <a class="cell" href="4a-topic6.html" style="animation-delay:180ms">
+        <span class="num">06</span>
         <span class="icon">🔷</span>
         <span class="name">平行四边形和梯形</span>
         <span class="hint">认识图形</span>
       </a>
-      <a class="cell" href="4a-topic6.html" style="animation-delay:180ms">
-        <span class="num">06</span>
+      <a class="cell" href="4a-topic7.html" style="animation-delay:210ms">
+        <span class="num">07</span>
         <span class="icon">📊</span>
         <span class="name">条形统计图</span>
         <span class="hint">统计图表</span>
-      </a>
-      <a class="cell" href="4a-topic7.html" style="animation-delay:210ms">
-        <span class="num">07</span>
-        <span class="icon">🌟</span>
-        <span class="name">一亿有多大</span>
-        <span class="hint">综合与实践</span>
       </a>
       <a class="cell" href="4a-topic8.html" style="animation-delay:240ms">
         <span class="num">08</span>
@@ -515,57 +554,87 @@ html{-webkit-text-size-adjust:100%;}
         <span class="name">寻找宝藏</span>
         <span class="hint">综合与实践</span>
       </a>
+      <a class="cell final" href="test/4a-final.html" style="animation-delay:270ms">
+        <span class="num">09</span>
+        <span class="icon">📝</span>
+        <span class="name">期末测试</span>
+        <span class="hint">期末测评卷</span>
+      </a>
       </div>
     </div>
                 <div class="semester-row" id="sem-4b" style="display:none">
-      <div class="sem-label">四年级 · 下册（7 个专题）</div>
+      <div class="sem-label">四年级 · 下册（11 个板块）</div>
       <div class="grid">
       <a class="cell" href="4b-topic1.html" style="animation-delay:30ms">
         <span class="num">01</span>
-        <span class="icon">➗</span>
-        <span class="name">除数是两位数的除法</span>
-        <span class="hint">试商</span>
+        <span class="icon">➕</span>
+        <span class="name">四则运算</span>
+        <span class="hint">意义与括号</span>
       </a>
       <a class="cell" href="4b-topic2.html" style="animation-delay:60ms">
         <span class="num">02</span>
-        <span class="icon">🧮</span>
-        <span class="name">混合运算和运算律</span>
-        <span class="hint">简便计算</span>
+        <span class="icon">🔍</span>
+        <span class="name">观察物体（二）</span>
+        <span class="hint">三视图</span>
       </a>
       <a class="cell" href="4b-topic3.html" style="animation-delay:90ms">
         <span class="num">03</span>
-        <span class="icon">🔺</span>
-        <span class="name">三角形</span>
-        <span class="hint">三边关系</span>
+        <span class="icon">🧮</span>
+        <span class="name">运算律</span>
+        <span class="hint">简便计算</span>
       </a>
       <a class="cell" href="4b-topic4.html" style="animation-delay:120ms">
         <span class="num">04</span>
         <span class="icon">🔢</span>
-        <span class="name">小数的认识</span>
-        <span class="hint">读写意义</span>
+        <span class="name">小数的意义和性质</span>
+        <span class="hint">意义与性质</span>
       </a>
       <a class="cell" href="4b-topic5.html" style="animation-delay:150ms">
         <span class="num">05</span>
+        <span class="icon">🔺</span>
+        <span class="name">三角形</span>
+        <span class="hint">三边关系</span>
+      </a>
+      <a class="cell" href="4b-topic6.html" style="animation-delay:180ms">
+        <span class="num">06</span>
         <span class="icon">➕</span>
         <span class="name">小数的加法和减法</span>
         <span class="hint">小数计算</span>
       </a>
-      <a class="cell" href="4b-topic6.html" style="animation-delay:180ms">
-        <span class="num">06</span>
-        <span class="icon">📊</span>
-        <span class="name">平均数</span>
-        <span class="hint">统计分析</span>
-      </a>
       <a class="cell" href="4b-topic7.html" style="animation-delay:210ms">
         <span class="num">07</span>
-        <span class="icon">🧳</span>
-        <span class="name">制订旅游计划</span>
+        <span class="icon">🔄</span>
+        <span class="name">图形的运动（二）</span>
+        <span class="hint">轴对称与平移</span>
+      </a>
+      <a class="cell" href="4b-topic8.html" style="animation-delay:240ms">
+        <span class="num">08</span>
+        <span class="icon">📊</span>
+        <span class="name">平均数与条形统计图</span>
+        <span class="hint">平均数</span>
+      </a>
+      <a class="cell" href="4b-topic9.html" style="animation-delay:270ms">
+        <span class="num">09</span>
+        <span class="icon">🥗</span>
+        <span class="name">营养午餐</span>
         <span class="hint">综合与实践</span>
+      </a>
+      <a class="cell" href="4b-topic10.html" style="animation-delay:300ms">
+        <span class="num">10</span>
+        <span class="icon">🐔</span>
+        <span class="name">数学广角——鸡兔同笼</span>
+        <span class="hint">数学广角</span>
+      </a>
+      <a class="cell final" href="test/4b-final.html" style="animation-delay:330ms">
+        <span class="num">11</span>
+        <span class="icon">📝</span>
+        <span class="name">期末测试</span>
+        <span class="hint">期末测评卷</span>
       </a>
       </div>
     </div>
                 <div class="semester-row" id="sem-5a" style="display:none">
-      <div class="sem-label">五年级 · 上册（8 个专题）</div>
+      <div class="sem-label">五年级 · 上册（9 个板块）</div>
       <div class="grid">
       <a class="cell" href="5a-topic1.html" style="animation-delay:30ms">
         <span class="num">01</span>
@@ -605,61 +674,97 @@ html{-webkit-text-size-adjust:100%;}
       </a>
       <a class="cell" href="5a-topic7.html" style="animation-delay:210ms">
         <span class="num">07</span>
-        <span class="icon">🎲</span>
-        <span class="name">可能性</span>
-        <span class="hint">统计概率</span>
-      </a>
-      <a class="cell" href="5a-topic8.html" style="animation-delay:240ms">
-        <span class="num">08</span>
         <span class="icon">🧩</span>
         <span class="name">有趣的密铺</span>
         <span class="hint">综合与实践</span>
       </a>
+      <a class="cell" href="5a-topic8.html" style="animation-delay:240ms">
+        <span class="num">08</span>
+        <span class="icon">🎲</span>
+        <span class="name">可能性</span>
+        <span class="hint">统计概率</span>
+      </a>
+      <a class="cell final" href="test/5a-final.html" style="animation-delay:270ms">
+        <span class="num">09</span>
+        <span class="icon">📝</span>
+        <span class="name">期末测试</span>
+        <span class="hint">期末测评卷</span>
+      </a>
       </div>
     </div>
                 <div class="semester-row" id="sem-5b" style="display:none">
-      <div class="sem-label">五年级 · 下册（6 个专题）</div>
+      <div class="sem-label">五年级 · 下册（11 个板块）</div>
       <div class="grid">
       <a class="cell" href="5b-topic1.html" style="animation-delay:30ms">
         <span class="num">01</span>
-        <span class="icon">🔢</span>
-        <span class="name">因数和倍数</span>
-        <span class="hint">倍数特征</span>
+        <span class="icon">🔍</span>
+        <span class="name">观察物体（三）</span>
+        <span class="hint">三视图</span>
       </a>
       <a class="cell" href="5b-topic2.html" style="animation-delay:60ms">
         <span class="num">02</span>
-        <span class="icon">🍰</span>
-        <span class="name">分数的认识</span>
-        <span class="hint">意义约分</span>
+        <span class="icon">🔢</span>
+        <span class="name">因数与倍数</span>
+        <span class="hint">倍数特征</span>
       </a>
       <a class="cell" href="5b-topic3.html" style="animation-delay:90ms">
         <span class="num">03</span>
-        <span class="icon">➕</span>
-        <span class="name">分数的加法和减法</span>
-        <span class="hint">分数计算</span>
-      </a>
-      <a class="cell" href="5b-topic4.html" style="animation-delay:120ms">
-        <span class="num">04</span>
         <span class="icon">📦</span>
         <span class="name">长方体和正方体</span>
         <span class="hint">表面积体积</span>
       </a>
+      <a class="cell" href="5b-topic4.html" style="animation-delay:120ms">
+        <span class="num">04</span>
+        <span class="icon">🧊</span>
+        <span class="name">探索图形</span>
+        <span class="hint">综合与实践</span>
+      </a>
       <a class="cell" href="5b-topic5.html" style="animation-delay:150ms">
         <span class="num">05</span>
+        <span class="icon">🍰</span>
+        <span class="name">分数的意义和性质</span>
+        <span class="hint">意义与性质</span>
+      </a>
+      <a class="cell" href="5b-topic6.html" style="animation-delay:180ms">
+        <span class="num">06</span>
+        <span class="icon">🔄</span>
+        <span class="name">图形的运动（三）</span>
+        <span class="hint">旋转</span>
+      </a>
+      <a class="cell" href="5b-topic7.html" style="animation-delay:210ms">
+        <span class="num">07</span>
+        <span class="icon">➕</span>
+        <span class="name">分数的加法和减法</span>
+        <span class="hint">分数计算</span>
+      </a>
+      <a class="cell" href="5b-topic8.html" style="animation-delay:240ms">
+        <span class="num">08</span>
+        <span class="icon">📞</span>
+        <span class="name">怎样通知最快</span>
+        <span class="hint">综合与实践</span>
+      </a>
+      <a class="cell" href="5b-topic9.html" style="animation-delay:270ms">
+        <span class="num">09</span>
         <span class="icon">📈</span>
         <span class="name">折线统计图</span>
         <span class="hint">趋势分析</span>
       </a>
-      <a class="cell" href="5b-topic6.html" style="animation-delay:180ms">
-        <span class="num">06</span>
-        <span class="icon">📏</span>
-        <span class="name">度量衡的故事</span>
-        <span class="hint">综合与实践</span>
+      <a class="cell" href="5b-topic10.html" style="animation-delay:300ms">
+        <span class="num">10</span>
+        <span class="icon">⚖️</span>
+        <span class="name">数学广角——找次品</span>
+        <span class="hint">数学广角</span>
+      </a>
+      <a class="cell final" href="test/5b-final.html" style="animation-delay:330ms">
+        <span class="num">11</span>
+        <span class="icon">📝</span>
+        <span class="name">期末测试</span>
+        <span class="hint">期末测评卷</span>
       </a>
       </div>
     </div>
                 <div class="semester-row" id="sem-6a" style="display:none">
-      <div class="sem-label">六年级 · 上册（8 个专题）</div>
+      <div class="sem-label">六年级 · 上册（9 个板块）</div>
       <div class="grid">
       <a class="cell" href="6a-topic1.html" style="animation-delay:30ms">
         <span class="num">01</span>
@@ -681,27 +786,27 @@ html{-webkit-text-size-adjust:100%;}
       </a>
       <a class="cell" href="6a-topic4.html" style="animation-delay:120ms">
         <span class="num">04</span>
-        <span class="icon">⭕</span>
-        <span class="name">圆</span>
-        <span class="hint">周长面积</span>
-      </a>
-      <a class="cell" href="6a-topic5.html" style="animation-delay:150ms">
-        <span class="num">05</span>
-        <span class="icon">📊</span>
-        <span class="name">百分数</span>
-        <span class="hint">百分数的认识</span>
-      </a>
-      <a class="cell" href="6a-topic6.html" style="animation-delay:180ms">
-        <span class="num">06</span>
         <span class="icon">➖</span>
         <span class="name">生活中的负数</span>
         <span class="hint">综合与实践</span>
       </a>
-      <a class="cell" href="6a-topic7.html" style="animation-delay:210ms">
-        <span class="num">07</span>
+      <a class="cell" href="6a-topic5.html" style="animation-delay:150ms">
+        <span class="num">05</span>
+        <span class="icon">⭕</span>
+        <span class="name">圆</span>
+        <span class="hint">周长面积</span>
+      </a>
+      <a class="cell" href="6a-topic6.html" style="animation-delay:180ms">
+        <span class="num">06</span>
         <span class="icon">🏃</span>
         <span class="name">体育中的数学</span>
         <span class="hint">综合与实践</span>
+      </a>
+      <a class="cell" href="6a-topic7.html" style="animation-delay:210ms">
+        <span class="num">07</span>
+        <span class="icon">📊</span>
+        <span class="name">百分数</span>
+        <span class="hint">百分数的认识</span>
       </a>
       <a class="cell" href="6a-topic8.html" style="animation-delay:240ms">
         <span class="num">08</span>
@@ -709,267 +814,363 @@ html{-webkit-text-size-adjust:100%;}
         <span class="name">水是生命之源</span>
         <span class="hint">综合与实践</span>
       </a>
+      <a class="cell final" href="test/6a-final.html" style="animation-delay:270ms">
+        <span class="num">09</span>
+        <span class="icon">📝</span>
+        <span class="name">期末测试</span>
+        <span class="hint">期末测评卷</span>
+      </a>
       </div>
     </div>
                 <div class="semester-row" id="sem-6b" style="display:none">
-      <div class="sem-label">六年级 · 下册（6 个专题）</div>
+      <div class="sem-label">六年级 · 下册（8 个板块）</div>
       <div class="grid">
       <a class="cell" href="6b-topic1.html" style="animation-delay:30ms">
         <span class="num">01</span>
-        <span class="icon">⚖️</span>
-        <span class="name">比和比例关系</span>
-        <span class="hint">比与比例</span>
+        <span class="icon">➖</span>
+        <span class="name">负数</span>
+        <span class="hint">认识负数</span>
       </a>
       <a class="cell" href="6b-topic2.html" style="animation-delay:60ms">
         <span class="num">02</span>
-        <span class="icon">🥧</span>
-        <span class="name">扇形统计图</span>
-        <span class="hint">占比分析</span>
+        <span class="icon">🏷️</span>
+        <span class="name">百分数（二）</span>
+        <span class="hint">折扣利率</span>
       </a>
       <a class="cell" href="6b-topic3.html" style="animation-delay:90ms">
         <span class="num">03</span>
-        <span class="icon">🛢️</span>
-        <span class="name">圆柱和圆锥</span>
-        <span class="hint">立体图形</span>
+        <span class="icon">🧾</span>
+        <span class="name">生活与百分数</span>
+        <span class="hint">综合与实践</span>
       </a>
       <a class="cell" href="6b-topic4.html" style="animation-delay:120ms">
         <span class="num">04</span>
-        <span class="icon">⚖️</span>
-        <span class="name">有趣的平衡</span>
-        <span class="hint">综合与实践</span>
+        <span class="icon">🛢️</span>
+        <span class="name">圆柱与圆锥</span>
+        <span class="hint">立体图形</span>
       </a>
       <a class="cell" href="6b-topic5.html" style="animation-delay:150ms">
         <span class="num">05</span>
-        <span class="icon">🗺️</span>
-        <span class="name">校园平面图</span>
-        <span class="hint">综合与实践</span>
+        <span class="icon">⚖️</span>
+        <span class="name">比例</span>
+        <span class="hint">正反比例</span>
       </a>
       <a class="cell" href="6b-topic6.html" style="animation-delay:180ms">
         <span class="num">06</span>
-        <span class="icon">🥗</span>
-        <span class="name">营养午餐</span>
+        <span class="icon">🚲</span>
+        <span class="name">自行车里的数学</span>
         <span class="hint">综合与实践</span>
+      </a>
+      <a class="cell" href="6b-topic7.html" style="animation-delay:210ms">
+        <span class="num">07</span>
+        <span class="icon">🕊️</span>
+        <span class="name">数学广角——鸽巢问题</span>
+        <span class="hint">数学广角</span>
+      </a>
+      <a class="cell final" href="test/6b-final.html" style="animation-delay:240ms">
+        <span class="num">08</span>
+        <span class="icon">📝</span>
+        <span class="name">期末测试</span>
+        <span class="hint">期末测评卷</span>
       </a>
       </div>
     </div>
-    <div class="semester-row" id="sem-7a" style="display:none">
-      <div class="sem-label">七年级 · 上册（6 个专题）</div>
+                <div class="semester-row" id="sem-7a" style="display:none">
+      <div class="sem-label">七年级 · 上册（7 个板块）</div>
       <div class="grid">
-        <a class="cell" href="7a-topic1.html" style="animation-delay:30ms">
-          <span class="num">01</span>
-          <span class="icon">🔢</span>
-          <span class="name">有理数</span>
-          <span class="hint">正负数·数轴·相反数·绝对值</span>
-        </a>
-        <a class="cell" href="7a-topic2.html" style="animation-delay:60ms">
-          <span class="num">02</span>
-          <span class="icon">🧮</span>
-          <span class="name">有理数的运算</span>
-          <span class="hint">加减乘除·乘方·科学记数法</span>
-        </a>
-        <a class="cell" href="7a-topic3.html" style="animation-delay:90ms">
-          <span class="num">03</span>
-          <span class="icon">🔣</span>
-          <span class="name">代数式</span>
-          <span class="hint">列代数式·代数式的值</span>
-        </a>
-        <a class="cell" href="7a-topic4.html" style="animation-delay:120ms">
-          <span class="num">04</span>
-          <span class="icon">➕</span>
-          <span class="name">整式的加减</span>
-          <span class="hint">整式概念·合并同类项</span>
-        </a>
-        <a class="cell" href="7a-topic5.html" style="animation-delay:150ms">
-          <span class="num">05</span>
-          <span class="icon">⚖️</span>
-          <span class="name">一元一次方程</span>
-          <span class="hint">解法·实际应用题</span>
-        </a>
-        <a class="cell" href="7a-topic6.html" style="animation-delay:180ms">
-          <span class="num">06</span>
-          <span class="icon">📐</span>
-          <span class="name">几何图形初步</span>
-          <span class="hint">立体图形·线段·角</span>
-        </a>
+      <a class="cell" href="7a-topic1.html" style="animation-delay:30ms">
+        <span class="num">01</span>
+        <span class="icon">🔢</span>
+        <span class="name">有理数</span>
+        <span class="hint">正负数·数轴·相反数·绝对值</span>
+      </a>
+      <a class="cell" href="7a-topic2.html" style="animation-delay:60ms">
+        <span class="num">02</span>
+        <span class="icon">🧮</span>
+        <span class="name">有理数的运算</span>
+        <span class="hint">加减乘除·乘方·科学记数法</span>
+      </a>
+      <a class="cell" href="7a-topic3.html" style="animation-delay:90ms">
+        <span class="num">03</span>
+        <span class="icon">🔣</span>
+        <span class="name">代数式</span>
+        <span class="hint">列代数式·代数式的值</span>
+      </a>
+      <a class="cell" href="7a-topic4.html" style="animation-delay:120ms">
+        <span class="num">04</span>
+        <span class="icon">➕</span>
+        <span class="name">整式的加减</span>
+        <span class="hint">整式概念·合并同类项</span>
+      </a>
+      <a class="cell" href="7a-topic5.html" style="animation-delay:150ms">
+        <span class="num">05</span>
+        <span class="icon">⚖️</span>
+        <span class="name">一元一次方程</span>
+        <span class="hint">解法·实际应用题</span>
+      </a>
+      <a class="cell" href="7a-topic6.html" style="animation-delay:180ms">
+        <span class="num">06</span>
+        <span class="icon">📐</span>
+        <span class="name">几何图形初步</span>
+        <span class="hint">立体图形·线段·角</span>
+      </a>
+      <a class="cell final" href="test/7a-final.html" style="animation-delay:210ms">
+        <span class="num">07</span>
+        <span class="icon">📝</span>
+        <span class="name">期末测试</span>
+        <span class="hint">期末测评卷</span>
+      </a>
       </div>
     </div>
-    <div class="semester-row" id="sem-7b" style="display:none">
-      <div class="sem-label">七年级 · 下册（6 个专题）</div>
+                <div class="semester-row" id="sem-7b" style="display:none">
+      <div class="sem-label">七年级 · 下册（7 个板块）</div>
       <div class="grid">
-        <a class="cell" href="7b-topic1.html" style="animation-delay:30ms">
-          <span class="num">01</span>
-          <span class="icon">📐</span>
-          <span class="name">相交线与平行线</span>
-          <span class="hint">对顶角·垂线·平移</span>
-        </a>
-        <a class="cell" href="7b-topic2.html" style="animation-delay:60ms">
-          <span class="num">02</span>
-          <span class="icon">🔢</span>
-          <span class="name">实数</span>
-          <span class="hint">平方根·立方根·无理数</span>
-        </a>
-        <a class="cell" href="7b-topic3.html" style="animation-delay:90ms">
-          <span class="num">03</span>
-          <span class="icon">🧭</span>
-          <span class="name">平面直角坐标系</span>
-          <span class="hint">坐标·象限·平移</span>
-        </a>
-        <a class="cell" href="7b-topic4.html" style="animation-delay:120ms">
-          <span class="num">04</span>
-          <span class="icon">➗</span>
-          <span class="name">二元一次方程组</span>
-          <span class="hint">代入·加减消元</span>
-        </a>
-        <a class="cell" href="7b-topic5.html" style="animation-delay:150ms">
-          <span class="num">05</span>
-          <span class="icon">📊</span>
-          <span class="name">不等式与不等式组</span>
-          <span class="hint">解法·实际应用</span>
-        </a>
-        <a class="cell" href="7b-topic6.html" style="animation-delay:180ms">
-          <span class="num">06</span>
-          <span class="icon">📈</span>
-          <span class="name">数据的收集整理与描述</span>
-          <span class="hint">统计·图表·平均数</span>
-        </a>
+      <a class="cell" href="7b-topic1.html" style="animation-delay:30ms">
+        <span class="num">01</span>
+        <span class="icon">📐</span>
+        <span class="name">相交线与平行线</span>
+        <span class="hint">对顶角·垂线·平移</span>
+      </a>
+      <a class="cell" href="7b-topic2.html" style="animation-delay:60ms">
+        <span class="num">02</span>
+        <span class="icon">🔢</span>
+        <span class="name">实数</span>
+        <span class="hint">平方根·立方根·无理数</span>
+      </a>
+      <a class="cell" href="7b-topic3.html" style="animation-delay:90ms">
+        <span class="num">03</span>
+        <span class="icon">🧭</span>
+        <span class="name">平面直角坐标系</span>
+        <span class="hint">坐标·象限·平移</span>
+      </a>
+      <a class="cell" href="7b-topic4.html" style="animation-delay:120ms">
+        <span class="num">04</span>
+        <span class="icon">➗</span>
+        <span class="name">二元一次方程组</span>
+        <span class="hint">代入·加减消元</span>
+      </a>
+      <a class="cell" href="7b-topic5.html" style="animation-delay:150ms">
+        <span class="num">05</span>
+        <span class="icon">📊</span>
+        <span class="name">不等式与不等式组</span>
+        <span class="hint">解法·实际应用</span>
+      </a>
+      <a class="cell" href="7b-topic6.html" style="animation-delay:180ms">
+        <span class="num">06</span>
+        <span class="icon">📈</span>
+        <span class="name">数据的收集、整理与描述</span>
+        <span class="hint">统计·图表·平均数</span>
+      </a>
+      <a class="cell final" href="test/7b-final.html" style="animation-delay:210ms">
+        <span class="num">07</span>
+        <span class="icon">📝</span>
+        <span class="name">期末测试</span>
+        <span class="hint">期末测评卷</span>
+      </a>
       </div>
     </div>
-        <div class="semester-row" id="sem-8a" style="display:none">
-      <div class="sem-label">八年级 · 上册（5 个专题）</div>
+                <div class="semester-row" id="sem-8a" style="display:none">
+      <div class="sem-label">八年级 · 上册（9 个板块）</div>
       <div class="grid">
-        <a class="cell" href="8a-topic1.html" style="animation-delay:30ms">
-          <span class="num">01</span>
-          <span class="icon">🔺</span>
-          <span class="name">三角形</span>
-          <span class="hint">边与角·多边形</span>
-        </a>
-        <a class="cell" href="8a-topic2.html" style="animation-delay:60ms">
-          <span class="num">02</span>
-          <span class="icon">🧩</span>
-          <span class="name">全等三角形</span>
-          <span class="hint">判定·性质</span>
-        </a>
-        <a class="cell" href="8a-topic3.html" style="animation-delay:90ms">
-          <span class="num">03</span>
-          <span class="icon">🦿</span>
-          <span class="name">轴对称</span>
-          <span class="hint">垂直平分线·等腰</span>
-        </a>
-        <a class="cell" href="8a-topic4.html" style="animation-delay:120ms">
-          <span class="num">04</span>
-          <span class="icon">🧮</span>
-          <span class="name">整式的乘法与因式分解</span>
-          <span class="hint">幂的运算·因式分解</span>
-        </a>
-        <a class="cell" href="8a-topic5.html" style="animation-delay:150ms">
-          <span class="num">05</span>
-          <span class="icon">🟻</span>
-          <span class="name">分式</span>
-          <span class="hint">运算·分式方程</span>
-        </a>
+      <a class="cell" href="8a-topic1.html" style="animation-delay:30ms">
+        <span class="num">01</span>
+        <span class="icon">🔺</span>
+        <span class="name">三角形</span>
+        <span class="hint">边与角·多边形</span>
+      </a>
+      <a class="cell" href="8a-topic2.html" style="animation-delay:60ms">
+        <span class="num">02</span>
+        <span class="icon">⚖️</span>
+        <span class="name">确定匀质薄板的重心位置</span>
+        <span class="hint">综合与实践</span>
+      </a>
+      <a class="cell" href="8a-topic3.html" style="animation-delay:90ms">
+        <span class="num">03</span>
+        <span class="icon">🧩</span>
+        <span class="name">全等三角形</span>
+        <span class="hint">判定·性质</span>
+      </a>
+      <a class="cell" href="8a-topic4.html" style="animation-delay:120ms">
+        <span class="num">04</span>
+        <span class="icon">🦿</span>
+        <span class="name">轴对称</span>
+        <span class="hint">垂直平分线·等腰</span>
+      </a>
+      <a class="cell" href="8a-topic5.html" style="animation-delay:150ms">
+        <span class="num">05</span>
+        <span class="icon">🛤️</span>
+        <span class="name">最短路径问题</span>
+        <span class="hint">综合与实践</span>
+      </a>
+      <a class="cell" href="8a-topic6.html" style="animation-delay:180ms">
+        <span class="num">06</span>
+        <span class="icon">✖️</span>
+        <span class="name">整式的乘法</span>
+        <span class="hint">幂运算·乘法公式</span>
+      </a>
+      <a class="cell" href="8a-topic7.html" style="animation-delay:210ms">
+        <span class="num">07</span>
+        <span class="icon">✂️</span>
+        <span class="name">因式分解</span>
+        <span class="hint">提公因式·公式法</span>
+      </a>
+      <a class="cell" href="8a-topic8.html" style="animation-delay:240ms">
+        <span class="num">08</span>
+        <span class="icon">➗</span>
+        <span class="name">分式</span>
+        <span class="hint">运算·分式方程</span>
+      </a>
+      <a class="cell final" href="test/8a-final.html" style="animation-delay:270ms">
+        <span class="num">09</span>
+        <span class="icon">📝</span>
+        <span class="name">期末测试</span>
+        <span class="hint">期末测评卷</span>
+      </a>
       </div>
     </div>
-        <div class="semester-row" id="sem-8b" style="display:none">
-      <div class="sem-label">八年级 · 下册（5 个专题）</div>
+                <div class="semester-row" id="sem-8b" style="display:none">
+      <div class="sem-label">八年级 · 下册（7 个板块）</div>
       <div class="grid">
-        <a class="cell" href="8b-topic1.html" style="animation-delay:30ms">
-          <span class="num">01</span>
-          <span class="icon">🌱</span>
-          <span class="name">二次根式</span>
-          <span class="hint">性质·运算</span>
-        </a>
-        <a class="cell" href="8b-topic2.html" style="animation-delay:60ms">
-          <span class="num">02</span>
-          <span class="icon">📏</span>
-          <span class="name">勾股定理</span>
-          <span class="hint">直接计算·应用</span>
-        </a>
-        <a class="cell" href="8b-topic3.html" style="animation-delay:90ms">
-          <span class="num">03</span>
-          <span class="icon">🡱</span>
-          <span class="name">平行四边形</span>
-          <span class="hint">性质·特殊四边形</span>
-        </a>
-        <a class="cell" href="8b-topic4.html" style="animation-delay:120ms">
-          <span class="num">04</span>
-          <span class="icon">📈</span>
-          <span class="name">一次函数</span>
-          <span class="hint">解析式·图象</span>
-        </a>
-        <a class="cell" href="8b-topic5.html" style="animation-delay:150ms">
-          <span class="num">05</span>
-          <span class="icon">📊</span>
-          <span class="name">数据的分析</span>
-          <span class="hint">集中趋势·方差</span>
-        </a>
+      <a class="cell" href="8b-topic1.html" style="animation-delay:30ms">
+        <span class="num">01</span>
+        <span class="icon">🌱</span>
+        <span class="name">二次根式</span>
+        <span class="hint">性质·运算</span>
+      </a>
+      <a class="cell" href="8b-topic2.html" style="animation-delay:60ms">
+        <span class="num">02</span>
+        <span class="icon">📏</span>
+        <span class="name">勾股定理</span>
+        <span class="hint">直接计算·应用</span>
+      </a>
+      <a class="cell" href="8b-topic3.html" style="animation-delay:90ms">
+        <span class="num">03</span>
+        <span class="icon">🔷</span>
+        <span class="name">四边形</span>
+        <span class="hint">多边形·特殊四边形</span>
+      </a>
+      <a class="cell" href="8b-topic4.html" style="animation-delay:120ms">
+        <span class="num">04</span>
+        <span class="icon">📊</span>
+        <span class="name">函数</span>
+        <span class="hint">概念·表示</span>
+      </a>
+      <a class="cell" href="8b-topic5.html" style="animation-delay:150ms">
+        <span class="num">05</span>
+        <span class="icon">📈</span>
+        <span class="name">一次函数</span>
+        <span class="hint">解析式·图象</span>
+      </a>
+      <a class="cell" href="8b-topic6.html" style="animation-delay:180ms">
+        <span class="num">06</span>
+        <span class="icon">📊</span>
+        <span class="name">数据的分析</span>
+        <span class="hint">集中趋势·方差</span>
+      </a>
+      <a class="cell final" href="test/8b-final.html" style="animation-delay:210ms">
+        <span class="num">07</span>
+        <span class="icon">📝</span>
+        <span class="name">期末测试</span>
+        <span class="hint">期末测评卷</span>
+      </a>
       </div>
     </div>
-        <div class="semester-row" id="sem-9a" style="display:none">
-      <div class="sem-label">九年级 · 上册（5 个专题）</div>
+                <div class="semester-row" id="sem-9a" style="display:none">
+      <div class="sem-label">九年级 · 上册（9 个板块）</div>
       <div class="grid">
-        <a class="cell" href="9a-topic1.html" style="animation-delay:30ms">
-          <span class="num">01</span>
-          <span class="icon">🟸</span>
-          <span class="name">一元二次方程</span>
-          <span class="hint">解法·判别式</span>
-        </a>
-        <a class="cell" href="9a-topic2.html" style="animation-delay:60ms">
-          <span class="num">02</span>
-          <span class="icon">🎢</span>
-          <span class="name">二次函数</span>
-          <span class="hint">图象·最值</span>
-        </a>
-        <a class="cell" href="9a-topic3.html" style="animation-delay:90ms">
-          <span class="num">03</span>
-          <span class="icon">🔄</span>
-          <span class="name">旋转</span>
-          <span class="hint">旋转·中心对称</span>
-        </a>
-        <a class="cell" href="9a-topic4.html" style="animation-delay:120ms">
-          <span class="num">04</span>
-          <span class="icon">⭕</span>
-          <span class="name">圆</span>
-          <span class="hint">性质·切线扇形</span>
-        </a>
-        <a class="cell" href="9a-topic5.html" style="animation-delay:150ms">
-          <span class="num">05</span>
-          <span class="icon">🎲</span>
-          <span class="name">概率初步</span>
-          <span class="hint">基础·列举法</span>
-        </a>
+      <a class="cell" href="9a-topic1.html" style="animation-delay:30ms">
+        <span class="num">01</span>
+        <span class="icon">🔢</span>
+        <span class="name">一元二次方程</span>
+        <span class="hint">解法·判别式</span>
+      </a>
+      <a class="cell" href="9a-topic2.html" style="animation-delay:60ms">
+        <span class="num">02</span>
+        <span class="icon">🎢</span>
+        <span class="name">二次函数</span>
+        <span class="hint">图象·最值</span>
+      </a>
+      <a class="cell" href="9a-topic3.html" style="animation-delay:90ms">
+        <span class="num">03</span>
+        <span class="icon">🔁</span>
+        <span class="name">反比例函数</span>
+        <span class="hint">图象·性质</span>
+      </a>
+      <a class="cell" href="9a-topic4.html" style="animation-delay:120ms">
+        <span class="num">04</span>
+        <span class="icon">🚄</span>
+        <span class="name">高铁列车运行中的数量关系</span>
+        <span class="hint">综合与实践</span>
+      </a>
+      <a class="cell" href="9a-topic5.html" style="animation-delay:150ms">
+        <span class="num">05</span>
+        <span class="icon">🔄</span>
+        <span class="name">旋转</span>
+        <span class="hint">旋转·中心对称</span>
+      </a>
+      <a class="cell" href="9a-topic6.html" style="animation-delay:180ms">
+        <span class="num">06</span>
+        <span class="icon">⭕</span>
+        <span class="name">圆</span>
+        <span class="hint">性质·弧长扇形</span>
+      </a>
+      <a class="cell" href="9a-topic7.html" style="animation-delay:210ms">
+        <span class="num">07</span>
+        <span class="icon">📐</span>
+        <span class="name">直线与圆的位置关系</span>
+        <span class="hint">切线·内切圆</span>
+      </a>
+      <a class="cell" href="9a-topic8.html" style="animation-delay:240ms">
+        <span class="num">08</span>
+        <span class="icon">📈</span>
+        <span class="name">生活中的优化问题</span>
+        <span class="hint">综合与实践</span>
+      </a>
+      <a class="cell final" href="test/9a-final.html" style="animation-delay:270ms">
+        <span class="num">09</span>
+        <span class="icon">📝</span>
+        <span class="name">期末测试</span>
+        <span class="hint">期末测评卷</span>
+      </a>
       </div>
     </div>
-        <div class="semester-row" id="sem-9b" style="display:none">
-      <div class="sem-label">九年级 · 下册（4 个专题）</div>
+                <div class="semester-row" id="sem-9b" style="display:none">
+      <div class="sem-label">九年级 · 下册（5 个板块）</div>
       <div class="grid">
-        <a class="cell" href="9b-topic1.html" style="animation-delay:30ms">
-          <span class="num">01</span>
-          <span class="icon">🔁</span>
-          <span class="name">反比例函数</span>
-          <span class="hint">概念·性质</span>
-        </a>
-        <a class="cell" href="9b-topic2.html" style="animation-delay:60ms">
-          <span class="num">02</span>
-          <span class="icon">🔍</span>
-          <span class="name">相似</span>
-          <span class="hint">判定·性质</span>
-        </a>
-        <a class="cell" href="9b-topic3.html" style="animation-delay:90ms">
-          <span class="num">03</span>
-          <span class="icon">📐</span>
-          <span class="name">锐角三角函数</span>
-          <span class="hint">定义·解直角</span>
-        </a>
-        <a class="cell" href="9b-topic4.html" style="animation-delay:120ms">
-          <span class="num">04</span>
-          <span class="icon">🧊</span>
-          <span class="name">投影与视图</span>
-          <span class="hint">投影·三视图</span>
-        </a>
+      <a class="cell" href="9b-topic1.html" style="animation-delay:30ms">
+        <span class="num">01</span>
+        <span class="icon">🔁</span>
+        <span class="name">反比例函数</span>
+        <span class="hint">概念·性质</span>
+      </a>
+      <a class="cell" href="9b-topic2.html" style="animation-delay:60ms">
+        <span class="num">02</span>
+        <span class="icon">🔍</span>
+        <span class="name">相似</span>
+        <span class="hint">判定·性质</span>
+      </a>
+      <a class="cell" href="9b-topic3.html" style="animation-delay:90ms">
+        <span class="num">03</span>
+        <span class="icon">📐</span>
+        <span class="name">锐角三角函数</span>
+        <span class="hint">定义·解直角</span>
+      </a>
+      <a class="cell" href="9b-topic4.html" style="animation-delay:120ms">
+        <span class="num">04</span>
+        <span class="icon">🧊</span>
+        <span class="name">投影与视图</span>
+        <span class="hint">投影·三视图</span>
+      </a>
+      <a class="cell final" href="test/9b-final.html" style="animation-delay:150ms">
+        <span class="num">05</span>
+        <span class="icon">📝</span>
+        <span class="name">期末测试</span>
+        <span class="hint">期末测评卷</span>
+      </a>
       </div>
     </div>
 
-  <div class="home-row"><a class="home-btn" href="../index.html">🏠 返回主页</a></div>
+    <div class="home-row"><a class="home-btn" href="../index.html">🏠 返回主页</a></div>
   <footer>&copy; <span class="coach-tip" tabindex="0">两英豆豆教练<span class="tip">微信号 ddtt0754</span></span><br/><br/></footer>
 </div>
 
@@ -997,7 +1198,7 @@ html{-webkit-text-size-adjust:100%;}
 <script>
 (function(){
   const GRADES = {2:"二年级",3:"三年级",4:"四年级",5:"五年级",6:"六年级",7:"七年级",8:"八年级",9:"九年级"};
-  const COUNTS = {"2a":7,"2b":6,"3a":8,"3b":7,"4a":8,"4b":7,"5a":8,"5b":6,"6a":8,"6b":6,"7a":6,"7b":6,"8a":5,"8b":5,"9a":5,"9b":4};
+  const COUNTS = {"2a":8,"2b":7,"3a":10,"3b":8,"4a":9,"4b":11,"5a":9,"5b":11,"6a":9,"6b":8,"7a":7,"7b":7,"8a":9,"8b":7,"9a":9,"9b":5};
   const tabsEl = document.getElementById("tabs");
   const gradeSelect = document.getElementById("gradeSelect");
   const semesterSelect = document.getElementById("semesterSelect");
@@ -1014,7 +1215,7 @@ html{-webkit-text-size-adjust:100%;}
     var count = COUNTS[code] || 8;
     var gname = GRADES[state.grade] || "";
     var sname = state.sem === "a" ? "上册" : "下册";
-    infoEl.innerHTML = "当前：<b>" + gname + "</b> · <b>" + sname + "</b> · 共 <b>" + count + "</b> 个专题";
+    infoEl.innerHTML = "当前：<b>" + gname + "</b> · <b>" + sname + "</b> · 共 <b>" + count + "</b> 个板块";
     document.querySelectorAll(".semester-row").forEach(function(r){
       r.style.display = "none";
     });

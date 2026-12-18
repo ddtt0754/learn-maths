@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-exam="grade6a-math-unit6">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>六年级上册 第六单元测评卷（A4两页）</title>
+<style>
+  @page { size: A4; margin: 14mm 15mm 12mm; }
+
+  :root{
+    --ink:#1a1d1a;
+    --sub:#5c655f;
+    --line:#c8cfc6;
+    --soft:#f5f7f3;
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+
+  body{
+    background:#e9ebe6;color:var(--ink);
+    font-family:"Times New Roman","Songti SC","SimSun",serif;
+    font-size:10.6pt;line-height:1.5;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact;
+  }
+
+  .sheet{
+    width:210mm;min-height:297mm;margin:16px auto;
+    padding:14mm 15mm 12mm;background:#fff;
+    box-shadow:0 4px 22px rgba(20,28,22,.13);position:relative;
+  }
+
+  /* ---------- 卷头 ---------- */
+  .doc-head{text-align:center;border-bottom:1.6pt solid var(--ink);padding-bottom:5px;}
+  .kicker{
+    font-family:"Heiti SC","Microsoft YaHei","SimHei",sans-serif;
+    font-size:7.8pt;letter-spacing:4px;color:#7b847d;margin-bottom:1px;
+  }
+  h1{font-family:"Heiti SC","Microsoft YaHei","SimHei",sans-serif;
+    font-size:16.5pt;font-weight:700;letter-spacing:2px;margin:0 0 3px;line-height:1.26;}
+  .doc-sub{font-size:8.8pt;color:var(--sub);letter-spacing:.5px;margin:0;}
+
+  .meta{display:flex;justify-content:space-between;gap:12px;font-size:9.2pt;color:#2b312c;
+    padding:6px 2px 5px;border-bottom:1px dashed #b5bdb4;margin-bottom:6px;}
+  .meta i{font-style:normal;display:inline-block;min-width:70px;border-bottom:1px solid #6d766f;height:13px;vertical-align:-2px;}
+  .meta-item{white-space:nowrap;}
+  .meta-item+.meta-item{margin-left:18px;}
+
+  .notice{border:1px solid #d5dbd2;background:var(--soft);padding:4px 9px;
+    font-size:8.4pt;color:#4b544d;line-height:1.55;}
+  .notice b{font-weight:700;}
+
+  /* ---------- 大题 ---------- */
+  h2.sec{font-family:"Heiti SC","Microsoft YaHei","SimHei",sans-serif;
+    font-size:10.8pt;font-weight:700;letter-spacing:.4px;
+    margin:7px 0 4px;padding-bottom:2px;border-bottom:1px solid #9aa49b;
+    display:flex;align-items:baseline;justify-content:space-between;}
+  h2.sec em{font-style:normal;font-family:"Times New Roman","SimSun",serif;font-size:8.6pt;font-weight:400;color:var(--sub);}
+
+  /* ---------- 题目 ---------- */
+  .q{font-size:10.6pt;margin:0 0 9px;break-inside:avoid;page-break-inside:avoid;}
+  .q .no{font-weight:700;margin-right:2px;}
+  .st{font-family:"Segoe UI Symbol","Microsoft YaHei",sans-serif;font-size:7.8pt;color:#7d8a81;letter-spacing:.2px;margin-left:3px;}
+  .opts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px 10px;margin:1px 0 0 18px;line-height:1.35;}
+  .opts.c2{grid-template-columns:1fr 1fr;gap:4px 16px;}
+  .opt{font-size:10.2pt;white-space:nowrap;line-height:1.3;}
+  .opt b{font-weight:400;margin-right:2px;}
+
+  .blank{display:inline-block;min-width:58px;border-bottom:1px solid #5d665f;height:12px;vertical-align:-1px;margin:0 2px;}
+  .blank.w{min-width:100px;}
+  .blank.n{min-width:38px;}
+
+  /* ---------- 解答题 ---------- */
+  .solve{margin:0 0 3px;break-inside:avoid;page-break-inside:avoid;}
+  .stem{font-size:10.6pt;margin-bottom:1px;}
+  .sub{display:flex;gap:4px;font-size:10.6pt;margin:0 0 0 16px;line-height:1.5;}
+  .sub .tag{flex:0 0 auto;}
+
+  .lines{margin:1px 0 4px 36px;height:32px;
+    background-image:repeating-linear-gradient(to bottom,#e2e6de 0 1px,#fff 1px 22px);}
+  .lines.m{height:50px;}
+  .lines.l{height:70px;}
+
+  /* ---------- 教师答案条 ---------- */
+  .ansbar{
+    margin-top:6px;border-top:1.2px dashed #a9b2aa;padding-top:5px;
+    font-size:7.5pt;line-height:1.42;color:#414a43;
+  }
+  .ansbar .lab{
+    font-family:"Heiti SC","Microsoft YaHei","SimHei",sans-serif;
+    font-size:7.2pt;color:#8a938c;letter-spacing:1px;text-align:right;margin-bottom:2px;
+  }
+  .ansbar .cols{display:grid;grid-template-columns:1.15fr 1fr;gap:0 12px;}
+  .ansbar b{font-family:"Heiti SC","Microsoft YaHei","SimHei",sans-serif;font-weight:700;}
+  .ansbar p{margin:0 0 2px;}
+  .ansbar .k{color:#7c887f;}
+
+  .screen-tip{width:210mm;margin:14px auto 0;font-family:"Heiti SC","Microsoft YaHei",sans-serif;
+    font-size:9pt;color:#68716a;text-align:center;}
+
+  /* ---------- 草稿区 ---------- */
+  .draft{
+    margin-top:8px;border:1px solid #d5dbd2;height:34mm;position:relative;
+    background-image:repeating-linear-gradient(to bottom,#eef1ea 0 1px,#fff 1px 22px);
+  }
+  .draft-title{
+    position:absolute;top:-9px;left:50%;transform:translateX(-50%);
+    background:#fff;padding:0 10px;font-size:7.8pt;color:#8a938c;letter-spacing:3px;
+    font-family:"Heiti SC","Microsoft YaHei","SimHei",sans-serif;
+  }
+
+  @media print{
+    body{background:#fff;}
+    .sheet{width:auto;min-height:0;margin:0;padding:0;box-shadow:none;}
+    .screen-tip{display:none;}
+  }
+  @media screen and (max-width:900px){
+    .sheet,.screen-tip{width:auto;margin:10px;}
+    .opts,.opts.c2{grid-template-columns:1fr;gap:0 12px;}
+    .ansbar .cols{grid-template-columns:1fr;}
+  }
+</style>
+<!-- 屏幕阅读优化：独立打开或嵌入 iframe 时更紧凑；打印样式保持原样 -->
+<style id="embed-host-style">
+  @media screen {
+    body { background: #eef3f1; }
+    .sheet {
+      box-shadow: 0 2px 6px rgba(20, 46, 34, .06), 0 22px 48px -18px rgba(20, 46, 34, .24);
+    }
+  }
+  @media screen and (max-width: 640px) {
+    .sheet { margin: 10px; padding: 11mm 6mm 10mm; }
+    .doc-head { padding-bottom: 5px; }
+    .doc-head h1 {
+      font-size: 15pt;
+      line-height: 1.36;
+      letter-spacing: .4px;
+      text-wrap: balance;
+    }
+    .doc-sub { padding: 0 2px; line-height: 1.65; word-break: keep-all; }
+    .notice, .ansbar, .sub, .stem { overflow-wrap: anywhere; }
+    .opts, .opts.c2 { grid-template-columns: 1fr; gap: 2px 0; }
+    .opt {
+      white-space: normal;
+      overflow-wrap: anywhere;
+      line-height: 1.55;
+      padding-left: 1.35em;
+      text-indent: -1.35em;
+    }
+    .opt b { display: inline-block; min-width: 1.1em; }
+    .sub { margin-left: 10px; gap: 3px; }
+    .lines { margin-left: 30px; }
+    .lines.m, .lines.l { margin-left: 12px; }
+    .ansbar .cols { grid-template-columns: 1fr; }
+  }
+  @media screen and (max-width: 440px) {
+    .doc-head h1 { font-size: 14pt; letter-spacing: .2px; }
+    .kicker { letter-spacing: 3px; }
+  }
+</style>
+<!-- 右上角 PDF 下载打印按钮 -->
+<style id="pdf-fab-style">
+  .pdf-fab,.home-fab {
+    position: fixed;
+    top: 14px;
+    right: 16px;
+    z-index: 55;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    height: 40px;
+    padding: 0 16px;
+    border: 1px solid #0a7246;
+    border-radius: 12px;
+    background: linear-gradient(180deg, #0f9a59 0%, #0b7c49 100%);
+    color: #fff;
+    font-family: "MiSans", "HarmonyOS Sans SC", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .3px;
+    line-height: 1;
+    text-decoration: none;
+    white-space: nowrap;
+    box-shadow: 0 9px 18px -9px rgba(11, 124, 73, .55), inset 0 1px 0 rgba(255, 255, 255, .18);
+    transition: transform .18s, box-shadow .18s, background .18s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .home-fab { left: 16px; right: auto; }
+  .pdf-fab svg,.home-fab svg { width: 16px; height: 16px; flex: none; }
+  .pdf-fab:hover,.home-fab:hover {
+    transform: translateY(-1px);
+    background: linear-gradient(180deg, #13a763 0%, #0d8651 100%);
+    box-shadow: 0 12px 22px -10px rgba(11, 124, 73, .6), inset 0 1px 0 rgba(255, 255, 255, .18);
+  }
+  .pdf-fab:active,.home-fab:active { transform: translateY(0); }
+  .pdf-fab:focus-visible,.home-fab:focus-visible { outline: 2px solid #0a7246; outline-offset: 2px; }
+
+  @media screen and (max-width: 640px) {
+    .pdf-fab,.home-fab {
+      top: 10px;
+      right: 10px;
+      height: 36px;
+      padding: 0 11px;
+      border-radius: 10px;
+      font-size: 12px;
+      gap: 5px;
+    }
+    .home-fab { left: 10px; right: auto; }
+    .pdf-fab svg,.home-fab svg { width: 15px; height: 15px; }
+  }
+  @media print {
+    .pdf-fab,.home-fab { display: none !important; }
+  }
+</style>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/h5.css">
+
+<style id="density-tweak">
+.doc-head h1{font-size:16pt;}
+.notice{font-size:8.1pt;line-height:1.45;padding:3px 8px;}
+.q{font-size:10.3pt;margin-bottom:7px;}
+.stem,.sub{font-size:10.3pt;}
+.opt{font-size:9.9pt;}
+.opts{gap:5px 8px;}
+h2.sec{margin:5px 0 3px;}
+.lines{height:21px;}
+.draft{height:17mm !important;}
+.ci{display:inline-block;width:15px;height:15px;border:1px solid #4b544d;border-radius:50%;vertical-align:-3px;margin:0 4px;}
+.meta input.h5-meta-input{width:56px;}
+.meta input.h5-meta-input.h5-rate-slot{width:50px;}
+.meta input.h5-meta-input.h5-time-slot{width:50px;}
+.meta input.h5-meta-input.h5-score-slot{width:52px;}
+@media screen and (max-width:640px){
+  .meta{gap:6px;}
+  .meta-item+.meta-item{margin-left:6px;}
+  .meta input.h5-meta-input{width:40px;font-size:9pt;}
+  .meta input.h5-meta-input.h5-rate-slot{width:40px;}
+  .meta input.h5-meta-input.h5-time-slot{width:40px;}
+  .meta input.h5-meta-input.h5-score-slot{width:40px;}
+}
+</style>
+
+<style id="print-fill">
+@media print{
+  section.sheet{display:flex !important;flex-direction:column !important;justify-content:space-between !important;min-height:269mm !important;}
+  section.sheet > *{margin-top:0 !important;margin-bottom:0 !important;flex:0 0 auto;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- ==================== 第 1 页：选择题 + 填空题 ==================== -->
+<section class="sheet">
+
+  <header class="doc-head">
+    <div class="kicker">M A T H E M A T I C S</div>
+    <h1><span class="h1-main">六年级上册</span> <span class="h1-tag">单元测评卷</span></h1>
+    <p class="doc-sub">六年级上册 · 第六单元 生活中的负数 · 满分 100 分 · 建议用时 45 分钟</p>
+  </header>
+
+  <div class="meta">
+    <div><span class="meta-item">姓名 <i></i></span></div>
+    <div><span class="meta-item">用时 <i style="min-width:44px"></i></span><span class="meta-item">正答率 <i></i></span><span class="meta-item">得分 <i style="min-width:52px"></i></span></div>
+  </div>
+
+  <div class="notice">
+    <b>说明：</b>全卷 20 题按人教版六年级上册第六单元「生活中的负数」经典易错考点精选改编，题号后 <span class="st">★★★</span> 为建议难度（选编者标注，非题库原始星级），★★∶★★★∶★★★★∶★★★★★ = 2∶8∶8∶2。<b>作答要求：</b>0 既不是正数也不是负数；用正、负数表示具有相反意义的量，先规定哪一种为正；在数轴上，右边的数总比左边的数大；两个负数比较大小，绝对值大的反而小。
+  </div>
+
+  <h2 class="sec"><span>一、选择题</span><em>每小题 3 分，共 24 分</em></h2>
+
+  <div class="q">
+    <span class="no">1.</span><span class="st">★★</span>下列各数中，是负数的是（　　）。
+    <div class="opts">
+      <div class="opt"><b>A.</b>-3</div>
+      <div class="opt"><b>B.</b>+2</div>
+      <div class="opt"><b>C.</b>0</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="no">2.</span><span class="st">★★★</span>如果收入 100 元记作 +100 元，那么支出 60 元记作（　　）。
+    <div class="opts">
+      <div class="opt"><b>A.</b>+60 元</div>
+      <div class="opt"><b>B.</b>-60 元</div>
+      <div class="opt"><b>C.</b>-100 元</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="no">3.</span><span class="st">★★★</span>0 是（　　）。
+    <div class="opts">
+      <div class="opt"><b>A.</b>正数</div>
+      <div class="opt"><b>B.</b>负数</div>
+      <div class="opt"><b>C.</b>既不是正数也不是负数</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="no">4.</span><span class="st">★★★</span>在 -2、-5、0、3 中，最小的数是（　　）。
+    <div class="opts">
+      <div class="opt"><b>A.</b>-2</div>
+      <div class="opt"><b>B.</b>-5</div>
+      <div class="opt"><b>C.</b>0</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="no">5.</span><span class="st">★★★</span>在数轴上，-3 在 0 的（　　）。
+    <div class="opts">
+      <div class="opt"><b>A.</b>右边</div>
+      <div class="opt"><b>B.</b>左边</div>
+      <div class="opt"><b>C.</b>上面</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="no">6.</span><span class="st">★★★★</span>某天最高气温是 3℃，最低气温是 -5℃，这天的温差是（　　）℃。
+    <div class="opts">
+      <div class="opt"><b>A.</b>8</div>
+      <div class="opt"><b>B.</b>2</div>
+      <div class="opt"><b>C.</b>-2</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="no">7.</span><span class="st">★★★★</span>比 -3 大 2 的数是（　　）。
+    <div class="opts">
+      <div class="opt"><b>A.</b>-5</div>
+      <div class="opt"><b>B.</b>1</div>
+      <div class="opt"><b>C.</b>-1</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="no">8.</span><span class="st">★★★★</span>一种饼干包装袋上标着“净重 (150±5) 克”，实际每袋最多不超过（　　）克。
+    <div class="opts">
+      <div class="opt"><b>A.</b>145</div>
+      <div class="opt"><b>B.</b>150</div>
+      <div class="opt"><b>C.</b>155</div>
+    </div>
+  </div>
+
+  <h2 class="sec"><span>二、填空题</span><em>每小题 3 分，共 24 分</em></h2>
+
+  <div class="q">
+    <span class="no">9.</span><span class="st">★★</span>-7 读作 <span class="blank"></span>；负三点五写作 <span class="blank"></span>。
+  </div>
+
+  <div class="q">
+    <span class="no">10.</span><span class="st">★★★</span>如果向东走 50 米记作 +50 米，那么向西走 30 米记作 <span class="blank"></span> 米；+50 米和 -30 米表示的意义 <span class="blank"></span>（填“相同”或“相反”）。
+  </div>
+
+  <div class="q">
+    <span class="no">11.</span><span class="st">★★★</span>在数轴上，表示 -4 的点在表示 2 的点的 <span class="blank"></span>边；表示 -1 的点到原点的距离是 <span class="blank n"></span> 个单位长度。
+  </div>
+
+  <div class="q">
+    <span class="no">12.</span><span class="st">★★★</span>比较大小（填“＞”或“＜”）：-2 <span class="ci"></span> 3；-4 <span class="ci"></span> -6；-8 <span class="ci"></span> -3。
+  </div>
+
+  <div class="q">
+    <span class="no">13.</span><span class="st">★★★</span>某天最高气温是零上 5℃，记作 +5℃；最低气温是零下 4℃，记作 <span class="blank"></span>℃；这天的温差是 <span class="blank n"></span>℃。
+  </div>
+
+  <div class="q">
+    <span class="no">14.</span><span class="st">★★★★</span>一艘潜艇在海平面以下 60 米处，记作 -60 米；一只海鸟在海平面以上 25 米处，记作 <span class="blank"></span> 米；海鸟与潜艇相距 <span class="blank n"></span> 米。
+  </div>
+
+  <div class="q">
+    <span class="no">15.</span><span class="st">★★★★</span>某工厂规定每月生产 300 个零件为标准，超过 300 个的部分记作正数。一月份生产 320 个，记作 <span class="blank"></span> 个；二月份生产 285 个，记作 <span class="blank"></span> 个。
+  </div>
+
+  <div class="q">
+    <span class="no">16.</span><span class="st">★★★★</span>在数轴上，点 A 表示的数是 -3，点 B 与点 A 相距 5 个单位长度，点 B 表示的数是 <span class="blank"></span>。
+  </div>
+
+  <div class="draft" style="height:17mm;">
+    <div class="draft-title">草 稿 区</div>
+  </div>
+
+</section>
+
+<!-- ==================== 第 2 页：解答题 + 教师答案条 ==================== -->
+<section class="sheet" style="break-before:page;page-break-before:always;">
+
+  <header class="doc-head" style="display:flex;justify-content:space-between;align-items:baseline;padding-bottom:4px;">
+    <span class="kicker" style="margin:0;letter-spacing:2px;">六 年 级 上 册 · 第 六 单 元 测 评 卷</span>
+    <span class="doc-sub" style="font-size:8.8pt;">第 2 页（共 2 页）</span>
+  </header>
+
+  <h2 class="sec" style="margin-top:7px;"><span>三、解答题</span><em>共 52 分（17 题 12 分，18 题 12 分，19 题 14 分，20 题 14 分）</em></h2>
+
+  <div class="solve">
+    <div class="stem"><span class="no">17.</span><span class="st">★★★★</span>某粮库一周内粮食进出库记录如下（进库记为正，出库记为负，单位：吨）：星期一 +25，星期二 -18，星期三 -12，星期四 +30，星期五 -10。</div>
+    <div class="sub"><span class="tag">（1）</span><span>这一周内，粮库一共进库多少吨？一共出库多少吨？（4 分）</span></div>
+    <div class="lines"></div>
+    <div class="sub"><span class="tag">（2）</span><span>这一周后，粮库的粮食比原来增加了多少吨？（4 分）</span></div>
+    <div class="lines"></div>
+    <div class="sub"><span class="tag">（3）</span><span>如果进库前粮库有粮食 200 吨，一周后有多少吨？这一周中库存最少的一天是多少吨？（4 分）</span></div>
+    <div class="lines"></div>
+  </div>
+
+  <div class="solve">
+    <div class="stem"><span class="no">18.</span><span class="st">★★★★</span>某市某日的气温变化记录：早晨 7:00 气温 -4℃，中午 12:00 比早晨上升了 9℃，晚上 8:00 比中午下降了 11℃。</div>
+    <div class="sub"><span class="tag">（1）</span><span>中午 12:00 的气温是多少℃？（4 分）</span></div>
+    <div class="lines"></div>
+    <div class="sub"><span class="tag">（2）</span><span>晚上 8:00 的气温是多少℃？（4 分）</span></div>
+    <div class="lines"></div>
+    <div class="sub"><span class="tag">（3）</span><span>这天中午与晚上的气温相差多少℃？晚上气温比早晨低多少℃？（4 分）</span></div>
+    <div class="lines"></div>
+  </div>
+
+  <div class="solve">
+    <div class="stem"><span class="no">19.</span><span class="st">★★★★★</span>在一条东西走向的大道上，以学校为起点，向东为正，向西为负。小明从学校出发向东走 500 米到书店，记作 +500 米；接着向西走 800 米到公园。</div>
+    <div class="sub"><span class="tag">（1）</span><span>公园的位置记作多少米？（4 分）</span></div>
+    <div class="lines"></div>
+    <div class="sub"><span class="tag">（2）</span><span>公园在学校的什么方向？距离学校多少米？（4 分）</span></div>
+    <div class="lines"></div>
+    <div class="sub"><span class="tag">（3）</span><span>小明从学校到公园一共走了多少米？此时他距离学校多少米？（6 分）</span></div>
+    <div class="lines"></div>
+  </div>
+
+  <div class="solve">
+    <div class="stem"><span class="no">20.</span><span class="st">★★★★★</span>下表是某天 5 个城市的最低气温（单位：℃）：哈尔滨 -18，北京 -7，上海 2，广州 12，三亚 20。</div>
+    <div class="sub"><span class="tag">（1）</span><span>这 5 个城市中，最低气温最高的城市是哪个？最低气温最低的城市是哪个？（4 分）</span></div>
+    <div class="lines"></div>
+    <div class="sub"><span class="tag">（2）</span><span>哈尔滨的最低气温比北京低多少℃？（4 分）</span></div>
+    <div class="lines"></div>
+    <div class="sub"><span class="tag">（3）</span><span>广州与三亚的最低气温相差多少℃？这 5 个城市最低气温的平均值是多少℃？（6 分）</span></div>
+    <div class="lines"></div>
+  </div>
+
+  <div class="ansbar">
+    <div class="lab">教 师 用 · 答 案 与 易 错 提 示（可 沿 虚 线 裁 下）</div>
+    <div class="cols">
+      <div>
+        <p><b>答案速查　</b>1. A　2. B　3. C　4. B　5. B　6. A　7. C　8. C</p>
+        <p><b>9.</b> 负七；-3.5　　<b>10.</b> -30；相反　　<b>11.</b> 左；1　　<b>12.</b> ＜；＞；＜</p>
+        <p><b>13.</b> -4；9　　<b>14.</b> +25；85　　<b>15.</b> +20；-15　　<b>16.</b> 2 或 -8</p>
+        <p><b>17.</b> (1) 进库 55 吨，出库 40 吨　(2) 增加 15 吨　(3) 215 吨；最少 195 吨</p>
+        <p><b>18.</b> (1) 5℃　(2) -6℃　(3) 相差 11℃；低 2℃</p>
+        <p><b>19.</b> (1) -300 米　(2) 正西方向，300 米　(3) 1300 米；300 米</p>
+        <p><b>20.</b> (1) 三亚；哈尔滨　(2) 11℃　(3) 8℃；1.8℃</p>
+      </div>
+      <div>
+        <p class="k"><b>易错提示</b></p>
+        <p>① 第 1、2、9、10 题：用正、负数表示相反意义的量，必须先规定哪一种量为正，负数要带负号。</p>
+        <p>② 第 3 题：0 既不是正数也不是负数，它是正数与负数的分界点。</p>
+        <p>③ 第 4、12 题：负数都小于正数；两个负数比较，绝对值大的反而小，不要误以为数字大的负数是“大”。</p>
+        <p>④ 第 5、11、16 题：数轴上右边的数比左边的数大；与已知点距离为定值的点通常有两个，要左右都找。</p>
+        <p>⑤ 第 6、13、18 题：求温差用“最高气温 − 最低气温”；零下温度要带负号计算，减去负数等于加上它的相反数。</p>
+        <p>⑥ 第 8、14、15、17、19、20 题：超过标准记作正、低于标准记作负；求库存变化要把正负数相加，正负相减求差。</p>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<div class="screen-tip">按 Ctrl / ⌘ + P 打印，纸张选 A4、缩放 100%、边距“默认”，即为 2 页。</div>
+
+<a class="home-fab" href="../index.html" title="返回数学主页" aria-label="返回主页">
+  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <path d="M3.5 11.3 12 4.2l8.5 7.1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M5.8 9.8v9.5A1.2 1.2 0 0 0 7 20.5h3.4v-5.3h3.2v5.3H17a1.2 1.2 0 0 0 1.2-1.2V9.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+  <span>返回主页</span>
+</a>
+
+<a class="pdf-fab" id="pdfDownload" href="PDF/六上数学_第六单元测评卷_A4两页.pdf" download="六上数学_第六单元测评卷_A4两页.pdf" title="下载 PDF · A4 两页打印版" aria-label="PDF下载打印">
+  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <path d="M13.5 3.5H7A1.5 1.5 0 0 0 5.5 5v14A1.5 1.5 0 0 0 7 20.5h10a1.5 1.5 0 0 0 1.5-1.5V8.5z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+    <path d="M13.5 3.5v5h5" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+    <path d="M12 11v5.2M9.6 14l2.4 2.4 2.4-2.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+  <span>PDF下载打印</span>
+</a>
+
+<script src="assets/js/h5-data.js"></script>
+<script src="assets/js/h5.js"></script>
+<script>
+(function () {
+  var link = document.getElementById('pdfDownload');
+  if (!link) return;
+  link.addEventListener('click', function (ev) {
+    if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || ev.button !== 0) return;
+    ev.preventDefault();
+    var href = link.getAttribute('href');
+    var filename = href.split('/').pop();
+    // 本地双击打开（file://）时浏览器不允许脚本读取本地文件，直接在新标签页打开 PDF
+    if (window.location.protocol === 'file:') {
+      window.open(href, '_blank', 'noopener');
+      return;
+    }
+    // http(s) 环境：抓取为 Blob 后按原文件名触发下载
+    window.fetch(href, { cache: 'no-store' })
+      .then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.blob();
+      })
+      .then(function (blob) {
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        window.setTimeout(function () { URL.revokeObjectURL(url); }, 5000);
+      })
+      .catch(function () { window.open(href, '_blank', 'noopener'); });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-exam="grade8a-math-unit5">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>八年级上册 第五单元测评卷（A4两页）</title>
+<style>
+  @page { size: A4; margin: 14mm 15mm 12mm; }
+
+  :root{
+    --ink:#1a1d1a;
+    --sub:#5c655f;
+    --line:#c8cfc6;
+    --soft:#f5f7f3;
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+
+  body{
+    background:#e9ebe6;color:var(--ink);
+    font-family:"Times New Roman","Songti SC","SimSun",serif;
+    font-size:10.6pt;line-height:1.5;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact;
+  }
+
+  .sheet{
+    width:210mm;min-height:297mm;margin:16px auto;
+    padding:14mm 15mm 12mm;background:#fff;
+    box-shadow:0 4px 22px rgba(20,28,22,.13);position:relative;
+  }
+
+  /* ---------- 卷头 ---------- */
+  .doc-head{text-align:center;border-bottom:1.6pt solid var(--ink);padding-bottom:5px;}
+  .kicker{
+    font-family:"Heiti SC","Microsoft YaHei","SimHei",sans-serif;
+    font-size:7.8pt;letter-spacing:4px;color:#7b847d;margin-bottom:1px;
+  }
+  h1{font-family:"Heiti SC","Microsoft YaHei","SimHei",sans-serif;
+    font-size:16.5pt;font-weight:700;letter-spacing:2px;margin:0 0 3px;line-height:1.26;}
+  .doc-sub{font-size:8.8pt;color:var(--sub);letter-spacing:.5px;margin:0;}
+
+  .meta{display:flex;justify-content:space-between;gap:12px;font-size:9.2pt;color:#2b312c;
+    padding:6px 2px 5px;border-bottom:1px dashed #b5bdb4;margin-bottom:6px;}
+  .meta i{font-style:normal;display:inline-block;min-width:70px;border-bottom:1px solid #6d766f;height:13px;vertical-align:-2px;}
+  .meta-item{white-space:nowrap;}
+  .meta-item+.meta-item{margin-left:18px;}
+
+  .notice{border:1px solid #d5dbd2;background:var(--soft);padding:4px 9px;
+    font-size:8.4pt;color:#4b544d;line-height:1.55;}
+  .notice b{font-weight:700;}
+
+  /* ---------- 大题 ---------- */
+  h2.sec{font-family:"Heiti SC","Microsoft YaHei","SimHei",sans-serif;
+    font-size:10.8pt;font-weight:700;letter-spacing:.4px;
+    margin:7px 0 4px;padding-bottom:2px;border-bottom:1px solid #9aa49b;
+    display:flex;align-items:baseline;justify-content:space-between;}
+  h2.sec em{font-style:normal;font-family:"Times New Roman","SimSun",serif;font-size:8.6pt;font-weight:400;color:var(--sub);}
+
+  /* ---------- 题目 ---------- */
+  .q{font-size:10.6pt;margin:0 0 9px;break-inside:avoid;page-break-inside:avoid;}
+  .q .no{font-weight:700;margin-right:2px;}
+  .st{font-family:"Segoe UI Symbol","Microsoft YaHei",sans-serif;font-size:7.8pt;color:#7d8a81;letter-spacing:.2px;margin-left:3px;}
+  .opts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px 10px;margin:1px 0 0 18px;line-height:1.35;}
+  .opts.c2{grid-template-columns:1fr 1fr;gap:4px 16px;}
+  .opt{font-size:10.2pt;white-space:nowrap;line-height:1.3;}
+  .opt b{font-weight:400;margin-right:2px;}
+
+  .blank{display:inline-block;min-width:58px;border-bottom:1px solid #5d665f;height:12px;vertical-align:-1px;margin:0 2px;}
+  .blank.w{min-width:100px;}
+  .blank.n{min-width:38px;}
+
+  /* ---------- 解答题 ---------- */
+  .solve{margin:0 0 3px;break-inside:avoid;page-break-inside:avoid;}
+  .stem{font-size:10.6pt;margin-bottom:1px;}
+  .sub{display:flex;gap:4px;font-size:10.6pt;margin:0 0 0 16px;line-height:1.5;}
+  .sub .tag{flex:0 0 auto;}
+
+  .lines{margin:1px 0 4px 36px;height:32px;
+    background-image:repeating-linear-gradient(to bottom,#e2e6de 0 1px,#fff 1px 22px);}
+  .lines.m{height:50px;}
+  .lines.l{height:70px;}
+
+  /* ---------- 教师答案条 ---------- */
+  .ansbar{
+    margin-top:6px;border-top:1.2px dashed #a9b2aa;padding-top:5px;
+    font-size:7.5pt;line-height:1.42;color:#414a43;
+  }
+  .ansbar .lab{
+    font-family:"Heiti SC","Microsoft YaHei","SimHei",sans-serif;
+    font-size:7.2pt;color:#8a938c;letter-spacing:1px;text-align:right;margin-bottom:2px;
+  }
+  .ansbar .cols{display:grid;grid-template-columns:1.15fr 1fr;gap:0 12px;}
+  .ansbar b{font-family:"Heiti SC","Microsoft YaHei","SimHei",sans-serif;font-weight:700;}
+  .ansbar p{margin:0 0 2px;}
+  .ansbar .k{color:#7c887f;}
+
+  .screen-tip{width:210mm;margin:14px auto 0;font-family:"Heiti SC","Microsoft YaHei",sans-serif;
+    font-size:9pt;color:#68716a;text-align:center;}
+
+  /* ---------- 草稿区 ---------- */
+  .draft{
+    margin-top:8px;border:1px solid #d5dbd2;height:34mm;position:relative;
+    background-image:repeating-linear-gradient(to bottom,#eef1ea 0 1px,#fff 1px 22px);
+  }
+  .draft-title{
+    position:absolute;top:-9px;left:50%;transform:translateX(-50%);
+    background:#fff;padding:0 10px;font-size:7.8pt;color:#8a938c;letter-spacing:3px;
+    font-family:"Heiti SC","Microsoft YaHei","SimHei",sans-serif;
+  }
+
+  @media print{
+    body{background:#fff;}
+    .sheet{width:auto;min-height:0;margin:0;padding:0;box-shadow:none;}
+    .screen-tip{display:none;}
+  }
+  @media screen and (max-width:900px){
+    .sheet,.screen-tip{width:auto;margin:10px;}
+    .opts,.opts.c2{grid-template-columns:1fr;gap:0 12px;}
+    .ansbar .cols{grid-template-columns:1fr;}
+  }
+</style>
+<!-- 屏幕阅读优化：独立打开或嵌入 iframe 时更紧凑；打印样式保持原样 -->
+<style id="embed-host-style">
+  @media screen {
+    body { background: #eef3f1; }
+    .sheet {
+      box-shadow: 0 2px 6px rgba(20, 46, 34, .06), 0 22px 48px -18px rgba(20, 46, 34, .24);
+    }
+  }
+  @media screen and (max-width: 640px) {
+    .sheet { margin: 10px; padding: 11mm 6mm 10mm; }
+    .doc-head { padding-bottom: 5px; }
+    .doc-head h1 {
+      font-size: 15pt;
+      line-height: 1.36;
+      letter-spacing: .4px;
+      text-wrap: balance;
+    }
+    .doc-sub { padding: 0 2px; line-height: 1.65; word-break: keep-all; }
+    .notice, .ansbar, .sub, .stem { overflow-wrap: anywhere; }
+    .opts, .opts.c2 { grid-template-columns: 1fr; gap: 2px 0; }
+    .opt {
+      white-space: normal;
+      overflow-wrap: anywhere;
+      line-height: 1.55;
+      padding-left: 1.35em;
+      text-indent: -1.35em;
+    }
+    .opt b { display: inline-block; min-width: 1.1em; }
+    .sub { margin-left: 10px; gap: 3px; }
+    .lines { margin-left: 30px; }
+    .lines.m, .lines.l { margin-left: 12px; }
+    .ansbar .cols { grid-template-columns: 1fr; }
+  }
+  @media screen and (max-width: 440px) {
+    .doc-head h1 { font-size: 14pt; letter-spacing: .2px; }
+    .kicker { letter-spacing: 3px; }
+  }
+</style>
+<!-- 右上角 PDF 下载打印按钮 -->
+<style id="pdf-fab-style">
+  .pdf-fab,.home-fab {
+    position: fixed;
+    top: 14px;
+    right: 16px;
+    z-index: 55;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    height: 40px;
+    padding: 0 16px;
+    border: 1px solid #0a7246;
+    border-radius: 12px;
+    background: linear-gradient(180deg, #0f9a59 0%, #0b7c49 100%);
+    color: #fff;
+    font-family: "MiSans", "HarmonyOS Sans SC", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .3px;
+    line-height: 1;
+    text-decoration: none;
+    white-space: nowrap;
+    box-shadow: 0 9px 18px -9px rgba(11, 124, 73, .55), inset 0 1px 0 rgba(255, 255, 255, .18);
+    transition: transform .18s, box-shadow .18s, background .18s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .home-fab { left: 16px; right: auto; }
+  .pdf-fab svg,.home-fab svg { width: 16px; height: 16px; flex: none; }
+  .pdf-fab:hover,.home-fab:hover {
+    transform: translateY(-1px);
+    background: linear-gradient(180deg, #13a763 0%, #0d8651 100%);
+    box-shadow: 0 12px 22px -10px rgba(11, 124, 73, .6), inset 0 1px 0 rgba(255, 255, 255, .18);
+  }
+  .pdf-fab:active,.home-fab:active { transform: translateY(0); }
+  .pdf-fab:focus-visible,.home-fab:focus-visible { outline: 2px solid #0a7246; outline-offset: 2px; }
+
+  @media screen and (max-width: 640px) {
+    .pdf-fab,.home-fab {
+      top: 10px;
+      right: 10px;
+      height: 36px;
+      padding: 0 11px;
+      border-radius: 10px;
+      font-size: 12px;
+      gap: 5px;
+    }
+    .home-fab { left: 10px; right: auto; }
+    .pdf-fab svg,.home-fab svg { width: 15px; height: 15px; }
+  }
+  @media print {
+    .pdf-fab,.home-fab { display: none !important; }
+  }
+</style>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/h5.css">
+
+<style id="density-tweak">
+.doc-head h1{font-size:16pt;}
+.notice{font-size:8.1pt;line-height:1.45;padding:3px 8px;}
+.q{font-size:10.3pt;margin-bottom:8px;}
+.stem,.sub{font-size:10.3pt;}
+.opt{font-size:9.9pt;}
+.opts{gap:5px 8px;}
+h2.sec{margin:5px 0 3px;}
+.lines{height:24px;}
+.draft{height:20mm !important;}
+.ci{display:inline-block;width:15px;height:15px;border:1px solid #4b544d;border-radius:50%;vertical-align:-3px;margin:0 4px;}
+.meta input.h5-meta-input{width:56px;}
+.meta input.h5-meta-input.h5-rate-slot{width:50px;}
+.meta input.h5-meta-input.h5-time-slot{width:50px;}
+.meta input.h5-meta-input.h5-score-slot{width:52px;}
+@media screen and (max-width:640px){
+  .meta{gap:6px;}
+  .meta-item+.meta-item{margin-left:6px;}
+  .meta input.h5-meta-input{width:40px;font-size:9pt;}
+  .meta input.h5-meta-input.h5-rate-slot{width:40px;}
+  .meta input.h5-meta-input.h5-time-slot{width:40px;}
+  .meta input.h5-meta-input.h5-score-slot{width:40px;}
+}
+</style>
+
+<style id="print-fill">
+@media print{
+  section.sheet{display:flex !important;flex-direction:column !important;justify-content:space-between !important;min-height:269mm !important;}
+  section.sheet > *{margin-top:0 !important;margin-bottom:0 !important;flex:0 0 auto;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- ==================== 第 1 页：选择题 + 填空题 ==================== -->
+<section class="sheet">
+
+  <header class="doc-head">
+    <div class="kicker">M A T H E M A T I C S</div>
+    <h1><span class="h1-main">八年级上册</span> <span class="h1-tag">单元测评卷</span></h1>
+    <p class="doc-sub">八年级上册 · 第五单元 分式 · 满分 100 分 · 建议用时 45 分钟</p>
+  </header>
+
+  <div class="meta">
+    <div><span class="meta-item">姓名 <i></i></span></div>
+    <div><span class="meta-item">用时 <i style="min-width:44px"></i></span><span class="meta-item">正答率 <i></i></span><span class="meta-item">得分 <i style="min-width:52px"></i></span></div>
+  </div>
+
+  <div class="notice">
+    <b>说明：</b>全卷 20 题按人教版八年级上册第五单元「分式」经典易错考点精选改编，题号后 <span class="st">★★★</span> 为建议难度（选编者标注，非题库原始星级），★★∶★★★∶★★★★∶★★★★★ = 2∶8∶8∶2。<b>作答要求：</b>分式有意义的条件是分母不为 0；分式的值为 0 需分子为 0 且分母不为 0；分式运算的结果要是最简分式；解分式方程必须检验，使最简公分母为 0 的根是增根，要舍去。
+  </div>
+
+  <h2 class="sec"><span>一、选择题</span><em>每小题 3 分，共 24 分</em></h2>
+
+  <div class="q">
+    <span class="no">1.</span><span class="st">★★</span>分式 1/(x − 2) 有意义的条件是（　　）。
+    <div class="opts">
+      <div class="opt"><b>A.</b>x ≠ 2</div>
+      <div class="opt"><b>B.</b>x = 2</div>
+      <div class="opt"><b>C.</b>x ≠ 0</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="no">2.</span><span class="st">★★★</span>若分式 (x − 1)/(x + 2) 的值为 0，则 x 的值为（　　）。
+    <div class="opts">
+      <div class="opt"><b>A.</b>−1</div>
+      <div class="opt"><b>B.</b>1</div>
+      <div class="opt"><b>C.</b>2</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="no">3.</span><span class="st">★★★</span>化简 (6a²b)/(9ab²) 的结果是（　　）。
+    <div class="opts">
+      <div class="opt"><b>A.</b>3b/(2a)</div>
+      <div class="opt"><b>B.</b>2a/(3b)</div>
+      <div class="opt"><b>C.</b>2a/3</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="no">4.</span><span class="st">★★★</span>用科学记数法表示 0.000 003，正确的是（　　）。
+    <div class="opts">
+      <div class="opt"><b>A.</b>0.3×10⁻⁵</div>
+      <div class="opt"><b>B.</b>3×10⁻⁶</div>
+      <div class="opt"><b>C.</b>3×10⁻⁷</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="no">5.</span><span class="st">★★★</span>计算 (a/b)² · b/a 的结果是（　　）。
+    <div class="opts">
+      <div class="opt"><b>A.</b>a/b</div>
+      <div class="opt"><b>B.</b>b/a</div>
+      <div class="opt"><b>C.</b>a²/b</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="no">6.</span><span class="st">★★★★</span>计算 1/(x − 1) − 1/(x + 1) 的结果是（　　）。
+    <div class="opts">
+      <div class="opt"><b>A.</b>−2/((x − 1)(x + 1))</div>
+      <div class="opt"><b>B.</b>2/(x² − 1)</div>
+      <div class="opt"><b>C.</b>2x/((x − 1)(x + 1))</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="no">7.</span><span class="st">★★★★</span>方程 2/x = 1/(x − 1) 的解为（　　）。
+    <div class="opts">
+      <div class="opt"><b>A.</b>x = 1</div>
+      <div class="opt"><b>B.</b>x = 2</div>
+      <div class="opt"><b>C.</b>x = −2</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="no">8.</span><span class="st">★★★★</span>解分式方程时产生增根的原因是（　　）。
+    <div class="opts">
+      <div class="opt"><b>A.</b>乘了使分母为 0 的公分母</div>
+      <div class="opt"><b>B.</b>移项时没有变号</div>
+      <div class="opt"><b>C.</b>合并同类项出错</div>
+    </div>
+  </div>
+
+  <h2 class="sec"><span>二、填空题</span><em>每小题 3 分，共 24 分</em></h2>
+
+  <div class="q">
+    <span class="no">9.</span><span class="st">★★</span>当 x <span class="blank n"></span> 时，分式 1/(x − 1) 有意义；当 x = <span class="blank n"></span> 时，分式 (x − 2)/(x + 1) 的值为 0。
+  </div>
+
+  <div class="q">
+    <span class="no">10.</span><span class="st">★★★</span>化简：(x² − 4)/(x − 2) = <span class="blank n"></span>，(4a²b)/(2ab) = <span class="blank n"></span>（x ≠ 2，ab ≠ 0）。
+  </div>
+
+  <div class="q">
+    <span class="no">11.</span><span class="st">★★★</span>计算：1/a + 1/b = <span class="blank n"></span>，1/(x − 1) − 1/(x + 1) = <span class="blank n"></span>。
+  </div>
+
+  <div class="q">
+    <span class="no">12.</span><span class="st">★★★</span>计算：(−2)⁻² = <span class="blank n"></span>，(1/3)⁻¹ = <span class="blank n"></span>。
+  </div>
+
+  <div class="q">
+    <span class="no">13.</span><span class="st">★★★</span>化简：1 − 1/(x + 1) = <span class="blank n"></span>，(a² + 2a + 1)/(a + 1) = <span class="blank n"></span>（a ≠ −1）。
+  </div>
+
+  <div class="q">
+    <span class="no">14.</span><span class="st">★★★★</span>方程 1/(x − 1) = 2 的解为 x = <span class="blank n"></span>；方程 3/x = 2/(x − 1) 的解为 x = <span class="blank n"></span>。
+  </div>
+
+  <div class="q">
+    <span class="no">15.</span><span class="st">★★★★</span>一辆汽车以 v 千米/时的速度行驶 s 千米，所需时间为 <span class="blank n"></span> 时；一项工作甲单独做需 a 天完成，乙单独做需 b 天完成，甲、乙合作需 <span class="blank n"></span> 天完成。
+  </div>
+
+  <div class="q">
+    <span class="no">16.</span><span class="st">★★★★</span>计算：x/y ÷ x²/y = <span class="blank n"></span>，(a − b)/(a + b) · (a + b)²/(a − b) = <span class="blank n"></span>（x、y、a ± b 均不为 0）。
+  </div>
+
+  <div class="draft" style="height:20mm;">
+    <div class="draft-title">草 稿 区</div>
+  </div>
+
+</section>
+
+<!-- ==================== 第 2 页：解答题 + 教师答案条 ==================== -->
+<section class="sheet" style="break-before:page;page-break-before:always;">
+
+  <header class="doc-head" style="display:flex;justify-content:space-between;align-items:baseline;padding-bottom:4px;">
+    <span class="kicker" style="margin:0;letter-spacing:2px;">八 年 级 上 册 · 第 五 单 元 测 评 卷</span>
+    <span class="doc-sub" style="font-size:8.8pt;">第 2 页（共 2 页）</span>
+  </header>
+
+  <h2 class="sec" style="margin-top:7px;"><span>三、解答题</span><em>共 52 分（17 题 12 分，18 题 12 分，19 题 14 分，20 题 14 分）</em></h2>
+
+  <div class="solve">
+    <div class="stem"><span class="no">17.</span><span class="st">★★★★</span>化简分式 (1 − 1/(x + 1)) ÷ x/(x² − 1)，并求值：</div>
+    <div class="sub"><span class="tag">（1）</span><span>化简原式。（4 分）</span></div>
+    <div class="lines"></div>
+    <div class="sub"><span class="tag">（2）</span><span>当 x = 3 时，求原式的值。（4 分）</span></div>
+    <div class="lines"></div>
+    <div class="sub"><span class="tag">（3）</span><span>从 −2，−1，0，1，2 中选一个合适的 x 值，求原式的值。（4 分）</span></div>
+    <div class="lines"></div>
+  </div>
+
+  <div class="solve">
+    <div class="stem"><span class="no">18.</span><span class="st">★★★★</span>解下列分式方程：</div>
+    <div class="sub"><span class="tag">（1）</span><span>2/(x − 1) = 3/x（4 分）</span></div>
+    <div class="lines"></div>
+    <div class="sub"><span class="tag">（2）</span><span>x/(x − 2) − 1 = 8/(x² − 4)（4 分）</span></div>
+    <div class="lines"></div>
+    <div class="sub"><span class="tag">（3）</span><span>若关于 x 的方程 (x − 1)/(x − 2) = m/(x − 2) 有增根，求 m 的值。（4 分）</span></div>
+    <div class="lines"></div>
+  </div>
+
+  <div class="solve">
+    <div class="stem"><span class="no">19.</span><span class="st">★★★★★</span>某校为开展“劳动实践”活动，购买甲、乙两种树苗。用 600 元购买甲种树苗的棵数与用 480 元购买乙种树苗的棵数相同，已知甲种树苗每棵比乙种树苗贵 2 元。</div>
+    <div class="sub"><span class="tag">（1）</span><span>设乙种树苗每棵 x 元，用含 x 的式子表示甲种树苗的单价，并列出方程。（4 分）</span></div>
+    <div class="lines"></div>
+    <div class="sub"><span class="tag">（2）</span><span>求甲、乙两种树苗每棵各多少元。（4 分）</span></div>
+    <div class="lines"></div>
+    <div class="sub"><span class="tag">（3）</span><span>若两种树苗共购买 50 棵，且总费用不超过 470 元，则最多可购买甲种树苗多少棵？（6 分）</span></div>
+    <div class="lines"></div>
+  </div>
+
+  <div class="solve">
+    <div class="stem"><span class="no">20.</span><span class="st">★★★★★</span>甲、乙两人加工同一种零件，甲每小时比乙多加工 5 个，甲加工 120 个所用时间与乙加工 90 个所用时间相同。</div>
+    <div class="sub"><span class="tag">（1）</span><span>设乙每小时加工 x 个零件，用含 x 的式子表示甲每小时加工的个数，并列出方程。（4 分）</span></div>
+    <div class="lines"></div>
+    <div class="sub"><span class="tag">（2）</span><span>求甲、乙两人每小时各加工多少个零件。（4 分）</span></div>
+    <div class="lines"></div>
+    <div class="sub"><span class="tag">（3）</span><span>单独加工 300 个这样的零件，甲比乙少用多少小时？（6 分）</span></div>
+    <div class="lines"></div>
+  </div>
+
+  <div class="ansbar">
+    <div class="lab">教 师 用 · 答 案 与 易 错 提 示（可 沿 虚 线 裁 下）</div>
+    <div class="cols">
+      <div>
+        <p><b>答案速查　</b>1. A　2. B　3. B　4. B　5. A　6. B　7. B　8. A</p>
+        <p><b>9.</b> ≠1；2　　<b>10.</b> x+2；2a　　<b>11.</b> (a+b)/(ab)；2/(x²-1)　　<b>12.</b> 1/4；3</p>
+        <p><b>13.</b> x/(x+1)；a+1　　<b>14.</b> 3/2；3　　<b>15.</b> s/v；ab/(a+b)　　<b>16.</b> 1/x；a+b</p>
+        <p><b>17.</b> （1） x-1　　（2） 2　　（3） 1</p>
+        <p><b>18.</b> （1） x=3　　（2） 无解　　（3） 1</p>
+        <p><b>19.</b> （1） 600/(x+2)=480/x　　（2） 乙种 = 8元；甲种 = 10元　　（3） 35</p>
+        <p><b>20.</b> （1） 120/(x+5)=90/x　　（2） 乙 = 15个；甲 = 20个　　（3） 5小时</p>
+      </div>
+      <div>
+        <p class="k"><b>易错提示</b></p>
+        <p>① 第 1、2、9 题：分式有意义看分母不为 0；分式值为 0 要同时满足“分子 = 0、分母 ≠ 0”，两者缺一不可。</p>
+        <p>② 第 3、10、13、16 题：约分、乘除先分解因式，再约去公因式；结果必须是最简分式或整式。</p>
+        <p>③ 第 6、11、13 题：异分母分式加减先通分，公分母取各分母所有因式的最高次幂；分子相减时注意括号与变号。</p>
+        <p>④ 第 4、12 题：负整数指数幂 a^−n = 1/a^n（a ≠ 0）；绝对值小于 1 的数用科学记数法写成 a×10^−n 的形式，1 ≤ |a| < 10。</p>
+        <p>⑤ 第 7、14、18 题：解分式方程必须检验；整式方程的根使最简公分母为 0 时是增根，应舍去，原方程无解。</p>
+        <p>⑥ 第 17、19、20 题：化简求值要使原式每个分母都不为 0；列分式方程解应用题要“设、列、解、验、答”，检验既要看是否是方程的解，又要看是否符合实际意义。</p>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<div class="screen-tip">按 Ctrl / ⌘ + P 打印，纸张选 A4、缩放 100%、边距“默认”，即为 2 页。</div>
+
+<a class="home-fab" href="../index.html" title="返回数学主页" aria-label="返回主页">
+  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <path d="M3.5 11.3 12 4.2l8.5 7.1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M5.8 9.8v9.5A1.2 1.2 0 0 0 7 20.5h3.4v-5.3h3.2v5.3H17a1.2 1.2 0 0 0 1.2-1.2V9.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+  <span>返回主页</span>
+</a>
+
+<a class="pdf-fab" id="pdfDownload" href="PDF/八上数学_第五单元测评卷_A4两页.pdf" download="八上数学_第五单元测评卷_A4两页.pdf" title="下载 PDF · A4 两页打印版" aria-label="PDF下载打印">
+  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <path d="M13.5 3.5H7A1.5 1.5 0 0 0 5.5 5v14A1.5 1.5 0 0 0 7 20.5h10a1.5 1.5 0 0 0 1.5-1.5V8.5z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+    <path d="M13.5 3.5v5h5" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+    <path d="M12 11v5.2M9.6 14l2.4 2.4 2.4-2.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+  <span>PDF下载打印</span>
+</a>
+
+<script src="assets/js/h5-data.js"></script>
+<script src="assets/js/h5.js"></script>
+<script>
+(function () {
+  var link = document.getElementById('pdfDownload');
+  if (!link) return;
+  link.addEventListener('click', function (ev) {
+    if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || ev.button !== 0) return;
+    ev.preventDefault();
+    var href = link.getAttribute('href');
+    var filename = href.split('/').pop();
+    // 本地双击打开（file://）时浏览器不允许脚本读取本地文件，直接在新标签页打开 PDF
+    if (window.location.protocol === 'file:') {
+      window.open(href, '_blank', 'noopener');
+      return;
+    }
+    // http(s) 环境：抓取为 Blob 后按原文件名触发下载
+    window.fetch(href, { cache: 'no-store' })
+      .then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.blob();
+      })
+      .then(function (blob) {
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        window.setTimeout(function () { URL.revokeObjectURL(url); }, 5000);
+      })
+      .catch(function () { window.open(href, '_blank', 'noopener'); });
+  });
+})();
+</script>
+</body>
+</html>

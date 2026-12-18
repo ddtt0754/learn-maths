@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-exam="grade4b-math-unit5">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>四年级下册 第五单元测评卷（A4两页）</title>
+<style>
+  @page { size: A4; margin: 14mm 15mm 12mm; }
+
+  :root{
+    --ink:#1a1d1a;
+    --sub:#5c655f;
+    --line:#c8cfc6;
+    --soft:#f5f7f3;
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+
+  body{
+    background:#e9ebe6;color:var(--ink);
+    font-family:"Times New Roman","Songti SC","SimSun",serif;
+    font-size:10.6pt;line-height:1.5;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact;
+  }
+
+  .sheet{
+    width:210mm;min-height:297mm;margin:16px auto;
+    padding:14mm 15mm 12mm;background:#fff;
+    box-shadow:0 4px 22px rgba(20,28,22,.13);position:relative;
+  }
+
+  /* ---------- 卷头 ---------- */
+  .doc-head{text-align:center;border-bottom:1.6pt solid var(--ink);padding-bottom:5px;}
+  .kicker{
+    font-family:"Heiti SC","Microsoft YaHei","SimHei",sans-serif;
+    font-size:7.8pt;letter-spacing:4px;color:#7b847d;margin-bottom:1px;
+  }
+  h1{font-family:"Heiti SC","Microsoft YaHei","SimHei",sans-serif;
+    font-size:16.5pt;font-weight:700;letter-spacing:2px;margin:0 0 3px;line-height:1.26;}
+  .doc-sub{font-size:8.8pt;color:var(--sub);letter-spacing:.5px;margin:0;}
+
+  .meta{display:flex;justify-content:space-between;gap:12px;font-size:9.2pt;color:#2b312c;
+    padding:6px 2px 5px;border-bottom:1px dashed #b5bdb4;margin-bottom:6px;}
+  .meta i{font-style:normal;display:inline-block;min-width:70px;border-bottom:1px solid #6d766f;height:13px;vertical-align:-2px;}
+  .meta-item{white-space:nowrap;}
+  .meta-item+.meta-item{margin-left:18px;}
+
+  .notice{border:1px solid #d5dbd2;background:var(--soft);padding:4px 9px;
+    font-size:8.4pt;color:#4b544d;line-height:1.55;}
+  .notice b{font-weight:700;}
+
+  /* ---------- 大题 ---------- */
+  h2.sec{font-family:"Heiti SC","Microsoft YaHei","SimHei",sans-serif;
+    font-size:10.8pt;font-weight:700;letter-spacing:.4px;
+    margin:7px 0 4px;padding-bottom:2px;border-bottom:1px solid #9aa49b;
+    display:flex;align-items:baseline;justify-content:space-between;}
+  h2.sec em{font-style:normal;font-family:"Times New Roman","SimSun",serif;font-size:8.6pt;font-weight:400;color:var(--sub);}
+
+  /* ---------- 题目 ---------- */
+  .q{font-size:10.6pt;margin:0 0 9px;break-inside:avoid;page-break-inside:avoid;}
+  .q .no{font-weight:700;margin-right:2px;}
+  .st{font-family:"Segoe UI Symbol","Microsoft YaHei",sans-serif;font-size:7.8pt;color:#7d8a81;letter-spacing:.2px;margin-left:3px;}
+  .opts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px 10px;margin:1px 0 0 18px;line-height:1.35;}
+  .opts.c2{grid-template-columns:1fr 1fr;gap:4px 16px;}
+  .opt{font-size:10.2pt;white-space:nowrap;line-height:1.3;}
+  .opt b{font-weight:400;margin-right:2px;}
+
+  .blank{display:inline-block;min-width:58px;border-bottom:1px solid #5d665f;height:12px;vertical-align:-1px;margin:0 2px;}
+  .blank.w{min-width:100px;}
+  .blank.n{min-width:38px;}
+
+  /* ---------- 解答题 ---------- */
+  .solve{margin:0 0 3px;break-inside:avoid;page-break-inside:avoid;}
+  .stem{font-size:10.6pt;margin-bottom:1px;}
+  .sub{display:flex;gap:4px;font-size:10.6pt;margin:0 0 0 16px;line-height:1.5;}
+  .sub .tag{flex:0 0 auto;}
+
+  .lines{margin:1px 0 4px 36px;height:32px;
+    background-image:repeating-linear-gradient(to bottom,#e2e6de 0 1px,#fff 1px 22px);}
+  .lines.m{height:50px;}
+  .lines.l{height:70px;}
+
+  /* ---------- 教师答案条 ---------- */
+  .ansbar{
+    margin-top:6px;border-top:1.2px dashed #a9b2aa;padding-top:5px;
+    font-size:7.5pt;line-height:1.42;color:#414a43;
+  }
+  .ansbar .lab{
+    font-family:"Heiti SC","Microsoft YaHei","SimHei",sans-serif;
+    font-size:7.2pt;color:#8a938c;letter-spacing:1px;text-align:right;margin-bottom:2px;
+  }
+  .ansbar .cols{display:grid;grid-template-columns:1.15fr 1fr;gap:0 12px;}
+  .ansbar b{font-family:"Heiti SC","Microsoft YaHei","SimHei",sans-serif;font-weight:700;}
+  .ansbar p{margin:0 0 2px;}
+  .ansbar .k{color:#7c887f;}
+
+  .screen-tip{width:210mm;margin:14px auto 0;font-family:"Heiti SC","Microsoft YaHei",sans-serif;
+    font-size:9pt;color:#68716a;text-align:center;}
+
+  /* ---------- 草稿区 ---------- */
+  .draft{
+    margin-top:8px;border:1px solid #d5dbd2;height:34mm;position:relative;
+    background-image:repeating-linear-gradient(to bottom,#eef1ea 0 1px,#fff 1px 22px);
+  }
+  .draft-title{
+    position:absolute;top:-9px;left:50%;transform:translateX(-50%);
+    background:#fff;padding:0 10px;font-size:7.8pt;color:#8a938c;letter-spacing:3px;
+    font-family:"Heiti SC","Microsoft YaHei","SimHei",sans-serif;
+  }
+
+  @media print{
+    body{background:#fff;}
+    .sheet{width:auto;min-height:0;margin:0;padding:0;box-shadow:none;}
+    .screen-tip{display:none;}
+  }
+  @media screen and (max-width:900px){
+    .sheet,.screen-tip{width:auto;margin:10px;}
+    .opts,.opts.c2{grid-template-columns:1fr;gap:0 12px;}
+    .ansbar .cols{grid-template-columns:1fr;}
+  }
+</style>
+<!-- 屏幕阅读优化：独立打开或嵌入 iframe 时更紧凑；打印样式保持原样 -->
+<style id="embed-host-style">
+  @media screen {
+    body { background: #eef3f1; }
+    .sheet {
+      box-shadow: 0 2px 6px rgba(20, 46, 34, .06), 0 22px 48px -18px rgba(20, 46, 34, .24);
+    }
+  }
+  @media screen and (max-width: 640px) {
+    .sheet { margin: 10px; padding: 11mm 6mm 10mm; }
+    .doc-head { padding-bottom: 5px; }
+    .doc-head h1 {
+      font-size: 15pt;
+      line-height: 1.36;
+      letter-spacing: .4px;
+      text-wrap: balance;
+    }
+    .doc-sub { padding: 0 2px; line-height: 1.65; word-break: keep-all; }
+    .notice, .ansbar, .sub, .stem { overflow-wrap: anywhere; }
+    .opts, .opts.c2 { grid-template-columns: 1fr; gap: 2px 0; }
+    .opt {
+      white-space: normal;
+      overflow-wrap: anywhere;
+      line-height: 1.55;
+      padding-left: 1.35em;
+      text-indent: -1.35em;
+    }
+    .opt b { display: inline-block; min-width: 1.1em; }
+    .sub { margin-left: 10px; gap: 3px; }
+    .lines { margin-left: 30px; }
+    .lines.m, .lines.l { margin-left: 12px; }
+    .ansbar .cols { grid-template-columns: 1fr; }
+  }
+  @media screen and (max-width: 440px) {
+    .doc-head h1 { font-size: 14pt; letter-spacing: .2px; }
+    .kicker { letter-spacing: 3px; }
+  }
+</style>
+<!-- 右上角 PDF 下载打印按钮 -->
+<style id="pdf-fab-style">
+  .pdf-fab,.home-fab {
+    position: fixed;
+    top: 14px;
+    right: 16px;
+    z-index: 55;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    height: 40px;
+    padding: 0 16px;
+    border: 1px solid #0a7246;
+    border-radius: 12px;
+    background: linear-gradient(180deg, #0f9a59 0%, #0b7c49 100%);
+    color: #fff;
+    font-family: "MiSans", "HarmonyOS Sans SC", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .3px;
+    line-height: 1;
+    text-decoration: none;
+    white-space: nowrap;
+    box-shadow: 0 9px 18px -9px rgba(11, 124, 73, .55), inset 0 1px 0 rgba(255, 255, 255, .18);
+    transition: transform .18s, box-shadow .18s, background .18s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .home-fab { left: 16px; right: auto; }
+  .pdf-fab svg,.home-fab svg { width: 16px; height: 16px; flex: none; }
+  .pdf-fab:hover,.home-fab:hover {
+    transform: translateY(-1px);
+    background: linear-gradient(180deg, #13a763 0%, #0d8651 100%);
+    box-shadow: 0 12px 22px -10px rgba(11, 124, 73, .6), inset 0 1px 0 rgba(255, 255, 255, .18);
+  }
+  .pdf-fab:active,.home-fab:active { transform: translateY(0); }
+  .pdf-fab:focus-visible,.home-fab:focus-visible { outline: 2px solid #0a7246; outline-offset: 2px; }
+
+  @media screen and (max-width: 640px) {
+    .pdf-fab,.home-fab {
+      top: 10px;
+      right: 10px;
+      height: 36px;
+      padding: 0 11px;
+      border-radius: 10px;
+      font-size: 12px;
+      gap: 5px;
+    }
+    .home-fab { left: 10px; right: auto; }
+    .pdf-fab svg,.home-fab svg { width: 15px; height: 15px; }
+  }
+  @media print {
+    .pdf-fab,.home-fab { display: none !important; }
+  }
+</style>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/h5.css">
+
+<style id="density-tweak">
+.doc-head h1{font-size:16pt;}
+.notice{font-size:8.1pt;line-height:1.45;padding:3px 8px;}
+.q{font-size:10.3pt;margin-bottom:8px;}
+.stem,.sub{font-size:10.3pt;}
+.opt{font-size:9.9pt;}
+.opts{gap:5px 8px;}
+h2.sec{margin:5px 0 3px;}
+.lines{height:30px;}
+.draft{height:20mm !important;}
+.ci{display:inline-block;width:15px;height:15px;border:1px solid #4b544d;border-radius:50%;vertical-align:-3px;margin:0 4px;}
+.meta input.h5-meta-input{width:56px;}
+.meta input.h5-meta-input.h5-rate-slot{width:50px;}
+.meta input.h5-meta-input.h5-time-slot{width:50px;}
+.meta input.h5-meta-input.h5-score-slot{width:52px;}
+@media screen and (max-width:640px){
+  .meta{gap:6px;}
+  .meta-item+.meta-item{margin-left:6px;}
+  .meta input.h5-meta-input{width:40px;font-size:9pt;}
+  .meta input.h5-meta-input.h5-rate-slot{width:40px;}
+  .meta input.h5-meta-input.h5-time-slot{width:40px;}
+  .meta input.h5-meta-input.h5-score-slot{width:40px;}
+}
+</style>
+
+<style id="print-fill">
+@media print{
+  section.sheet{display:flex !important;flex-direction:column !important;justify-content:space-between !important;min-height:269mm !important;}
+  section.sheet > *{margin-top:0 !important;margin-bottom:0 !important;flex:0 0 auto;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- ==================== 第 1 页：选择题 + 填空题 ==================== -->
+<section class="sheet">
+
+  <header class="doc-head">
+    <div class="kicker">M A T H E M A T I C S</div>
+    <h1><span class="h1-main">四年级下册</span> <span class="h1-tag">单元测评卷</span></h1>
+    <p class="doc-sub">四年级下册 · 第五单元 小数的加法和减法 · 满分 100 分 · 建议用时 45 分钟</p>
+  </header>
+
+  <div class="meta">
+    <div><span class="meta-item">姓名 <i></i></span></div>
+    <div><span class="meta-item">用时 <i style="min-width:44px"></i></span><span class="meta-item">正答率 <i></i></span><span class="meta-item">得分 <i style="min-width:52px"></i></span></div>
+  </div>
+
+  <div class="notice">
+    <b>说明：</b>全卷 20 题按人教版四年级下册第五单元「小数的加法和减法」经典易错考点精选改编，题号后 <span class="st">★★★</span> 为建议难度（选编者标注，非题库原始星级），★★∶★★★∶★★★★∶★★★★★ = 2∶8∶8∶2。<b>作答要求：</b>计算小数加、减法时，先把小数点对齐（也就是把相同数位对齐），再从末位算起，满十进一、退一当十；得数里的小数点要和横线上的小数点对齐，得数末尾有 0 一般要把 0 去掉；位数不同的小数相加减，可以在位数少的小数末尾添 0 再计算；整数减小数时，可以把整数看成小数部分是 0 的小数再减；能简算的要简算，解决问题要看清是求和还是求差。
+  </div>
+
+  <h2 class="sec"><span>一、选择题</span><em>每小题 3 分，共 24 分</em></h2>
+
+  <div class="q">
+    <span class="no">1.</span><span class="st">★★</span>3.5+2.4=（　　）。
+    <div class="opts">
+      <div class="opt"><b>A.</b>5.9</div>
+      <div class="opt"><b>B.</b>5.7</div>
+      <div class="opt"><b>C.</b>6.9</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="no">2.</span><span class="st">★★★</span>6.8−4.3=（　　）。
+    <div class="opts">
+      <div class="opt"><b>A.</b>2.5</div>
+      <div class="opt"><b>B.</b>2.4</div>
+      <div class="opt"><b>C.</b>3.5</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="no">3.</span><span class="st">★★★</span>0.75+0.25=（　　）。
+    <div class="opts">
+      <div class="opt"><b>A.</b>1</div>
+      <div class="opt"><b>B.</b>0.9</div>
+      <div class="opt"><b>C.</b>1.1</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="no">4.</span><span class="st">★★★</span>10−3.6=（　　）。
+    <div class="opts">
+      <div class="opt"><b>A.</b>6.4</div>
+      <div class="opt"><b>B.</b>7.4</div>
+      <div class="opt"><b>C.</b>6.6</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="no">5.</span><span class="st">★★★★</span>1.45−0.3=（　　）。
+    <div class="opts">
+      <div class="opt"><b>A.</b>1.42</div>
+      <div class="opt"><b>B.</b>1.15</div>
+      <div class="opt"><b>C.</b>1.45</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="no">6.</span><span class="st">★★★★</span>计算 5.2+4.8 时，小数点要对齐，也就是（　　）对齐。
+    <div class="opts">
+      <div class="opt"><b>A.</b>末位</div>
+      <div class="opt"><b>B.</b>相同数位</div>
+      <div class="opt"><b>C.</b>首位</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="no">7.</span><span class="st">★★★★</span>一根绳子长 4.8 米，用去 2.6 米，还剩（　　）米。
+    <div class="opts">
+      <div class="opt"><b>A.</b>2.2</div>
+      <div class="opt"><b>B.</b>1.2</div>
+      <div class="opt"><b>C.</b>2.4</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="no">8.</span><span class="st">★★★★</span>妈妈买菜付了 20 元，菜价 15.8 元，应找回（　　）。
+    <div class="opts">
+      <div class="opt"><b>A.</b>4.2</div>
+      <div class="opt"><b>B.</b>5.2</div>
+      <div class="opt"><b>C.</b>4.8</div>
+    </div>
+  </div>
+
+  <h2 class="sec"><span>二、填空题</span><em>每小题 3 分，共 24 分</em></h2>
+
+  <div class="q">
+    <span class="no">9.</span><span class="st">★★</span>3.5+2.4=<span class="blank n"></span>；5.2+4.8=<span class="blank n"></span>；0.75+0.25=<span class="blank n"></span>。
+  </div>
+
+  <div class="q">
+    <span class="no">10.</span><span class="st">★★★</span>6.8−4.3=<span class="blank n"></span>；10−3.6=<span class="blank n"></span>；8.5−6.3=<span class="blank n"></span>。
+  </div>
+
+  <div class="q">
+    <span class="no">11.</span><span class="st">★★★</span>1.45−0.3=<span class="blank n"></span>；3.5+1.2=<span class="blank n"></span>；0.8+1.25=<span class="blank n"></span>。
+  </div>
+
+  <div class="q">
+    <span class="no">12.</span><span class="st">★★★</span>3.6+2.4−1.5=<span class="blank n"></span>；8.5−(2.3+1.7)=<span class="blank n"></span>；10−3.6−2.4=<span class="blank n"></span>。
+  </div>
+
+  <div class="q">
+    <span class="no">13.</span><span class="st">★★★</span>4.8+2.5+5.2=<span class="blank n"></span>；9.6−2.8−1.2=<span class="blank n"></span>；0.6+0.4+2.5=<span class="blank n"></span>。
+  </div>
+
+  <div class="q">
+    <span class="no">14.</span><span class="st">★★★★</span>一本笔记本 3.5 元，一支钢笔 12.8 元。买一本笔记本和一支钢笔共需 <span class="blank n"></span> 元，钢笔比笔记本贵 <span class="blank n"></span> 元。
+  </div>
+
+  <div class="q">
+    <span class="no">15.</span><span class="st">★★★★</span>20−15.8=<span class="blank n"></span>；50−23.6=<span class="blank n"></span>；100−45.5=<span class="blank n"></span>。
+  </div>
+
+  <div class="q">
+    <span class="no">16.</span><span class="st">★★★★</span>小明有 10 元，买一支笔用了 3.5 元，买一本本子用了 2.8 元。还剩 <span class="blank n"></span> 元；一支笔比一本本子贵 <span class="blank n"></span> 元。
+  </div>
+
+  <div class="draft" style="height:20mm;">
+    <div class="draft-title">草 稿 区</div>
+  </div>
+
+</section>
+
+<!-- ==================== 第 2 页：解答题 + 教师答案条 ==================== -->
+<section class="sheet" style="break-before:page;page-break-before:always;">
+
+  <header class="doc-head" style="display:flex;justify-content:space-between;align-items:baseline;padding-bottom:4px;">
+    <span class="kicker" style="margin:0;letter-spacing:2px;">四 年 级 下 册 · 第 五 单 元 测 评 卷</span>
+    <span class="doc-sub" style="font-size:8.8pt;">第 2 页（共 2 页）</span>
+  </header>
+
+  <h2 class="sec" style="margin-top:7px;"><span>三、解答题</span><em>共 52 分（17 题 12 分，18 题 12 分，19 题 14 分，20 题 14 分）</em></h2>
+
+  <div class="solve">
+    <div class="stem"><span class="no">17.</span><span class="st">★★★</span>文具店里，一支钢笔 8.5 元，一本练习本 2.5 元，一块橡皮 1.2 元。</div>
+    <div class="sub"><span class="tag">（1）</span><span>买一支钢笔和一本练习本一共要多少元？（4 分）</span></div>
+    <div class="lines"></div>
+    <div class="sub"><span class="tag">（2）</span><span>一本练习本比一块橡皮贵多少元？（4 分）</span></div>
+    <div class="lines"></div>
+    <div class="sub"><span class="tag">（3）</span><span>用 10 元买一支钢笔，还剩多少元？（4 分）</span></div>
+    <div class="lines"></div>
+  </div>
+
+  <div class="solve">
+    <div class="stem"><span class="no">18.</span><span class="st">★★★★</span>一根彩带长 5 米，第一次用去 1.6 米，第二次用去 2.4 米。</div>
+    <div class="sub"><span class="tag">（1）</span><span>两次一共用去多少米？（4 分）</span></div>
+    <div class="lines"></div>
+    <div class="sub"><span class="tag">（2）</span><span>还剩多少米？（4 分）</span></div>
+    <div class="lines"></div>
+    <div class="sub"><span class="tag">（3）</span><span>第二次比第一次多用去多少米？（4 分）</span></div>
+    <div class="lines"></div>
+  </div>
+
+  <div class="solve">
+    <div class="stem"><span class="no">19.</span><span class="st">★★★★★</span>妈妈带 100 元去超市，买了一袋大米 45.8 元，一桶油 39.5 元，一盒鸡蛋 8.6 元。</div>
+    <div class="sub"><span class="tag">（1）</span><span>买一袋大米和一桶油一共要多少元？（4 分）</span></div>
+    <div class="lines"></div>
+    <div class="sub"><span class="tag">（2）</span><span>如果三样都买，100 元够吗？还剩多少元？（4 分）</span></div>
+    <div class="lines"></div>
+    <div class="sub"><span class="tag">（3）</span><span>如果只买一袋大米和一盒鸡蛋，应付多少元？（6 分）</span></div>
+    <div class="lines"></div>
+  </div>
+
+  <div class="solve">
+    <div class="stem"><span class="no">20.</span><span class="st">★★★★★</span>爸爸身高 1.78 米，小明身高 1.45 米。</div>
+    <div class="sub"><span class="tag">（1）</span><span>爸爸比小明高多少米？（4 分）</span></div>
+    <div class="lines"></div>
+    <div class="sub"><span class="tag">（2）</span><span>小明站在 0.35 米高的凳子上，这时小明的头顶比爸爸高多少米？（4 分）</span></div>
+    <div class="lines"></div>
+    <div class="sub"><span class="tag">（3）</span><span>这时小明（站在凳子上）和爸爸的身高一共是多少米？（6 分）</span></div>
+    <div class="lines"></div>
+  </div>
+
+  <div class="ansbar">
+    <div class="lab">教 师 用 · 答 案 与 易 错 提 示（可 沿 虚 线 裁 下）</div>
+    <div class="cols">
+      <div>
+        <p><b>答案速查　</b>1. A　2. A　3. A　4. A　5. B　6. B　7. A　8. A</p>
+        <p><b>9.</b> 5.9；10；1　　<b>10.</b> 2.5；6.4；2.2　　<b>11.</b> 1.15；4.7；2.05　　<b>12.</b> 4.5；4.5；4</p>
+        <p><b>13.</b> 12.5；5.6；3.5　　<b>14.</b> 16.3；9.3　　<b>15.</b> 4.2；26.4；54.5　　<b>16.</b> 3.7；0.7</p>
+        <p><b>17.</b> (1) 11 元　(2) 1.3 元　(3) 1.5 元</p>
+        <p><b>18.</b> (1) 4 米　(2) 1 米　(3) 0.8 米</p>
+        <p><b>19.</b> (1) 85.3 元　(2) 够；6.1 元　(3) 54.4 元</p>
+        <p><b>20.</b> (1) 0.33 米　(2) 0.02 米　(3) 3.58 米</p>
+      </div>
+      <div>
+        <p class="k"><b>易错提示</b></p>
+        <p>① 小数加减法的关键：小数点对齐，也就是相同数位对齐，再从末位算起。</p>
+        <p>② 第 5、11、15 题：位数不同的小数相加减，可以在位数少的小数末尾添 0 再计算，如 1.45−0.3=1.45−0.30。</p>
+        <p>③ 第 4、7、15、17 题：整数减小数，把整数看成小数部分是 0 的小数（如 10=10.00）再减。</p>
+        <p>④ 第 3、9 题：得数末尾有 0 一般要去掉，如 5.2+4.8=10.0=10。</p>
+        <p>⑤ 第 19、20 题：解决问题时先分清“求和”还是“求差”，列横式时别忘了写单位和答语。</p>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<div class="screen-tip">按 Ctrl / ⌘ + P 打印，纸张选 A4、缩放 100%、边距“默认”，即为 2 页。</div>
+
+<a class="home-fab" href="../index.html" title="返回数学主页" aria-label="返回主页">
+  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <path d="M3.5 11.3 12 4.2l8.5 7.1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M5.8 9.8v9.5A1.2 1.2 0 0 0 7 20.5h3.4v-5.3h3.2v5.3H17a1.2 1.2 0 0 0 1.2-1.2V9.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+  <span>返回主页</span>
+</a>
+
+<a class="pdf-fab" id="pdfDownload" href="PDF/四下数学_第五单元测评卷_A4两页.pdf" download="四下数学_第五单元测评卷_A4两页.pdf" title="下载 PDF · A4 两页打印版" aria-label="PDF下载打印">
+  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <path d="M13.5 3.5H7A1.5 1.5 0 0 0 5.5 5v14A1.5 1.5 0 0 0 7 20.5h10a1.5 1.5 0 0 0 1.5-1.5V8.5z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+    <path d="M13.5 3.5v5h5" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+    <path d="M12 11v5.2M9.6 14l2.4 2.4 2.4-2.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+  <span>PDF下载打印</span>
+</a>
+
+<script src="assets/js/h5-data.js"></script>
+<script src="assets/js/h5.js"></script>
+<script>
+(function () {
+  var link = document.getElementById('pdfDownload');
+  if (!link) return;
+  link.addEventListener('click', function (ev) {
+    if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || ev.button !== 0) return;
+    ev.preventDefault();
+    var href = link.getAttribute('href');
+    var filename = href.split('/').pop();
+    // 本地双击打开（file://）时浏览器不允许脚本读取本地文件，直接在新标签页打开 PDF
+    if (window.location.protocol === 'file:') {
+      window.open(href, '_blank', 'noopener');
+      return;
+    }
+    // http(s) 环境：抓取为 Blob 后按原文件名触发下载
+    window.fetch(href, { cache: 'no-store' })
+      .then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.blob();
+      })
+      .then(function (blob) {
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        window.setTimeout(function () { URL.revokeObjectURL(url); }, 5000);
+      })
+      .catch(function () { window.open(href, '_blank', 'noopener'); });
+  });
+})();
+</script>
+</body>
+</html>

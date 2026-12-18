@@ -42,12 +42,16 @@ body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;backgr
 .feedback .explain{margin-top:6px;font-size:12.5px;color:#555;line-height:1.6}
 .bt-home{display:block;width:fit-content;margin:18px auto 8px;padding:11px 26px;background:linear-gradient(135deg,#35d29a,#2f9df0);color:#fff;border:none;border-radius:999px;font-size:14px;font-weight:600;cursor:pointer;text-decoration:none;box-shadow:0 4px 14px rgba(47,157,240,.22)}
 .site-footer{text-align:center;padding:12px 0 22px;color:var(--l);font-size:.72rem;border-top:1px solid var(--border);margin-top:6px;width:100%}
+.hdr-exam{position:relative;display:inline-flex;align-items:center;gap:5px;margin-top:9px;padding:6px 16px;border-radius:999px;background:rgba(255,255,255,.96);color:#12805f;font-size:12.5px;font-weight:700;line-height:1.4;text-decoration:none;box-shadow:0 3px 10px rgba(15,60,90,.16);transition:transform .15s,box-shadow .15s}
+.hdr-exam:hover{transform:translateY(-1px);box-shadow:0 5px 14px rgba(15,60,90,.22)}
+.hdr-exam:active{transform:scale(.96)}
+@media print{.hdr-exam{display:none!important}}
 </style>
 </head><body>
 <div class="wrap">
-<header class="hdr"><h1>📊 百分数</h1><p class="sub">六年级上册 · 2 类题型共 10 题</p></header>
+<header class="hdr"><h1>⭕ 圆</h1><p class="sub">六年级上册 · 2 类题型共 10 题</p><a class="hdr-exam" href="test/6a-unit4.html">📝 单元测评卷</a></header>
 <div><a class="back-link" href="index.html">← 返回专题导航</a><a class="back-link" href="../index.html">🏠 回到首页</a></div>
-<div class="know-card"><h3>📖 知识要点与难点突破</h3><div class="rule"><b>百分数:</b>表示一个数是另一个数的百分之几,带%号。小数化百分数:小数点右移两位加%;分数化百分数先化小数。</div></div>
+<div class="know-card"><h3>📖 知识要点与难点突破</h3><div class="rule"><b>圆:</b>圆心O半径r直径d=2r。<br>周长C=πd=2πr;面积S=πr²。(π≈3.14)</div></div>
 <div id="qContainer"></div>
 <a class="bt-home" href="index.html">← 返回专题导航</a>
 <footer class="site-footer">&copy; 两英豆豆教练</footer>
@@ -57,8 +61,8 @@ body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;backgr
 (function(){
 'use strict';
 const TOPICS = [
-{id:1, name:'意义与读写', title:'题型1 · 意义与读写', items:[{qid:'1', stem:'50%读作( )。(百分之五十/五十)', ans:'百分之五十', explain:'%读作百分之'},{qid:'2', stem:'出勤率95%表示出勤人数占总人数的______%。', ans:'95', explain:'95%即95/100'},{qid:'3', stem:'0.25 = ______%。', ans:'25', explain:'0.25=25%'},{qid:'4', stem:'3/4 = ______%。', ans:'75', explain:'3/4=0.75=75%'},{qid:'5', stem:'写出:百分之十二,记作______。', ans:'12%', explain:'百分之十二=12%'}]},
-{id:2, name:'互化与应用', title:'题型2 · 互化与应用', items:[{qid:'1', stem:'把20%化成小数=______。', ans:'0.2', explain:'20%=0.2'},{qid:'2', stem:'0.6 = ______%。', ans:'60', explain:'0.6=60%'},{qid:'3', stem:'衣服降价10%,现价是原价的______%。', ans:'90', explain:'1-10%=90%'},{qid:'4', stem:'含盐率5%表示盐占盐水总质量的______%。', ans:'5', explain:'5%即占5'},{qid:'5', stem:'把1/5化成百分数=______%。', ans:'20', explain:'1/5=0.2=20%'}]}
+{id:1, name:'周长', title:'题型1 · 圆的周长', items:[{qid:'1', stem:'半径2cm的圆,直径______cm。', ans:'4', explain:'d=2r=4'},{qid:'2', stem:'直径6cm的圆,半径______cm。', ans:'3', explain:'r=6÷2=3'},{qid:'3', stem:'半径3cm的圆,周长≈______cm。(π取3.14)', ans:'18.84', explain:'2×3.14×3=18.84'},{qid:'4', stem:'直径10cm的圆,周长≈______cm。', ans:'31.4', explain:'3.14×10=31.4'},{qid:'5', stem:'圆半径扩大2倍,周长扩大______倍。', ans:'2', explain:'周长与半径成正比'}]},
+{id:2, name:'面积', title:'题型2 · 圆的面积', items:[{qid:'1', stem:'半径2cm的圆,面积≈______cm²。(π取3.14)', ans:'12.56', explain:'3.14×2²=12.56'},{qid:'2', stem:'直径4cm的圆,面积≈______cm²。', ans:'12.56', explain:'r=2,S=3.14×4=12.56'},{qid:'3', stem:'圆形花坛半径5m,面积≈______m²。', ans:'78.5', explain:'3.14×25=78.5'},{qid:'4', stem:'半圆面积=圆面积÷______。', ans:'2', explain:'半圆是圆的一半'},{qid:'5', stem:'周长相等的圆和正方形,( )面积更大。(圆/正方形)', ans:'圆', explain:'周长相等时圆面积最大'}]}
 ];
 let currentTopic = 0;
 let currentItem = 0;

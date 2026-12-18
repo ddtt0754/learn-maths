@@ -42,12 +42,16 @@ body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;backgr
 .feedback .explain{margin-top:6px;font-size:12.5px;color:#555;line-height:1.6}
 .bt-home{display:block;width:fit-content;margin:18px auto 8px;padding:11px 26px;background:linear-gradient(135deg,#35d29a,#2f9df0);color:#fff;border:none;border-radius:999px;font-size:14px;font-weight:600;cursor:pointer;text-decoration:none;box-shadow:0 4px 14px rgba(47,157,240,.22)}
 .site-footer{text-align:center;padding:12px 0 22px;color:var(--l);font-size:.72rem;border-top:1px solid var(--border);margin-top:6px;width:100%}
+.hdr-exam{position:relative;display:inline-flex;align-items:center;gap:5px;margin-top:9px;padding:6px 16px;border-radius:999px;background:rgba(255,255,255,.96);color:#12805f;font-size:12.5px;font-weight:700;line-height:1.4;text-decoration:none;box-shadow:0 3px 10px rgba(15,60,90,.16);transition:transform .15s,box-shadow .15s}
+.hdr-exam:hover{transform:translateY(-1px);box-shadow:0 5px 14px rgba(15,60,90,.22)}
+.hdr-exam:active{transform:scale(.96)}
+@media print{.hdr-exam{display:none!important}}
 </style>
 </head><body>
 <div class="wrap">
-<header class="hdr"><h1>⚖️ 有趣的平衡</h1><p class="sub">六年级下册 · 2 类题型共 10 题</p></header>
+<header class="hdr"><h1>🛢️ 圆柱与圆锥</h1><p class="sub">六年级下册 · 2 类题型共 10 题</p><a class="hdr-exam" href="test/6b-unit3.html">📝 单元测评卷</a></header>
 <div><a class="back-link" href="index.html">← 返回专题导航</a><a class="back-link" href="../index.html">🏠 回到首页</a></div>
-<div class="know-card"><h3>📖 知识要点与难点突破</h3><div class="rule"><b>杠杆平衡:</b>左边质量×左刻度数=右边质量×右刻度数(支点两边乘积相等)。</div></div>
+<div class="know-card"><h3>📖 知识要点与难点突破</h3><div class="rule"><b>圆柱:</b>侧面展开是长方形,侧面积=底面周长×高,表面积=侧面积+2底面积,体积=底面积×高。<br><b>圆锥:</b>体积=1/3×底面积×高。</div></div>
 <div id="qContainer"></div>
 <a class="bt-home" href="index.html">← 返回专题导航</a>
 <footer class="site-footer">&copy; 两英豆豆教练</footer>
@@ -57,8 +61,8 @@ body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;backgr
 (function(){
 'use strict';
 const TOPICS = [
-{id:1, name:'平衡规律', title:'题型1 · 平衡规律', items:[{qid:'1', stem:'支点中间,左2kg距支点3格,右1kg应在距支点______格才平衡。(2×3=1×?)', ans:'6', explain:'2×3=1×6'},{qid:'2', stem:'左3kg距4格,右6kg距______格平衡。(3×4=6×?)', ans:'2', explain:'12=6×2'},{qid:'3', stem:'平衡时两边\'质量×距离\'的积( )。(相等/不等)', ans:'相等', explain:'平衡积相等'},{qid:'4', stem:'左1kg在2格,右2kg在______格平衡。', ans:'1', explain:'1×2=2×1'},{qid:'5', stem:'左边质量变大,要仍平衡,右边距离应( )。(变大/变小)', ans:'变大', explain:'质量大需距离大或反之'}]},
-{id:2, name:'应用', title:'题型2 · 应用', items:[{qid:'1', stem:'左4kg距5格,右10kg距______格平衡。(4×5=10×?)', ans:'2', explain:'20=10×2'},{qid:'2', stem:'天平平衡说明两边( )相等。(质量/体积)', ans:'质量', explain:'天平比质量'},{qid:'3', stem:'跷跷板一端大人一端小孩,大人应坐得离支点( )些才平衡。(近/远)', ans:'近', explain:'质量大离支点近'},{qid:'4', stem:'左5kg在3格,右______kg在5格平衡。(5×3=?×5)', ans:'3', explain:'15=3×5'},{qid:'5', stem:'杠杆原理在生活中的例子:( )。(跷跷板/电梯)', ans:'跷跷板', explain:'跷跷板用杠杆'}]}
+{id:1, name:'圆柱', title:'题型1 · 圆柱', items:[{qid:'1', stem:'圆柱上下两个底面是( )的圆。(相等/不等)', ans:'相等', explain:'圆柱两底相等'},{qid:'2', stem:'圆柱侧面积=底面周长×______。(高/半径)', ans:'高', explain:'侧面积=周长×高'},{qid:'3', stem:'圆柱底面半径2cm,底面周长≈______cm。(π=3.14)', ans:'12.56', explain:'2×3.14×2=12.56'},{qid:'4', stem:'圆柱底面积12cm²高5cm,体积=______cm³。', ans:'60', explain:'12×5=60'},{qid:'5', stem:'圆柱有______条高。(无数/1)', ans:'无数', explain:'圆柱有无数条高'}]},
+{id:2, name:'圆锥', title:'题型2 · 圆锥', items:[{qid:'1', stem:'圆锥体积=( )×底面积×高。(填1/3)', ans:'1/3', explain:'V锥=1/3Sh'},{qid:'2', stem:'等底等高的圆锥体积是圆柱的______。(1/3/3倍)', ans:'1/3', explain:'等底等高锥是柱的1/3'},{qid:'3', stem:'圆锥底面积9cm²高3cm,体积=______cm³。', ans:'9', explain:'1/3×9×3=9'},{qid:'4', stem:'圆柱体积60,与它等底等高的圆锥体积=______。', ans:'20', explain:'60×1/3=20'},{qid:'5', stem:'圆锥有______条高。(1/无数)', ans:'1', explain:'圆锥只有1条高'}]}
 ];
 let currentTopic = 0;
 let currentItem = 0;

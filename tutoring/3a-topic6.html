@@ -42,12 +42,16 @@ body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;backgr
 .feedback .explain{margin-top:6px;font-size:12.5px;color:#555;line-height:1.6}
 .bt-home{display:block;width:fit-content;margin:18px auto 8px;padding:11px 26px;background:linear-gradient(135deg,#35d29a,#2f9df0);color:#fff;border:none;border-radius:999px;font-size:14px;font-weight:600;cursor:pointer;text-decoration:none;box-shadow:0 4px 14px rgba(47,157,240,.22)}
 .site-footer{text-align:center;padding:12px 0 22px;color:var(--l);font-size:.72rem;border-top:1px solid var(--border);margin-top:6px;width:100%}
+.hdr-exam{position:relative;display:inline-flex;align-items:center;gap:5px;margin-top:9px;padding:6px 16px;border-radius:999px;background:rgba(255,255,255,.96);color:#12805f;font-size:12.5px;font-weight:700;line-height:1.4;text-decoration:none;box-shadow:0 3px 10px rgba(15,60,90,.16);transition:transform .15s,box-shadow .15s}
+.hdr-exam:hover{transform:translateY(-1px);box-shadow:0 5px 14px rgba(15,60,90,.22)}
+.hdr-exam:active{transform:scale(.96)}
+@media print{.hdr-exam{display:none!important}}
 </style>
 </head><body>
 <div class="wrap">
-<header class="hdr"><h1>🍰 分数的初步认识</h1><p class="sub">三年级上册 · 2 类题型共 10 题</p></header>
+<header class="hdr"><h1>🔢 数字编码</h1><p class="sub">三年级上册 · 2 类题型共 10 题</p><a class="hdr-exam" href="test/3a-unit8.html">📝 单元测评卷</a></header>
 <div><a class="back-link" href="index.html">← 返回专题导航</a><a class="back-link" href="../index.html">🏠 回到首页</a></div>
-<div class="know-card"><h3>📖 知识要点与难点突破</h3><div class="rule"><b>分数:</b>把整体平均分成几份,取其中几份就是几分之几。<br>分母表示总份数,分子表示取几份。同分母加减:分母不变,分子相加减。</div></div>
+<div class="know-card"><h3>📖 知识要点与难点突破</h3><div class="rule"><b>邮政编码:</b>6位数字,前两位表示省。<br><b>身份证号:</b>18位,第7~14位是出生日期(年4月2日2)。</div></div>
 <div id="qContainer"></div>
 <a class="bt-home" href="index.html">← 返回专题导航</a>
 <footer class="site-footer">&copy; 两英豆豆教练</footer>
@@ -57,8 +61,8 @@ body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;backgr
 (function(){
 'use strict';
 const TOPICS = [
-{id:1, name:'认识分数', title:'题型1 · 认识分数', items:[{qid:'1', stem:'把月饼平均分成4份取1份是( )/4。', ans:'1', explain:'取1份是四分之一'},{qid:'2', stem:'3/5表示平均分成___份,取了___份。', ans:'5,3', explain:'分母5是5份,分子3取3份'},{qid:'3', stem:'下面哪个图表示1/2?(选:圆分相等两半/分三半取一)', ans:'一个圆分成相等两半', explain:'1/2是平均分成2份取1'},{qid:'4', stem:'写出:八分之三,记作______。', ans:'3/8', explain:'分母8,分子3'},{qid:'5', stem:'蛋糕吃了2/5,还剩( )/5。', ans:'3', explain:'1-2/5=3/5'}]},
-{id:2, name:'简单计算', title:'题型2 · 简单计算', items:[{qid:'1', stem:'1/6 + 2/6 = ______。', ans:'3/6', explain:'同分母分子相加1+2=3'},{qid:'2', stem:'4/7 - 1/7 = ______。', ans:'3/7', explain:'4-1=3,得3/7'},{qid:'3', stem:'2个1/9加5个1/9是______个1/9,即______。', ans:'7,7/9', explain:'2+5=7个,7/9'},{qid:'4', stem:'1 - 3/4 = ______。', ans:'1/4', explain:'把1看作4/4,4/4-3/4=1/4'},{qid:'5', stem:'比较:1/3 ____ 1/5 。(大于/小于)', ans:'大于', explain:'分的份数越少每份越大,1/3大于1/5'}]}
+{id:1, name:'邮政编码', title:'题型1 · 邮政编码', items:[{qid:'1', stem:'我国邮政编码有______位数字。', ans:'6', explain:'邮政编码6位'},{qid:'2', stem:'邮政编码前两位表示( )。(省/市/街道)', ans:'省', explain:'前两位是省'},{qid:'3', stem:'邮编515000是______位数。', ans:'6', explain:'515000是6位'},{qid:'4', stem:'数字编码好处是( )。(好记/便于计算机处理)', ans:'便于计算机处理', explain:'编码便于机器识别'},{qid:'5', stem:'邮编最后两位通常表示( )。(投递局/省份)', ans:'投递局', explain:'后两位是投递局'}]},
+{id:2, name:'身份证', title:'题型2 · 身份证编码', items:[{qid:'1', stem:'身份证号码一共有______位。', ans:'18', explain:'身份证18位'},{qid:'2', stem:'身份证第7~14位是20140305,出生日期是______年______月______日。', ans:'2014,3,5', explain:'2014年3月5日'},{qid:'3', stem:'身份证倒数第2位表示性别,偶数是( )性。(男/女)', ans:'女', explain:'偶数女,奇数男'},{qid:'4', stem:'小朋友2015年出生,到2024年是______岁。', ans:'9', explain:'2024-2015=9岁'},{qid:'5', stem:'三年级2班5号,按年级+班级+号可编为______。', ans:'3025', explain:'3年级02班05号→3025'}]}
 ];
 let currentTopic = 0;
 let currentItem = 0;

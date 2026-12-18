@@ -43,93 +43,21 @@ body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;backgr
 .bt-home{display:block;width:fit-content;margin:18px auto 8px;padding:11px 26px;background:linear-gradient(135deg,#35d29a,#2f9df0);color:#fff;border:none;border-radius:999px;font-size:14px;font-weight:600;cursor:pointer;text-decoration:none;box-shadow:0 4px 14px rgba(47,157,240,.22)}
 .site-footer{text-align:center;padding:12px 0 22px;color:var(--l);font-size:.72rem;border-top:1px solid var(--border);margin-top:6px;width:100%}
 </style>
-</head>
-<body>
+</head><body>
 <div class="wrap">
-<header class="hdr"><h1>📈 一次函数</h1><p class="sub">八年级下册 · 2 类题型共 10 题</p></header>
+<header class="hdr"><h1>📊 函数</h1><p class="sub">八年级下册 · 配套练习整理中</p></header>
 <div><a class="back-link" href="index.html">← 返回专题导航</a><a class="back-link" href="../index.html">🏠 回到首页</a></div>
-<div class="know-card"><h3>📖 知识要点与难点突破</h3><div class="rule"><b>函数：</b>一个 x 对应唯一 y<br><b>一次函数：</b>y=kx+b（k≠0）；k>0 递增，k<0 递减<br><b>正比例函数：</b>y=kx（b=0），过原点<br><b>图象：</b>一条直线，与 y 轴交于 (0,b)<br><b>与方程：</b>kx+b=0 的解即与 x 轴交点横坐标</div></div>
+<div class="know-card"><h3>📖 知识要点与难点突破</h3><div class="rule"><b>变量与常量：</b>在一个变化过程中，数值发生变化的量叫变量，始终不变的量叫常量<br><b>函数：</b>对于 x 的每一个确定的值，y 都有唯一确定的值与之对应<br><b>表示方法：</b>解析式法、列表法、图象法</div></div>
 <div id="qContainer"></div>
+<div class="q-card" id="pendingCard"><div class="q-head"><span class="q-badge">整理中</span><span class="q-title">本单元配套练习正在整理</span></div><div style="font-size:13px;line-height:1.75;color:#555;margin-top:6px">可先对照上方「知识要点」复习本单元内容，配套练习随后补齐。</div></div>
 <a class="bt-home" href="index.html">← 返回专题导航</a>
 <footer class="site-footer">&copy; 两英豆豆教练</footer>
 </div>
 <script>
+
 (function(){
 'use strict';
-const TOPICS = [
- {
-  "name": "概念与解析式",
-  "title": "题型1 · 概念与解析式",
-  "items": [
-   {
-    "qid": "1",
-    "stem": "一次函数 y=kx+b 中，要求 k ______ 0。",
-    "ans": "≠",
-    "explain": "k=0 退化为常数函数。"
-   },
-   {
-    "qid": "2",
-    "stem": "正比例函数 y=kx 的图象一定经过______点。",
-    "ans": "原点",
-    "explain": "b=0 时过 (0,0)。"
-   },
-   {
-    "qid": "3",
-    "stem": "若 y=2x+1，当 x=0 时 y=______。",
-    "ans": "1",
-    "explain": "与 y 轴交点 (0,1)。"
-   },
-   {
-    "qid": "4",
-    "stem": "函数 y=-3x+6 与 x 轴交点满足 -3x+6=0，解得 x=______。",
-    "ans": "2",
-    "explain": "-3x=-6 → x=2。"
-   },
-   {
-    "qid": "5",
-    "stem": "一次函数 y=4x-5 中，k=______，b=______。",
-    "ans": "4,-5",
-    "explain": "对照 y=kx+b。"
-   }
-  ]
- },
- {
-  "name": "图象与性质",
-  "title": "题型2 · 图象与性质",
-  "items": [
-   {
-    "qid": "1",
-    "stem": "一次函数 y=2x+3 中，y 随 x 增大而______（填\"增大\"或\"减小\"）。",
-    "ans": "增大",
-    "explain": "k=2>0，函数递增。"
-   },
-   {
-    "qid": "2",
-    "stem": "函数 y=-x+2 的图象经过第______、二、四象限。",
-    "ans": "一",
-    "explain": "k<0,b>0，过一、二、四象限。"
-   },
-   {
-    "qid": "3",
-    "stem": "两直线 y=3x+1 与 y=3x-2 ______（填\"平行\"或\"相交\"）。",
-    "ans": "平行",
-    "explain": "斜率相同截距不同。"
-   },
-   {
-    "qid": "4",
-    "stem": "正比例函数 y=kx（k<0）的图象经过第______、三象限。",
-    "ans": "二",
-    "explain": "k<0 时过二、四象限。"
-   },
-   {
-    "qid": "5",
-    "stem": "直线过 (0,1) 和 (1,3)，则解析式为 y=______x+1。",
-    "ans": "2",
-    "explain": "斜率 k=(3-1)/(1-0)=2。"
-   }
-  ]
- }
-];
+const TOPICS = [];
 let currentTopic = 0;
 let currentItem = 0;
 let answered = {};
@@ -184,6 +112,7 @@ window.submitOne=submitOne;
 window.switchTopic=switchTopic;
 render();
 })();
+
 </script>
 </body>
 </html>

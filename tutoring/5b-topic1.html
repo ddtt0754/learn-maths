@@ -45,10 +45,11 @@ body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;backgr
 </style>
 </head><body>
 <div class="wrap">
-<header class="hdr"><h1>🔢 因数和倍数</h1><p class="sub">五年级下册 · 2 类题型共 10 题</p></header>
+<header class="hdr"><h1>🔍 观察物体（三）</h1><p class="sub">五年级下册 · 配套练习整理中</p></header>
 <div><a class="back-link" href="index.html">← 返回专题导航</a><a class="back-link" href="../index.html">🏠 回到首页</a></div>
-<div class="know-card"><h3>📖 知识要点与难点突破</h3><div class="rule"><b>因数倍数:</b>若a÷b=c(整数),b、c是a的因数,a是b、c的倍数。<br>2的倍数个位0/2/4/6/8;3的倍数各位和是3倍数;5的倍数个位0/5。质数只有2个因数,合数有多于2个因数。</div></div>
+<div class="know-card"><h3>📖 知识要点与难点突破</h3><div class="rule"><b>三视图：</b>从前面、左面、上面观察几何体，得到三个方向的视图<br><b>还原摆法：</b>根据给出的视图想象并摆出几何体<br><b>小正方体：</b>用小正方体按视图要求搭出符合条件的形状</div></div>
 <div id="qContainer"></div>
+<div class="q-card" id="pendingCard"><div class="q-head"><span class="q-badge">整理中</span><span class="q-title">本单元配套练习正在整理</span></div><div style="font-size:13px;line-height:1.75;color:#555;margin-top:6px">可先对照上方「知识要点」复习本单元内容，配套练习随后补齐。</div></div>
 <a class="bt-home" href="index.html">← 返回专题导航</a>
 <footer class="site-footer">&copy; 两英豆豆教练</footer>
 </div>
@@ -56,10 +57,7 @@ body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;backgr
 
 (function(){
 'use strict';
-const TOPICS = [
-{id:1, name:'因数与倍数', title:'题型1 · 因数与倍数', items:[{qid:'1', stem:'12 ÷ 3 = 4,______和______是12的因数。(填3和4)', ans:'3,4', explain:'3和4是12的因数'},{qid:'2', stem:'15是______和______的倍数。(填3和5)', ans:'3,5', explain:'15是3和5的倍数'},{qid:'3', stem:'写出12的所有因数:______。(1,2,3,4,6,12)', ans:'1,2,3,4,6,12', explain:'12的因数有这6个'},{qid:'4', stem:'一个数最小因数是______,最大因数是它本身。', ans:'1', explain:'最小因数是1'},{qid:'5', stem:'一个数最小倍数是______,没有最大倍数。(它本身/0)', ans:'它本身', explain:'最小倍数是本身'}]},
-{id:2, name:'质数合数与特征', title:'题型2 · 质数合数与倍数特征', items:[{qid:'1', stem:'下面( )是质数:9 / 7。(选一个)', ans:'7', explain:'7只有1和7两个因数'},{qid:'2', stem:'最小质数是______,最小合数是______。', ans:'2,4', explain:'质数2,合数4'},{qid:'3', stem:'下面( )是2的倍数:13 / 18。(选一个)', ans:'18', explain:'18个位8是2倍数'},{qid:'4', stem:'下面( )是3的倍数:23 / 27。(选一个)', ans:'27', explain:'2+7=9是3倍数'},{qid:'5', stem:'既是2又是5的倍数,个位一定是______。', ans:'0', explain:'2和5倍数个位0'}]}
-];
+const TOPICS = [];
 let currentTopic = 0;
 let currentItem = 0;
 let answered = {};

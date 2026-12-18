@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-exam="grade2b-math-unit6">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>二年级下册 第六单元测评卷（A4两页）</title>
+<style>
+  @page { size: A4; margin: 14mm 15mm 12mm; }
+
+  :root{
+    --ink:#1a1d1a;
+    --sub:#5c655f;
+    --line:#c8cfc6;
+    --soft:#f5f7f3;
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+
+  body{
+    background:#e9ebe6;color:var(--ink);
+    font-family:"Times New Roman","Songti SC","SimSun",serif;
+    font-size:10.6pt;line-height:1.5;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact;
+  }
+
+  .sheet{
+    width:210mm;min-height:297mm;margin:16px auto;
+    padding:14mm 15mm 12mm;background:#fff;
+    box-shadow:0 4px 22px rgba(20,28,22,.13);position:relative;
+  }
+
+  /* ---------- 卷头 ---------- */
+  .doc-head{text-align:center;border-bottom:1.6pt solid var(--ink);padding-bottom:5px;}
+  .kicker{
+    font-family:"Heiti SC","Microsoft YaHei","SimHei",sans-serif;
+    font-size:7.8pt;letter-spacing:4px;color:#7b847d;margin-bottom:1px;
+  }
+  h1{font-family:"Heiti SC","Microsoft YaHei","SimHei",sans-serif;
+    font-size:16.5pt;font-weight:700;letter-spacing:2px;margin:0 0 3px;line-height:1.26;}
+  .doc-sub{font-size:8.8pt;color:var(--sub);letter-spacing:.5px;margin:0;}
+
+  .meta{display:flex;justify-content:space-between;gap:12px;font-size:9.2pt;color:#2b312c;
+    padding:6px 2px 5px;border-bottom:1px dashed #b5bdb4;margin-bottom:6px;}
+  .meta i{font-style:normal;display:inline-block;min-width:70px;border-bottom:1px solid #6d766f;height:13px;vertical-align:-2px;}
+  .meta-item{white-space:nowrap;}
+  .meta-item+.meta-item{margin-left:18px;}
+
+  .notice{border:1px solid #d5dbd2;background:var(--soft);padding:4px 9px;
+    font-size:8.4pt;color:#4b544d;line-height:1.55;}
+  .notice b{font-weight:700;}
+
+  /* ---------- 大题 ---------- */
+  h2.sec{font-family:"Heiti SC","Microsoft YaHei","SimHei",sans-serif;
+    font-size:10.8pt;font-weight:700;letter-spacing:.4px;
+    margin:7px 0 4px;padding-bottom:2px;border-bottom:1px solid #9aa49b;
+    display:flex;align-items:baseline;justify-content:space-between;}
+  h2.sec em{font-style:normal;font-family:"Times New Roman","SimSun",serif;font-size:8.6pt;font-weight:400;color:var(--sub);}
+
+  /* ---------- 题目 ---------- */
+  .q{font-size:10.6pt;margin:0 0 9px;break-inside:avoid;page-break-inside:avoid;}
+  .q .no{font-weight:700;margin-right:2px;}
+  .st{font-family:"Segoe UI Symbol","Microsoft YaHei",sans-serif;font-size:7.8pt;color:#7d8a81;letter-spacing:.2px;margin-left:3px;}
+  .opts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px 10px;margin:1px 0 0 18px;line-height:1.35;}
+  .opts.c2{grid-template-columns:1fr 1fr;gap:4px 16px;}
+  .opt{font-size:10.2pt;white-space:nowrap;line-height:1.3;}
+  .opt b{font-weight:400;margin-right:2px;}
+
+  .blank{display:inline-block;min-width:58px;border-bottom:1px solid #5d665f;height:12px;vertical-align:-1px;margin:0 2px;}
+  .blank.w{min-width:100px;}
+  .blank.n{min-width:38px;}
+
+  /* ---------- 解答题 ---------- */
+  .solve{margin:0 0 3px;break-inside:avoid;page-break-inside:avoid;}
+  .stem{font-size:10.6pt;margin-bottom:1px;}
+  .sub{display:flex;gap:4px;font-size:10.6pt;margin:0 0 0 16px;line-height:1.5;}
+  .sub .tag{flex:0 0 auto;}
+
+  .lines{margin:1px 0 4px 36px;height:32px;
+    background-image:repeating-linear-gradient(to bottom,#e2e6de 0 1px,#fff 1px 22px);}
+  .lines.m{height:50px;}
+  .lines.l{height:70px;}
+
+  /* ---------- 教师答案条 ---------- */
+  .ansbar{
+    margin-top:6px;border-top:1.2px dashed #a9b2aa;padding-top:5px;
+    font-size:7.5pt;line-height:1.42;color:#414a43;
+  }
+  .ansbar .lab{
+    font-family:"Heiti SC","Microsoft YaHei","SimHei",sans-serif;
+    font-size:7.2pt;color:#8a938c;letter-spacing:1px;text-align:right;margin-bottom:2px;
+  }
+  .ansbar .cols{display:grid;grid-template-columns:1.15fr 1fr;gap:0 12px;}
+  .ansbar b{font-family:"Heiti SC","Microsoft YaHei","SimHei",sans-serif;font-weight:700;}
+  .ansbar p{margin:0 0 2px;}
+  .ansbar .k{color:#7c887f;}
+
+  .screen-tip{width:210mm;margin:14px auto 0;font-family:"Heiti SC","Microsoft YaHei",sans-serif;
+    font-size:9pt;color:#68716a;text-align:center;}
+
+  /* ---------- 草稿区 ---------- */
+  .draft{
+    margin-top:8px;border:1px solid #d5dbd2;height:34mm;position:relative;
+    background-image:repeating-linear-gradient(to bottom,#eef1ea 0 1px,#fff 1px 22px);
+  }
+  .draft-title{
+    position:absolute;top:-9px;left:50%;transform:translateX(-50%);
+    background:#fff;padding:0 10px;font-size:7.8pt;color:#8a938c;letter-spacing:3px;
+    font-family:"Heiti SC","Microsoft YaHei","SimHei",sans-serif;
+  }
+
+  @media print{
+    body{background:#fff;}
+    .sheet{width:auto;min-height:0;margin:0;padding:0;box-shadow:none;}
+    .screen-tip{display:none;}
+  }
+  @media screen and (max-width:900px){
+    .sheet,.screen-tip{width:auto;margin:10px;}
+    .opts,.opts.c2{grid-template-columns:1fr;gap:0 12px;}
+    .ansbar .cols{grid-template-columns:1fr;}
+  }
+</style>
+<!-- 屏幕阅读优化：独立打开或嵌入 iframe 时更紧凑；打印样式保持原样 -->
+<style id="embed-host-style">
+  @media screen {
+    body { background: #eef3f1; }
+    .sheet {
+      box-shadow: 0 2px 6px rgba(20, 46, 34, .06), 0 22px 48px -18px rgba(20, 46, 34, .24);
+    }
+  }
+  @media screen and (max-width: 640px) {
+    .sheet { margin: 10px; padding: 11mm 6mm 10mm; }
+    .doc-head { padding-bottom: 5px; }
+    .doc-head h1 {
+      font-size: 15pt;
+      line-height: 1.36;
+      letter-spacing: .4px;
+      text-wrap: balance;
+    }
+    .doc-sub { padding: 0 2px; line-height: 1.65; word-break: keep-all; }
+    .notice, .ansbar, .sub, .stem { overflow-wrap: anywhere; }
+    .opts, .opts.c2 { grid-template-columns: 1fr; gap: 2px 0; }
+    .opt {
+      white-space: normal;
+      overflow-wrap: anywhere;
+      line-height: 1.55;
+      padding-left: 1.35em;
+      text-indent: -1.35em;
+    }
+    .opt b { display: inline-block; min-width: 1.1em; }
+    .sub { margin-left: 10px; gap: 3px; }
+    .lines { margin-left: 30px; }
+    .lines.m, .lines.l { margin-left: 12px; }
+    .ansbar .cols { grid-template-columns: 1fr; }
+  }
+  @media screen and (max-width: 440px) {
+    .doc-head h1 { font-size: 14pt; letter-spacing: .2px; }
+    .kicker { letter-spacing: 3px; }
+  }
+</style>
+<!-- 右上角 PDF 下载打印按钮 -->
+<style id="pdf-fab-style">
+  .pdf-fab,.home-fab {
+    position: fixed;
+    top: 14px;
+    right: 16px;
+    z-index: 55;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    height: 40px;
+    padding: 0 16px;
+    border: 1px solid #0a7246;
+    border-radius: 12px;
+    background: linear-gradient(180deg, #0f9a59 0%, #0b7c49 100%);
+    color: #fff;
+    font-family: "MiSans", "HarmonyOS Sans SC", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .3px;
+    line-height: 1;
+    text-decoration: none;
+    white-space: nowrap;
+    box-shadow: 0 9px 18px -9px rgba(11, 124, 73, .55), inset 0 1px 0 rgba(255, 255, 255, .18);
+    transition: transform .18s, box-shadow .18s, background .18s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .home-fab { left: 16px; right: auto; }
+  .pdf-fab svg,.home-fab svg { width: 16px; height: 16px; flex: none; }
+  .pdf-fab:hover,.home-fab:hover {
+    transform: translateY(-1px);
+    background: linear-gradient(180deg, #13a763 0%, #0d8651 100%);
+    box-shadow: 0 12px 22px -10px rgba(11, 124, 73, .6), inset 0 1px 0 rgba(255, 255, 255, .18);
+  }
+  .pdf-fab:active,.home-fab:active { transform: translateY(0); }
+  .pdf-fab:focus-visible,.home-fab:focus-visible { outline: 2px solid #0a7246; outline-offset: 2px; }
+
+  @media screen and (max-width: 640px) {
+    .pdf-fab,.home-fab {
+      top: 10px;
+      right: 10px;
+      height: 36px;
+      padding: 0 11px;
+      border-radius: 10px;
+      font-size: 12px;
+      gap: 5px;
+    }
+    .home-fab { left: 10px; right: auto; }
+    .pdf-fab svg,.home-fab svg { width: 15px; height: 15px; }
+  }
+  @media print {
+    .pdf-fab,.home-fab { display: none !important; }
+  }
+</style>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/h5.css">
+
+<style id="density-tweak">
+.doc-head h1{font-size:16pt;}
+.notice{font-size:8.1pt;line-height:1.45;padding:3px 8px;}
+.q{font-size:10.3pt;margin-bottom:8px;}
+.stem,.sub{font-size:10.3pt;}
+.opt{font-size:9.9pt;}
+.opts{gap:5px 8px;}
+h2.sec{margin:5px 0 3px;}
+.lines{height:30px;}
+.draft{height:20mm !important;}
+.ci{display:inline-block;width:15px;height:15px;border:1px solid #4b544d;border-radius:50%;vertical-align:-3px;margin:0 4px;}
+.meta input.h5-meta-input{width:56px;}
+.meta input.h5-meta-input.h5-rate-slot{width:50px;}
+.meta input.h5-meta-input.h5-time-slot{width:50px;}
+.meta input.h5-meta-input.h5-score-slot{width:52px;}
+@media screen and (max-width:640px){
+  .meta{gap:6px;}
+  .meta-item+.meta-item{margin-left:6px;}
+  .meta input.h5-meta-input{width:40px;font-size:9pt;}
+  .meta input.h5-meta-input.h5-rate-slot{width:40px;}
+  .meta input.h5-meta-input.h5-time-slot{width:40px;}
+  .meta input.h5-meta-input.h5-score-slot{width:40px;}
+}
+</style>
+
+<style id="print-fill">
+@media print{
+  section.sheet{display:flex !important;flex-direction:column !important;justify-content:space-between !important;min-height:269mm !important;}
+  section.sheet > *{margin-top:0 !important;margin-bottom:0 !important;flex:0 0 auto;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- ==================== 第 1 页：选择题 + 填空题 ==================== -->
+<section class="sheet">
+
+  <header class="doc-head">
+    <div class="kicker">M A T H E M A T I C S</div>
+    <h1><span class="h1-main">二年级下册</span> <span class="h1-tag">单元测评卷</span></h1>
+    <p class="doc-sub">二年级下册 · 第六单元 数学连环画 · 满分 100 分 · 建议用时 45 分钟</p>
+  </header>
+
+  <div class="meta">
+    <div><span class="meta-item">姓名 <i></i></span></div>
+    <div><span class="meta-item">用时 <i style="min-width:44px"></i></span><span class="meta-item">正答率 <i></i></span><span class="meta-item">得分 <i style="min-width:52px"></i></span></div>
+  </div>
+
+  <div class="notice">
+    <b>说明：</b>全卷 20 题按人教版二年级下册第六单元「数学连环画」经典易错考点精选改编，题号后 <span class="st">★★★</span> 为建议难度（选编者标注，非题库原始星级），★★∶★★★∶★★★★∶★★★★★ = 2∶8∶8∶2。<b>作答要求：</b>先看图收集数学信息，再提出数学问题并列式解答；两步计算要看清先算什么、再算什么，解决问题要写清算式、单位和答语。
+  </div>
+
+  <h2 class="sec"><span>一、选择题</span><em>每小题 3 分，共 24 分</em></h2>
+
+  <div class="q">
+    <span class="no">1.</span><span class="st">★★</span>连环画中，有 3 盘苹果，每盘 5 个，一共有（　　）个。
+    <div class="opts">
+      <div class="opt"><b>A.</b>8</div>
+      <div class="opt"><b>B.</b>15</div>
+      <div class="opt"><b>C.</b>12</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="no">2.</span><span class="st">★★★</span>树上有 12 只鸟，飞走 5 只，还剩（　　）只。
+    <div class="opts">
+      <div class="opt"><b>A.</b>7</div>
+      <div class="opt"><b>B.</b>17</div>
+      <div class="opt"><b>C.</b>8</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="no">3.</span><span class="st">★★★</span>每组有 6 人，4 组一共有（　　）人。
+    <div class="opts">
+      <div class="opt"><b>A.</b>10</div>
+      <div class="opt"><b>B.</b>24</div>
+      <div class="opt"><b>C.</b>20</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="no">4.</span><span class="st">★★★</span>小红收集了 14 张画片，比小明多 4 张，小明有（　　）张。
+    <div class="opts">
+      <div class="opt"><b>A.</b>18</div>
+      <div class="opt"><b>B.</b>10</div>
+      <div class="opt"><b>C.</b>14</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="no">5.</span><span class="st">★★★★</span>车上原来有 25 人，到站下去 8 人，又上来 5 人，现在车上有（　　）人。
+    <div class="opts">
+      <div class="opt"><b>A.</b>22</div>
+      <div class="opt"><b>B.</b>28</div>
+      <div class="opt"><b>C.</b>12</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="no">6.</span><span class="st">★★★★</span>有 18 块饼干，平均分给 3 个小朋友，每人分（　　）块。
+    <div class="opts">
+      <div class="opt"><b>A.</b>6</div>
+      <div class="opt"><b>B.</b>15</div>
+      <div class="opt"><b>C.</b>5</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="no">7.</span><span class="st">★★★★</span>连环画中，一支笔 3 元，一个文具盒 15 元，买这两样一共要（　　）元。
+    <div class="opts">
+      <div class="opt"><b>A.</b>12</div>
+      <div class="opt"><b>B.</b>18</div>
+      <div class="opt"><b>C.</b>45</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="no">8.</span><span class="st">★★★★</span>每盘放 4 个苹果，放了 3 盘还多 2 个，一共有（　　）个苹果。
+    <div class="opts">
+      <div class="opt"><b>A.</b>12</div>
+      <div class="opt"><b>B.</b>14</div>
+      <div class="opt"><b>C.</b>10</div>
+    </div>
+  </div>
+
+  <h2 class="sec"><span>二、填空题</span><em>每小题 3 分，共 24 分</em></h2>
+
+  <div class="q">
+    <span class="no">9.</span><span class="st">★★</span>连环画里画了 5 组小鸟，每组 6 只，一共有 <span class="blank n"></span> 只；如果每 3 只住一个鸟窝，需要 <span class="blank n"></span> 个鸟窝。
+  </div>
+
+  <div class="q">
+    <span class="no">10.</span><span class="st">★★★</span>小明有 8 元，买一支笔花 3 元，还剩 <span class="blank n"></span> 元；妈妈又给他 5 元，现在有 <span class="blank n"></span> 元。
+  </div>
+
+  <div class="q">
+    <span class="no">11.</span><span class="st">★★★</span>妈妈买了 2 袋糖，每袋 9 颗，一共 <span class="blank n"></span> 颗；平均分给 6 个小朋友，每人分 <span class="blank n"></span> 颗。
+  </div>
+
+  <div class="q">
+    <span class="no">12.</span><span class="st">★★★</span>一本书第一天看了 10 页，第二天看了 12 页，两天一共看了 <span class="blank n"></span> 页；第三天要从第 <span class="blank n"></span> 页开始看。
+  </div>
+
+  <div class="q">
+    <span class="no">13.</span><span class="st">★★★</span>连环画有 36 本，故事书有 28 本，连环画比故事书多 <span class="blank n"></span> 本；两种书一共有 <span class="blank n"></span> 本。
+  </div>
+
+  <div class="q">
+    <span class="no">14.</span><span class="st">★★★★</span>有 24 个苹果，平均分给 4 个小朋友，每人 <span class="blank n"></span> 个；如果每人分 6 个，可以分给 <span class="blank n"></span> 个小朋友。
+  </div>
+
+  <div class="q">
+    <span class="no">15.</span><span class="st">★★★★</span>每盒装 6 个月饼，装满 4 盒后还剩 3 个，一共有 <span class="blank n"></span> 个月饼；如果每盒装 8 个，这些月饼能装满 <span class="blank n"></span> 盒，还剩 <span class="blank n"></span> 个。
+  </div>
+
+  <div class="q">
+    <span class="no">16.</span><span class="st">★★★★</span>连环画中，20 人划船，每只小船坐 4 人，需要 <span class="blank n"></span> 只小船；如果每只大船坐 5 人，需要 <span class="blank n"></span> 只大船。
+  </div>
+
+  <div class="draft" style="height:20mm;">
+    <div class="draft-title">草 稿 区</div>
+  </div>
+
+</section>
+
+<!-- ==================== 第 2 页：解答题 + 教师答案条 ==================== -->
+<section class="sheet" style="break-before:page;page-break-before:always;">
+
+  <header class="doc-head" style="display:flex;justify-content:space-between;align-items:baseline;padding-bottom:4px;">
+    <span class="kicker" style="margin:0;letter-spacing:2px;">二 年 级 下 册 · 第 六 单 元 测 评 卷</span>
+    <span class="doc-sub" style="font-size:8.8pt;">第 2 页（共 2 页）</span>
+  </header>
+
+  <h2 class="sec" style="margin-top:7px;"><span>三、解答题</span><em>共 52 分（17 题 12 分，18 题 12 分，19 题 14 分，20 题 14 分）</em></h2>
+
+  <div class="solve">
+    <div class="stem"><span class="no">17.</span><span class="st">★★★</span>连环画《小熊分苹果》：有 26 个苹果，小熊每盘放 6 个。</div>
+    <div class="sub"><span class="tag">（1）</span><span>可以放满几盘，还剩几个？（4 分）</span></div>
+    <div class="lines"></div>
+    <div class="sub"><span class="tag">（2）</span><span>如果把这些苹果平均分给 4 只小熊，每只小熊分几个，还剩几个？（4 分）</span></div>
+    <div class="lines"></div>
+    <div class="sub"><span class="tag">（3）</span><span>至少去掉几个苹果，就能正好每盘放 6 个？（4 分）</span></div>
+    <div class="lines"></div>
+  </div>
+
+  <div class="solve">
+    <div class="stem"><span class="no">18.</span><span class="st">★★★★</span>连环画《快乐的一天》：小丽上午做了 28 道口算题，下午比上午多做 9 道。</div>
+    <div class="sub"><span class="tag">（1）</span><span>小丽下午做了多少道口算题？（4 分）</span></div>
+    <div class="lines"></div>
+    <div class="sub"><span class="tag">（2）</span><span>小丽一天一共做了多少道口算题？（4 分）</span></div>
+    <div class="lines"></div>
+    <div class="sub"><span class="tag">（3）</span><span>如果每分钟做 5 道，做完这 65 道至少需要多少分钟？（4 分）</span></div>
+    <div class="lines"></div>
+  </div>
+
+  <div class="solve">
+    <div class="stem"><span class="no">19.</span><span class="st">★★★★★</span>连环画《春游》：二（3）班有 45 名同学去春游，每辆大车坐 8 人，每辆小车坐 5 人。</div>
+    <div class="sub"><span class="tag">（1）</span><span>如果全坐大车，至少需要几辆？（4 分）</span></div>
+    <div class="lines"></div>
+    <div class="sub"><span class="tag">（2）</span><span>如果全坐小车，至少需要几辆？（4 分）</span></div>
+    <div class="lines"></div>
+    <div class="sub"><span class="tag">（3）</span><span>如果先坐满 3 辆大车，剩下的同学坐小车，需要几辆小车？（6 分）</span></div>
+    <div class="lines"></div>
+  </div>
+
+  <div class="solve">
+    <div class="stem"><span class="no">20.</span><span class="st">★★★★★</span>连环画《买文具》：一支钢笔 9 元，一本笔记本 6 元，一个文件夹 4 元。小明带了 50 元，买了 1 支钢笔和 2 本笔记本。</div>
+    <div class="sub"><span class="tag">（1）</span><span>买 1 支钢笔和 2 本笔记本一共要多少元？（4 分）</span></div>
+    <div class="lines"></div>
+    <div class="sub"><span class="tag">（2）</span><span>小明还剩多少元？（4 分）</span></div>
+    <div class="lines"></div>
+    <div class="sub"><span class="tag">（3）</span><span>用剩下的钱最多可以买几个文件夹，还剩多少元？（6 分）</span></div>
+    <div class="lines"></div>
+  </div>
+
+  <div class="ansbar">
+    <div class="lab">教 师 用 · 答 案 与 易 错 提 示（可 沿 虚 线 裁 下）</div>
+    <div class="cols">
+      <div>
+        <p><b>答案速查　</b>1. B　2. A　3. B　4. B　5. A　6. A　7. B　8. B</p>
+        <p><b>9.</b> 30；10　　<b>10.</b> 5；10　　<b>11.</b> 18；3　　<b>12.</b> 22；23</p>
+        <p><b>13.</b> 8；64　　<b>14.</b> 6；4　　<b>15.</b> 27；3；3　　<b>16.</b> 5；4</p>
+        <p><b>17.</b> (1) 4 盘；2 个　(2) 6 个；2 个　(3) 2 个</p>
+        <p><b>18.</b> (1) 37 道　(2) 65 道　(3) 13 分</p>
+        <p><b>19.</b> (1) 6 辆　(2) 9 辆　(3) 5 辆</p>
+        <p><b>20.</b> (1) 21 元　(2) 29 元　(3) 7 个；1 元</p>
+      </div>
+      <div>
+        <p class="k"><b>易错提示</b></p>
+        <p>① 看图编题先找“已知什么、要求什么”，再决定用加法、减法、乘法还是除法。</p>
+        <p>② 第 4、18 题：看清“比……多”的是谁，求较小的数要用减法，别见“多”就加。</p>
+        <p>③ 第 12 题：第三天开始看的页数=前两天看的页数+1，这是常见易错点。</p>
+        <p>④ 第 15 题：先算“几盒+剩下”的总数，再重新按每盒 8 个去分，余数才是还剩的个数。</p>
+        <p>⑤ 第 17、19、20 题：先看问题问的是“最多/至少”还是“还剩”，有余数时“至少”用进一法，“最多”取商。</p>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<div class="screen-tip">按 Ctrl / ⌘ + P 打印，纸张选 A4、缩放 100%、边距“默认”，即为 2 页。</div>
+
+<a class="home-fab" href="../index.html" title="返回数学主页" aria-label="返回主页">
+  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <path d="M3.5 11.3 12 4.2l8.5 7.1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M5.8 9.8v9.5A1.2 1.2 0 0 0 7 20.5h3.4v-5.3h3.2v5.3H17a1.2 1.2 0 0 0 1.2-1.2V9.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+  <span>返回主页</span>
+</a>
+
+<a class="pdf-fab" id="pdfDownload" href="PDF/二下数学_第六单元测评卷_A4两页.pdf" download="二下数学_第六单元测评卷_A4两页.pdf" title="下载 PDF · A4 两页打印版" aria-label="PDF下载打印">
+  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <path d="M13.5 3.5H7A1.5 1.5 0 0 0 5.5 5v14A1.5 1.5 0 0 0 7 20.5h10a1.5 1.5 0 0 0 1.5-1.5V8.5z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+    <path d="M13.5 3.5v5h5" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+    <path d="M12 11v5.2M9.6 14l2.4 2.4 2.4-2.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+  <span>PDF下载打印</span>
+</a>
+
+<script src="assets/js/h5-data.js"></script>
+<script src="assets/js/h5.js"></script>
+<script>
+(function () {
+  var link = document.getElementById('pdfDownload');
+  if (!link) return;
+  link.addEventListener('click', function (ev) {
+    if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || ev.button !== 0) return;
+    ev.preventDefault();
+    var href = link.getAttribute('href');
+    var filename = href.split('/').pop();
+    // 本地双击打开（file://）时浏览器不允许脚本读取本地文件，直接在新标签页打开 PDF
+    if (window.location.protocol === 'file:') {
+      window.open(href, '_blank', 'noopener');
+      return;
+    }
+    // http(s) 环境：抓取为 Blob 后按原文件名触发下载
+    window.fetch(href, { cache: 'no-store' })
+      .then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.blob();
+      })
+      .then(function (blob) {
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        window.setTimeout(function () { URL.revokeObjectURL(url); }, 5000);
+      })
+      .catch(function () { window.open(href, '_blank', 'noopener'); });
+  });
+})();
+</script>
+</body>
+</html>

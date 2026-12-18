@@ -43,93 +43,21 @@ body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;backgr
 .bt-home{display:block;width:fit-content;margin:18px auto 8px;padding:11px 26px;background:linear-gradient(135deg,#35d29a,#2f9df0);color:#fff;border:none;border-radius:999px;font-size:14px;font-weight:600;cursor:pointer;text-decoration:none;box-shadow:0 4px 14px rgba(47,157,240,.22)}
 .site-footer{text-align:center;padding:12px 0 22px;color:var(--l);font-size:.72rem;border-top:1px solid var(--border);margin-top:6px;width:100%}
 </style>
-</head>
-<body>
+</head><body>
 <div class="wrap">
-<header class="hdr"><h1>⭕ 圆</h1><p class="sub">九年级上册 · 2 类题型共 10 题</p></header>
+<header class="hdr"><h1>🚄 高铁列车运行中的数量关系</h1><p class="sub">九年级上册 · 配套练习整理中</p></header>
 <div><a class="back-link" href="index.html">← 返回专题导航</a><a class="back-link" href="../index.html">🏠 回到首页</a></div>
-<div class="know-card"><h3>📖 知识要点与难点突破</h3><div class="rule"><b>垂径定理：</b>垂直于弦的直径平分弦及弦所对弧<br><b>圆周角定理：</b>同弧所对圆周角是圆心角的一半<br><b>切线：</b>与圆只有一个公共点；切线垂直于过切点的半径<br><b>弧长：</b>l=nπr/180；扇形面积 S=nπr²/360<br><b>圆心角：</b>相等弧对等圆心角</div></div>
+<div class="know-card"><h3>📖 知识要点与难点突破</h3><div class="rule"><b>探究任务：</b>从高铁列车运行中提取路程、时间、速度等数量关系<br><b>方法：</b>从表格、图象中获取数据，建立函数（方程）模型<br><b>应用：</b>用数学模型解释和解决列车运行中的实际问题</div></div>
 <div id="qContainer"></div>
+<div class="q-card" id="pendingCard"><div class="q-head"><span class="q-badge">整理中</span><span class="q-title">本单元配套练习正在整理</span></div><div style="font-size:13px;line-height:1.75;color:#555;margin-top:6px">可先对照上方「知识要点」复习本单元内容，配套练习随后补齐。</div></div>
 <a class="bt-home" href="index.html">← 返回专题导航</a>
 <footer class="site-footer">&copy; 两英豆豆教练</footer>
 </div>
 <script>
+
 (function(){
 'use strict';
-const TOPICS = [
- {
-  "name": "圆的基本性质",
-  "title": "题型1 · 圆的基本性质",
-  "items": [
-   {
-    "qid": "1",
-    "stem": "同圆中，相等的弦所对的圆心角______（填\"相等\"或\"不等\"）。",
-    "ans": "相等",
-    "explain": "等弦对等圆心角。"
-   },
-   {
-    "qid": "2",
-    "stem": "圆周角定理：同弧所对圆周角等于圆心角的______。",
-    "ans": "一半",
-    "explain": "圆周角是圆心角的一半。"
-   },
-   {
-    "qid": "3",
-    "stem": "半圆（或直径）所对的圆周角是______°。",
-    "ans": "90",
-    "explain": "直径所对圆周角是直角。"
-   },
-   {
-    "qid": "4",
-    "stem": "垂直于弦的直径______这条弦。",
-    "ans": "平分",
-    "explain": "垂径定理。"
-   },
-   {
-    "qid": "5",
-    "stem": "圆的半径为 3，则其周长为______（用 π 表示）。",
-    "ans": "6π",
-    "explain": "C=2πr=6π。"
-   }
-  ]
- },
- {
-  "name": "切线与扇形",
-  "title": "题型2 · 切线与扇形",
-  "items": [
-   {
-    "qid": "1",
-    "stem": "圆的切线垂直于过______的半径。",
-    "ans": "切点",
-    "explain": "切线性质。"
-   },
-   {
-    "qid": "2",
-    "stem": "半径为 2 的圆，圆心角 90° 的扇形弧长为______（用 π 表示）。",
-    "ans": "π",
-    "explain": "l=nπr/180=90π×2/180=π。"
-   },
-   {
-    "qid": "3",
-    "stem": "半径为 2 的圆，圆心角 90° 的扇形面积为______（用 π 表示）。",
-    "ans": "π",
-    "explain": "S=nπr²/360=90π×4/360=π。"
-   },
-   {
-    "qid": "4",
-    "stem": "切线与圆有______个公共点。",
-    "ans": "1",
-    "explain": "切线定义。"
-   },
-   {
-    "qid": "5",
-    "stem": "若 PA、PB 是圆的两条切线，则 PA ______ PB（填 =、>、<）。",
-    "ans": "=",
-    "explain": "从圆外一点引两条切线长度相等。"
-   }
-  ]
- }
-];
+const TOPICS = [];
 let currentTopic = 0;
 let currentItem = 0;
 let answered = {};
@@ -184,6 +112,7 @@ window.submitOne=submitOne;
 window.switchTopic=switchTopic;
 render();
 })();
+
 </script>
 </body>
 </html>

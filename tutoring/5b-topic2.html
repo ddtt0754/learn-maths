@@ -42,12 +42,16 @@ body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;backgr
 .feedback .explain{margin-top:6px;font-size:12.5px;color:#555;line-height:1.6}
 .bt-home{display:block;width:fit-content;margin:18px auto 8px;padding:11px 26px;background:linear-gradient(135deg,#35d29a,#2f9df0);color:#fff;border:none;border-radius:999px;font-size:14px;font-weight:600;cursor:pointer;text-decoration:none;box-shadow:0 4px 14px rgba(47,157,240,.22)}
 .site-footer{text-align:center;padding:12px 0 22px;color:var(--l);font-size:.72rem;border-top:1px solid var(--border);margin-top:6px;width:100%}
+.hdr-exam{position:relative;display:inline-flex;align-items:center;gap:5px;margin-top:9px;padding:6px 16px;border-radius:999px;background:rgba(255,255,255,.96);color:#12805f;font-size:12.5px;font-weight:700;line-height:1.4;text-decoration:none;box-shadow:0 3px 10px rgba(15,60,90,.16);transition:transform .15s,box-shadow .15s}
+.hdr-exam:hover{transform:translateY(-1px);box-shadow:0 5px 14px rgba(15,60,90,.22)}
+.hdr-exam:active{transform:scale(.96)}
+@media print{.hdr-exam{display:none!important}}
 </style>
 </head><body>
 <div class="wrap">
-<header class="hdr"><h1>🍰 分数的认识</h1><p class="sub">五年级下册 · 2 类题型共 10 题</p></header>
+<header class="hdr"><h1>🔢 因数与倍数</h1><p class="sub">五年级下册 · 2 类题型共 10 题</p><a class="hdr-exam" href="test/5b-unit1.html">📝 单元测评卷</a></header>
 <div><a class="back-link" href="index.html">← 返回专题导航</a><a class="back-link" href="../index.html">🏠 回到首页</a></div>
-<div class="know-card"><h3>📖 知识要点与难点突破</h3><div class="rule"><b>分数:</b>单位'1'可表示一物体或一些物体;分数单位=1/分母。真分数<1,假分数≥1。约分:分子分母同除公因数;通分:化同分母。</div></div>
+<div class="know-card"><h3>📖 知识要点与难点突破</h3><div class="rule"><b>因数倍数:</b>若a÷b=c(整数),b、c是a的因数,a是b、c的倍数。<br>2的倍数个位0/2/4/6/8;3的倍数各位和是3倍数;5的倍数个位0/5。质数只有2个因数,合数有多于2个因数。</div></div>
 <div id="qContainer"></div>
 <a class="bt-home" href="index.html">← 返回专题导航</a>
 <footer class="site-footer">&copy; 两英豆豆教练</footer>
@@ -57,8 +61,8 @@ body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;backgr
 (function(){
 'use strict';
 const TOPICS = [
-{id:1, name:'意义与分数单位', title:'题型1 · 意义与分数单位', items:[{qid:'1', stem:'3/7的分数单位是______,有______个这样的单位。', ans:'1/7,3', explain:'单位1/7,3个'},{qid:'2', stem:'把8个苹果平均分成4份,每份是这些苹果的( )/( )。(写1/4)', ans:'1/4', explain:'分成4份取1份'},{qid:'3', stem:'5/5是( )分数(真/假),等于______。', ans:'假,1', explain:'5/5=1是假分数'},{qid:'4', stem:'4/3是( )分数(真/假)。', ans:'假', explain:'4/3大于1是假分数'},{qid:'5', stem:'分数单位1/9的最大真分数:______。', ans:'8/9', explain:'真分数小于1,最大8/9'}]},
-{id:2, name:'约分与通分', title:'题型2 · 约分与通分', items:[{qid:'1', stem:'把4/8约成最简分数是______。', ans:'1/2', explain:'4/8=1/2'},{qid:'2', stem:'比较2/3和3/4,通分后分母用______。(12/8)', ans:'12', explain:'3和4公倍12'},{qid:'3', stem:'2/5和3/10通分:2/5=______/10。', ans:'4', explain:'2/5=4/10'},{qid:'4', stem:'下面分数中最接近1的是( )。(7/8 / 3/8)', ans:'7/8', explain:'7/8接近1'},{qid:'5', stem:'假分数9/4化成带分数是______。(2又1/4)', ans:'2又1/4', explain:'9÷4=2余1→2又1/4'}]}
+{id:1, name:'因数与倍数', title:'题型1 · 因数与倍数', items:[{qid:'1', stem:'12 ÷ 3 = 4,______和______是12的因数。(填3和4)', ans:'3,4', explain:'3和4是12的因数'},{qid:'2', stem:'15是______和______的倍数。(填3和5)', ans:'3,5', explain:'15是3和5的倍数'},{qid:'3', stem:'写出12的所有因数:______。(1,2,3,4,6,12)', ans:'1,2,3,4,6,12', explain:'12的因数有这6个'},{qid:'4', stem:'一个数最小因数是______,最大因数是它本身。', ans:'1', explain:'最小因数是1'},{qid:'5', stem:'一个数最小倍数是______,没有最大倍数。(它本身/0)', ans:'它本身', explain:'最小倍数是本身'}]},
+{id:2, name:'质数合数与特征', title:'题型2 · 质数合数与倍数特征', items:[{qid:'1', stem:'下面( )是质数:9 / 7。(选一个)', ans:'7', explain:'7只有1和7两个因数'},{qid:'2', stem:'最小质数是______,最小合数是______。', ans:'2,4', explain:'质数2,合数4'},{qid:'3', stem:'下面( )是2的倍数:13 / 18。(选一个)', ans:'18', explain:'18个位8是2倍数'},{qid:'4', stem:'下面( )是3的倍数:23 / 27。(选一个)', ans:'27', explain:'2+7=9是3倍数'},{qid:'5', stem:'既是2又是5的倍数,个位一定是______。', ans:'0', explain:'2和5倍数个位0'}]}
 ];
 let currentTopic = 0;
 let currentItem = 0;

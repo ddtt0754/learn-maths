@@ -43,93 +43,21 @@ body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;backgr
 .bt-home{display:block;width:fit-content;margin:18px auto 8px;padding:11px 26px;background:linear-gradient(135deg,#35d29a,#2f9df0);color:#fff;border:none;border-radius:999px;font-size:14px;font-weight:600;cursor:pointer;text-decoration:none;box-shadow:0 4px 14px rgba(47,157,240,.22)}
 .site-footer{text-align:center;padding:12px 0 22px;color:var(--l);font-size:.72rem;border-top:1px solid var(--border);margin-top:6px;width:100%}
 </style>
-</head>
-<body>
+</head><body>
 <div class="wrap">
-<header class="hdr"><h1>🟻 分式</h1><p class="sub">八年级上册 · 2 类题型共 10 题</p></header>
+<header class="hdr"><h1>🛤️ 最短路径问题</h1><p class="sub">八年级上册 · 配套练习整理中</p></header>
 <div><a class="back-link" href="index.html">← 返回专题导航</a><a class="back-link" href="../index.html">🏠 回到首页</a></div>
-<div class="know-card"><h3>📖 知识要点与难点突破</h3><div class="rule"><b>分式：</b>A/B（B 含字母且 B≠0）<br><b>基本性质：</b>分子分母同乘（除）不为 0 的整式，值不变<br><b>运算：</b>乘除化乘约分；加减通分<br><b>分式方程：</b>去分母化为整式方程，最后检验<br><b>注意：</b>分母不能为 0</div></div>
+<div class="know-card"><h3>📖 知识要点与难点突破</h3><div class="rule"><b>模型：</b>在直线上找一点，使这点到同侧两定点的距离之和最短<br><b>方法：</b>作其中一个定点关于直线的对称点，再与另一定点连线<br><b>依据：</b>轴对称变换；两点之间线段最短</div></div>
 <div id="qContainer"></div>
+<div class="q-card" id="pendingCard"><div class="q-head"><span class="q-badge">整理中</span><span class="q-title">本单元配套练习正在整理</span></div><div style="font-size:13px;line-height:1.75;color:#555;margin-top:6px">可先对照上方「知识要点」复习本单元内容，配套练习随后补齐。</div></div>
 <a class="bt-home" href="index.html">← 返回专题导航</a>
 <footer class="site-footer">&copy; 两英豆豆教练</footer>
 </div>
 <script>
+
 (function(){
 'use strict';
-const TOPICS = [
- {
-  "name": "分式概念与运算",
-  "title": "题型1 · 分式概念与运算",
-  "items": [
-   {
-    "qid": "1",
-    "stem": "当 x ______ 时，分式 1/(x-2) 有意义。",
-    "ans": "≠2",
-    "explain": "分母不为 0，x-2≠0 即 x≠2。"
-   },
-   {
-    "qid": "2",
-    "stem": "化简 x²/x = ______（x≠0）。",
-    "ans": "x",
-    "explain": "约去 x。"
-   },
-   {
-    "qid": "3",
-    "stem": "计算 a/b + c/b = ______。",
-    "ans": "(a+c)/b",
-    "explain": "同分母分式相加，分母不变分子相加。"
-   },
-   {
-    "qid": "4",
-    "stem": "计算 (x/y)·(y/x) = ______（x,y≠0）。",
-    "ans": "1",
-    "explain": "互为倒数相乘为 1。"
-   },
-   {
-    "qid": "5",
-    "stem": "约分 (2ab)/(4a) = ______（a≠0）。",
-    "ans": "b/2",
-    "explain": "约去 2a。"
-   }
-  ]
- },
- {
-  "name": "分式方程",
-  "title": "题型2 · 分式方程",
-  "items": [
-   {
-    "qid": "1",
-    "stem": "分式方程去分母时，方程两边同乘______。",
-    "ans": "最简公分母",
-    "explain": "化为整式方程。"
-   },
-   {
-    "qid": "2",
-    "stem": "解分式方程最后必须______。",
-    "ans": "检验",
-    "explain": "检验根是否使分母为 0。"
-   },
-   {
-    "qid": "3",
-    "stem": "方程 2/x = 1 的解为 x = ______。",
-    "ans": "2",
-    "explain": "两边乘 x 得 2=x，检验 x=2 不为 0 成立。"
-   },
-   {
-    "qid": "4",
-    "stem": "若 1/(x-1) = 2，则 x = ______。",
-    "ans": "3/2",
-    "explain": "x-1=1/2 → x=3/2，检验分母不为 0。"
-   },
-   {
-    "qid": "5",
-    "stem": "分式方程无解可能是因为求出的根是______。",
-    "ans": "增根",
-    "explain": "使最简公分母为 0 的根。"
-   }
-  ]
- }
-];
+const TOPICS = [];
 let currentTopic = 0;
 let currentItem = 0;
 let answered = {};
@@ -184,6 +112,7 @@ window.submitOne=submitOne;
 window.switchTopic=switchTopic;
 render();
 })();
+
 </script>
 </body>
 </html>

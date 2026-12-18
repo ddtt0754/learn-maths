@@ -45,10 +45,11 @@ body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;backgr
 </style>
 </head><body>
 <div class="wrap">
-<header class="hdr"><h1>🥧 扇形统计图</h1><p class="sub">六年级下册 · 2 类题型共 10 题</p></header>
+<header class="hdr"><h1>🏷️ 百分数（二）</h1><p class="sub">六年级下册 · 配套练习整理中</p></header>
 <div><a class="back-link" href="index.html">← 返回专题导航</a><a class="back-link" href="../index.html">🏠 回到首页</a></div>
-<div class="know-card"><h3>📖 知识要点与难点突破</h3><div class="rule"><b>扇形统计图:</b>用整个圆表示总数,每个扇形表示各部分占总数的百分比。能清楚看出各部分与总数的关系。</div></div>
+<div class="know-card"><h3>📖 知识要点与难点突破</h3><div class="rule"><b>折扣：</b>几折就表示原价的十分之几，也就是百分之几十<br><b>成数：</b>几成表示十分之几<br><b>税率与利率：</b>应纳税额 = 收入 × 税率；利息 = 本金 × 利率 × 时间</div></div>
 <div id="qContainer"></div>
+<div class="q-card" id="pendingCard"><div class="q-head"><span class="q-badge">整理中</span><span class="q-title">本单元配套练习正在整理</span></div><div style="font-size:13px;line-height:1.75;color:#555;margin-top:6px">可先对照上方「知识要点」复习本单元内容，配套练习随后补齐。</div></div>
 <a class="bt-home" href="index.html">← 返回专题导航</a>
 <footer class="site-footer">&copy; 两英豆豆教练</footer>
 </div>
@@ -56,10 +57,7 @@ body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;backgr
 
 (function(){
 'use strict';
-const TOPICS = [
-{id:1, name:'读图', title:'题型1 · 读图', items:[{qid:'1', stem:'扇形统计图中整个圆表示( )。(总数/部分)', ans:'总数', explain:'整个圆是总数'},{qid:'2', stem:'喜欢足球占全班25%,对应扇形是圆的( )。(四分之一/一半)', ans:'四分之一', explain:'25%=1/4'},{qid:'3', stem:'扇形统计图优点是能看出各部分与( )的关系。(总数/其他)', ans:'总数', explain:'看部分占总体的关系'},{qid:'4', stem:'三部分百分比30%、30%、40%,合计______%。', ans:'100', explain:'30+30+40=100'},{qid:'5', stem:'表示\'各营养成分占比\'用( )最合适。(扇形/条形)', ans:'扇形', explain:'占比用扇形图'}]},
-{id:2, name:'计算与分析', title:'题型2 · 计算与分析', items:[{qid:'1', stem:'全班50人喜欢篮球占20%,喜欢篮球______人。', ans:'10', explain:'50×20%=10'},{qid:'2', stem:'某种树占地40%,总数是100棵,这种树______棵。', ans:'40', explain:'100×40%=40'},{qid:'3', stem:'扇形中最大的扇形表示所占百分比最( )。(大/小)', ans:'大', explain:'扇大占比大'},{qid:'4', stem:'男生55%女生45%,男生比女生多总数的______%。', ans:'10', explain:'55-45=10'},{qid:'5', stem:'六(1)班40人阅读占25%,阅读的有______人。', ans:'10', explain:'40×25%=10'}]}
-];
+const TOPICS = [];
 let currentTopic = 0;
 let currentItem = 0;
 let answered = {};

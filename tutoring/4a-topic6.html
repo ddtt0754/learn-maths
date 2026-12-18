@@ -42,12 +42,16 @@ body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;backgr
 .feedback .explain{margin-top:6px;font-size:12.5px;color:#555;line-height:1.6}
 .bt-home{display:block;width:fit-content;margin:18px auto 8px;padding:11px 26px;background:linear-gradient(135deg,#35d29a,#2f9df0);color:#fff;border:none;border-radius:999px;font-size:14px;font-weight:600;cursor:pointer;text-decoration:none;box-shadow:0 4px 14px rgba(47,157,240,.22)}
 .site-footer{text-align:center;padding:12px 0 22px;color:var(--l);font-size:.72rem;border-top:1px solid var(--border);margin-top:6px;width:100%}
+.hdr-exam{position:relative;display:inline-flex;align-items:center;gap:5px;margin-top:9px;padding:6px 16px;border-radius:999px;background:rgba(255,255,255,.96);color:#12805f;font-size:12.5px;font-weight:700;line-height:1.4;text-decoration:none;box-shadow:0 3px 10px rgba(15,60,90,.16);transition:transform .15s,box-shadow .15s}
+.hdr-exam:hover{transform:translateY(-1px);box-shadow:0 5px 14px rgba(15,60,90,.22)}
+.hdr-exam:active{transform:scale(.96)}
+@media print{.hdr-exam{display:none!important}}
 </style>
 </head><body>
 <div class="wrap">
-<header class="hdr"><h1>📊 条形统计图</h1><p class="sub">四年级上册 · 2 类题型共 10 题</p></header>
+<header class="hdr"><h1>🔷 平行四边形和梯形</h1><p class="sub">四年级上册 · 2 类题型共 10 题</p><a class="hdr-exam" href="test/4a-unit5.html">📝 单元测评卷</a></header>
 <div><a class="back-link" href="index.html">← 返回专题导航</a><a class="back-link" href="../index.html">🏠 回到首页</a></div>
-<div class="know-card"><h3>📖 知识要点与难点突破</h3><div class="rule"><b>条形统计图:</b>用直条长短表示数量多少;一格可代表1个或多个单位。</div></div>
+<div class="know-card"><h3>📖 知识要点与难点突破</h3><div class="rule"><b>平行四边形:</b>两组对边分别平行且相等。<br><b>梯形:</b>只有一组对边平行。两腰相等的梯形是等腰梯形。</div></div>
 <div id="qContainer"></div>
 <a class="bt-home" href="index.html">← 返回专题导航</a>
 <footer class="site-footer">&copy; 两英豆豆教练</footer>
@@ -57,8 +61,8 @@ body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;backgr
 (function(){
 'use strict';
 const TOPICS = [
-{id:1, name:'读图', title:'题型1 · 读图', items:[{qid:'1', stem:'条形统计图中直条越长表示数量越( )。(多/少)', ans:'多', explain:'越长越多'},{qid:'2', stem:'一格代表2人,某直条5格高,表示______人。', ans:'10', explain:'5×2=10人'},{qid:'3', stem:'A条形高3格B条形高5格,( )表示数量多。', ans:'B', explain:'B更高数量多'},{qid:'4', stem:'比较四个小组人数用( )最直观。(条形图/文字)', ans:'条形图', explain:'条形图直观比多少'},{qid:'5', stem:'一格代表5,条形高4格表示______。', ans:'20', explain:'5×4=20'}]},
-{id:2, name:'作图与分析', title:'题型2 · 作图与分析', items:[{qid:'1', stem:'某班足球12篮球8,足球比篮球多______人。', ans:'4', explain:'12-8=4'},{qid:'2', stem:'统计表红15黄10蓝5,合计______人。', ans:'30', explain:'15+10+5=30'},{qid:'3', stem:'一格代表1,画15人应画______格高。', ans:'15', explain:'15人画15格'},{qid:'4', stem:'每周阅读时间8、10、9、11小时,平均约______小时(取近似整数)。', ans:'10', explain:'(8+10+9+11)÷4=9.5≈10'},{qid:'5', stem:'条形图横轴一般放( )。(月份/降水量)', ans:'月份', explain:'横轴放类别月份'}]}
+{id:1, name:'认识图形', title:'题型1 · 认识图形', items:[{qid:'1', stem:'( )的四条边平行且相等。(平行四边形/梯形)', ans:'平行四边形', explain:'平行四边形对边平行相等'},{qid:'2', stem:'梯形( )组对边平行。(一/两)', ans:'一', explain:'梯形只有一组对边平行'},{qid:'3', stem:'长方形、正方形都是特殊的( )。(平行四边形/梯形)', ans:'平行四边形', explain:'长方正方是特殊平行四边形'},{qid:'4', stem:'等腰梯形的两腰( )。(相等/不等)', ans:'相等', explain:'等腰梯形两腰相等'},{qid:'5', stem:'下面( )容易变形不稳定:三角形/平行四边形。', ans:'平行四边形', explain:'平行四边形易变形'}]},
+{id:2, name:'画高与特征', title:'题型2 · 画高与特征', items:[{qid:'1', stem:'从平行四边形一边一点向对边引垂线,这点和垂足间线段叫( )。', ans:'高', explain:'叫高'},{qid:'2', stem:'平行四边形有______条高(无数/4)。', ans:'无数', explain:'平行四边形有无数条高'},{qid:'3', stem:'两个完全一样的梯形可拼成一个( )。(平行四边形/长方形)', ans:'平行四边形', explain:'两梯形拼成平行四边形'},{qid:'4', stem:'下面图形中有两组对边平行的是( )。(梯形/平行四边形)', ans:'平行四边形', explain:'平行四边形两组对边平行'},{qid:'5', stem:'三角形的特性是( ),平行四边形特性是( )。(稳定/易变形)', ans:'稳定,易变形', explain:'三角稳定,平行四边易变形'}]}
 ];
 let currentTopic = 0;
 let currentItem = 0;

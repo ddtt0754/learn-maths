@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-exam="grade7a-math-unit1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>七年级上册 第一单元测评卷（A4两页）</title>
+<style>
+  @page { size: A4; margin: 14mm 15mm 12mm; }
+
+  :root{
+    --ink:#1a1d1a;
+    --sub:#5c655f;
+    --line:#c8cfc6;
+    --soft:#f5f7f3;
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+
+  body{
+    background:#e9ebe6;color:var(--ink);
+    font-family:"Times New Roman","Songti SC","SimSun",serif;
+    font-size:10.6pt;line-height:1.5;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact;
+  }
+
+  .sheet{
+    width:210mm;min-height:297mm;margin:16px auto;
+    padding:14mm 15mm 12mm;background:#fff;
+    box-shadow:0 4px 22px rgba(20,28,22,.13);position:relative;
+  }
+
+  /* ---------- 卷头 ---------- */
+  .doc-head{text-align:center;border-bottom:1.6pt solid var(--ink);padding-bottom:5px;}
+  .kicker{
+    font-family:"Heiti SC","Microsoft YaHei","SimHei",sans-serif;
+    font-size:7.8pt;letter-spacing:4px;color:#7b847d;margin-bottom:1px;
+  }
+  h1{font-family:"Heiti SC","Microsoft YaHei","SimHei",sans-serif;
+    font-size:16.5pt;font-weight:700;letter-spacing:2px;margin:0 0 3px;line-height:1.26;}
+  .doc-sub{font-size:8.8pt;color:var(--sub);letter-spacing:.5px;margin:0;}
+
+  .meta{display:flex;justify-content:space-between;gap:12px;font-size:9.2pt;color:#2b312c;
+    padding:6px 2px 5px;border-bottom:1px dashed #b5bdb4;margin-bottom:6px;}
+  .meta i{font-style:normal;display:inline-block;min-width:70px;border-bottom:1px solid #6d766f;height:13px;vertical-align:-2px;}
+  .meta-item{white-space:nowrap;}
+  .meta-item+.meta-item{margin-left:18px;}
+
+  .notice{border:1px solid #d5dbd2;background:var(--soft);padding:4px 9px;
+    font-size:8.4pt;color:#4b544d;line-height:1.55;}
+  .notice b{font-weight:700;}
+
+  /* ---------- 大题 ---------- */
+  h2.sec{font-family:"Heiti SC","Microsoft YaHei","SimHei",sans-serif;
+    font-size:10.8pt;font-weight:700;letter-spacing:.4px;
+    margin:7px 0 4px;padding-bottom:2px;border-bottom:1px solid #9aa49b;
+    display:flex;align-items:baseline;justify-content:space-between;}
+  h2.sec em{font-style:normal;font-family:"Times New Roman","SimSun",serif;font-size:8.6pt;font-weight:400;color:var(--sub);}
+
+  /* ---------- 题目 ---------- */
+  .q{font-size:10.6pt;margin:0 0 9px;break-inside:avoid;page-break-inside:avoid;}
+  .q .no{font-weight:700;margin-right:2px;}
+  .st{font-family:"Segoe UI Symbol","Microsoft YaHei",sans-serif;font-size:7.8pt;color:#7d8a81;letter-spacing:.2px;margin-left:3px;}
+  .opts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px 10px;margin:1px 0 0 18px;line-height:1.35;}
+  .opts.c2{grid-template-columns:1fr 1fr;gap:4px 16px;}
+  .opt{font-size:10.2pt;white-space:nowrap;line-height:1.3;}
+  .opt b{font-weight:400;margin-right:2px;}
+
+  .blank{display:inline-block;min-width:58px;border-bottom:1px solid #5d665f;height:12px;vertical-align:-1px;margin:0 2px;}
+  .blank.w{min-width:100px;}
+  .blank.n{min-width:38px;}
+
+  /* ---------- 解答题 ---------- */
+  .solve{margin:0 0 3px;break-inside:avoid;page-break-inside:avoid;}
+  .stem{font-size:10.6pt;margin-bottom:1px;}
+  .sub{display:flex;gap:4px;font-size:10.6pt;margin:0 0 0 16px;line-height:1.5;}
+  .sub .tag{flex:0 0 auto;}
+
+  .lines{margin:1px 0 4px 36px;height:32px;
+    background-image:repeating-linear-gradient(to bottom,#e2e6de 0 1px,#fff 1px 22px);}
+  .lines.m{height:50px;}
+  .lines.l{height:70px;}
+
+  /* ---------- 教师答案条 ---------- */
+  .ansbar{
+    margin-top:6px;border-top:1.2px dashed #a9b2aa;padding-top:5px;
+    font-size:7.5pt;line-height:1.42;color:#414a43;
+  }
+  .ansbar .lab{
+    font-family:"Heiti SC","Microsoft YaHei","SimHei",sans-serif;
+    font-size:7.2pt;color:#8a938c;letter-spacing:1px;text-align:right;margin-bottom:2px;
+  }
+  .ansbar .cols{display:grid;grid-template-columns:1.15fr 1fr;gap:0 12px;}
+  .ansbar b{font-family:"Heiti SC","Microsoft YaHei","SimHei",sans-serif;font-weight:700;}
+  .ansbar p{margin:0 0 2px;}
+  .ansbar .k{color:#7c887f;}
+
+  .screen-tip{width:210mm;margin:14px auto 0;font-family:"Heiti SC","Microsoft YaHei",sans-serif;
+    font-size:9pt;color:#68716a;text-align:center;}
+
+  /* ---------- 草稿区 ---------- */
+  .draft{
+    margin-top:8px;border:1px solid #d5dbd2;height:34mm;position:relative;
+    background-image:repeating-linear-gradient(to bottom,#eef1ea 0 1px,#fff 1px 22px);
+  }
+  .draft-title{
+    position:absolute;top:-9px;left:50%;transform:translateX(-50%);
+    background:#fff;padding:0 10px;font-size:7.8pt;color:#8a938c;letter-spacing:3px;
+    font-family:"Heiti SC","Microsoft YaHei","SimHei",sans-serif;
+  }
+
+  @media print{
+    body{background:#fff;}
+    .sheet{width:auto;min-height:0;margin:0;padding:0;box-shadow:none;}
+    .screen-tip{display:none;}
+  }
+  @media screen and (max-width:900px){
+    .sheet,.screen-tip{width:auto;margin:10px;}
+    .opts,.opts.c2{grid-template-columns:1fr;gap:0 12px;}
+    .ansbar .cols{grid-template-columns:1fr;}
+  }
+</style>
+<!-- 屏幕阅读优化：独立打开或嵌入 iframe 时更紧凑；打印样式保持原样 -->
+<style id="embed-host-style">
+  @media screen {
+    body { background: #eef3f1; }
+    .sheet {
+      box-shadow: 0 2px 6px rgba(20, 46, 34, .06), 0 22px 48px -18px rgba(20, 46, 34, .24);
+    }
+  }
+  @media screen and (max-width: 640px) {
+    .sheet { margin: 10px; padding: 11mm 6mm 10mm; }
+    .doc-head { padding-bottom: 5px; }
+    .doc-head h1 {
+      font-size: 15pt;
+      line-height: 1.36;
+      letter-spacing: .4px;
+      text-wrap: balance;
+    }
+    .doc-sub { padding: 0 2px; line-height: 1.65; word-break: keep-all; }
+    .notice, .ansbar, .sub, .stem { overflow-wrap: anywhere; }
+    .opts, .opts.c2 { grid-template-columns: 1fr; gap: 2px 0; }
+    .opt {
+      white-space: normal;
+      overflow-wrap: anywhere;
+      line-height: 1.55;
+      padding-left: 1.35em;
+      text-indent: -1.35em;
+    }
+    .opt b { display: inline-block; min-width: 1.1em; }
+    .sub { margin-left: 10px; gap: 3px; }
+    .lines { margin-left: 30px; }
+    .lines.m, .lines.l { margin-left: 12px; }
+    .ansbar .cols { grid-template-columns: 1fr; }
+  }
+  @media screen and (max-width: 440px) {
+    .doc-head h1 { font-size: 14pt; letter-spacing: .2px; }
+    .kicker { letter-spacing: 3px; }
+  }
+</style>
+<!-- 右上角 PDF 下载打印按钮 -->
+<style id="pdf-fab-style">
+  .pdf-fab,.home-fab {
+    position: fixed;
+    top: 14px;
+    right: 16px;
+    z-index: 55;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    height: 40px;
+    padding: 0 16px;
+    border: 1px solid #0a7246;
+    border-radius: 12px;
+    background: linear-gradient(180deg, #0f9a59 0%, #0b7c49 100%);
+    color: #fff;
+    font-family: "MiSans", "HarmonyOS Sans SC", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .3px;
+    line-height: 1;
+    text-decoration: none;
+    white-space: nowrap;
+    box-shadow: 0 9px 18px -9px rgba(11, 124, 73, .55), inset 0 1px 0 rgba(255, 255, 255, .18);
+    transition: transform .18s, box-shadow .18s, background .18s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .home-fab { left: 16px; right: auto; }
+  .pdf-fab svg,.home-fab svg { width: 16px; height: 16px; flex: none; }
+  .pdf-fab:hover,.home-fab:hover {
+    transform: translateY(-1px);
+    background: linear-gradient(180deg, #13a763 0%, #0d8651 100%);
+    box-shadow: 0 12px 22px -10px rgba(11, 124, 73, .6), inset 0 1px 0 rgba(255, 255, 255, .18);
+  }
+  .pdf-fab:active,.home-fab:active { transform: translateY(0); }
+  .pdf-fab:focus-visible,.home-fab:focus-visible { outline: 2px solid #0a7246; outline-offset: 2px; }
+
+  @media screen and (max-width: 640px) {
+    .pdf-fab,.home-fab {
+      top: 10px;
+      right: 10px;
+      height: 36px;
+      padding: 0 11px;
+      border-radius: 10px;
+      font-size: 12px;
+      gap: 5px;
+    }
+    .home-fab { left: 10px; right: auto; }
+    .pdf-fab svg,.home-fab svg { width: 15px; height: 15px; }
+  }
+  @media print {
+    .pdf-fab,.home-fab { display: none !important; }
+  }
+</style>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/h5.css">
+
+<style id="density-tweak">
+.doc-head h1{font-size:16pt;}
+.notice{font-size:8.1pt;line-height:1.45;padding:3px 8px;}
+.q{font-size:10.3pt;margin-bottom:8px;}
+.stem,.sub{font-size:10.3pt;}
+.opt{font-size:9.9pt;}
+.opts{gap:5px 8px;}
+h2.sec{margin:5px 0 3px;}
+.lines{height:26px;}
+.draft{height:20mm !important;}
+.ci{display:inline-block;width:15px;height:15px;border:1px solid #4b544d;border-radius:50%;vertical-align:-3px;margin:0 4px;}
+.meta input.h5-meta-input{width:56px;}
+.meta input.h5-meta-input.h5-rate-slot{width:50px;}
+.meta input.h5-meta-input.h5-time-slot{width:50px;}
+.meta input.h5-meta-input.h5-score-slot{width:52px;}
+@media screen and (max-width:640px){
+  .meta{gap:6px;}
+  .meta-item+.meta-item{margin-left:6px;}
+  .meta input.h5-meta-input{width:40px;font-size:9pt;}
+  .meta input.h5-meta-input.h5-rate-slot{width:40px;}
+  .meta input.h5-meta-input.h5-time-slot{width:40px;}
+  .meta input.h5-meta-input.h5-score-slot{width:40px;}
+}
+</style>
+
+<style id="print-fill">
+@media print{
+  section.sheet{display:flex !important;flex-direction:column !important;justify-content:space-between !important;min-height:269mm !important;}
+  section.sheet > *{margin-top:0 !important;margin-bottom:0 !important;flex:0 0 auto;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- ==================== 第 1 页：选择题 + 填空题 ==================== -->
+<section class="sheet">
+
+  <header class="doc-head">
+    <div class="kicker">M A T H E M A T I C S</div>
+    <h1><span class="h1-main">七年级上册</span> <span class="h1-tag">单元测评卷</span></h1>
+    <p class="doc-sub">七年级上册 · 第一单元 有理数 · 满分 100 分 · 建议用时 45 分钟</p>
+  </header>
+
+  <div class="meta">
+    <div><span class="meta-item">姓名 <i></i></span></div>
+    <div><span class="meta-item">用时 <i style="min-width:44px"></i></span><span class="meta-item">正答率 <i></i></span><span class="meta-item">得分 <i style="min-width:52px"></i></span></div>
+  </div>
+
+  <div class="notice">
+    <b>说明：</b>全卷 20 题按人教版七年级上册第一单元「有理数」经典易错考点精选改编，题号后 <span class="st">★★★</span> 为建议难度（选编者标注，非题库原始星级），★★∶★★★∶★★★★∶★★★★★ = 2∶8∶8∶2。<b>作答要求：</b>负数在数轴上位于原点左侧，正数位于原点右侧；只有符号不同的两个数互为相反数；一个数的绝对值是数轴上表示这个数的点到原点的距离；两个负数比较大小，绝对值大的反而小。
+  </div>
+
+  <h2 class="sec"><span>一、选择题</span><em>每小题 3 分，共 24 分</em></h2>
+
+  <div class="q">
+    <span class="no">1.</span><span class="st">★★</span>在 -2，0，3，-1.5，+4 中，负整数有（　　）个。
+    <div class="opts">
+      <div class="opt"><b>A.</b>1</div>
+      <div class="opt"><b>B.</b>2</div>
+      <div class="opt"><b>C.</b>3</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="no">2.</span><span class="st">★★★</span>-7 的相反数是（　　）。
+    <div class="opts">
+      <div class="opt"><b>A.</b>7</div>
+      <div class="opt"><b>B.</b>-7</div>
+      <div class="opt"><b>C.</b>1/7</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="no">3.</span><span class="st">★★★</span>下列说法正确的是（　　）。
+    <div class="opts">
+      <div class="opt"><b>A.</b>绝对值等于它本身的数是非负数</div>
+      <div class="opt"><b>B.</b>一个数的绝对值一定是正数</div>
+      <div class="opt"><b>C.</b>绝对值相等的两个数一定相等</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="no">4.</span><span class="st">★★★</span>数轴上表示 -3 的点在原点（　　）。
+    <div class="opts">
+      <div class="opt"><b>A.</b>左侧，距原点 3 个单位长度</div>
+      <div class="opt"><b>B.</b>右侧，距原点 3 个单位长度</div>
+      <div class="opt"><b>C.</b>左侧，距原点 1/3 个单位长度</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="no">5.</span><span class="st">★★★</span>比较大小：-5（　　）-3。
+    <div class="opts">
+      <div class="opt"><b>A.</b>＞</div>
+      <div class="opt"><b>B.</b>＜</div>
+      <div class="opt"><b>C.</b>＝</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="no">6.</span><span class="st">★★★★</span>若 |a|=5，则 a 的值是（　　）。
+    <div class="opts">
+      <div class="opt"><b>A.</b>5</div>
+      <div class="opt"><b>B.</b>-5</div>
+      <div class="opt"><b>C.</b>5 或 -5</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="no">7.</span><span class="st">★★★★</span>若 |x-2|+|y+3|=0，则 x+y 的值为（　　）。
+    <div class="opts">
+      <div class="opt"><b>A.</b>-1</div>
+      <div class="opt"><b>B.</b>1</div>
+      <div class="opt"><b>C.</b>5</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="no">8.</span><span class="st">★★★★</span>数轴上点 A 表示的数是 -2，点 B 与点 A 关于原点对称，则点 B 表示的数是（　　）。
+    <div class="opts">
+      <div class="opt"><b>A.</b>2</div>
+      <div class="opt"><b>B.</b>-2</div>
+      <div class="opt"><b>C.</b>1/2</div>
+    </div>
+  </div>
+
+  <h2 class="sec"><span>二、填空题</span><em>每小题 3 分，共 24 分</em></h2>
+
+  <div class="q">
+    <span class="no">9.</span><span class="st">★★</span>0 <span class="blank"></span> 正数，也 <span class="blank"></span> 负数。（填“是”或“不是”）
+  </div>
+
+  <div class="q">
+    <span class="no">10.</span><span class="st">★★★</span>-7 的相反数是 <span class="blank n"></span>；若 a 与 b 互为相反数，则 a+b=<span class="blank n"></span>；化简：-(-5)=<span class="blank n"></span>。
+  </div>
+
+  <div class="q">
+    <span class="no">11.</span><span class="st">★★★</span>|-3/4|=<span class="blank"></span>；若 |a|=5，则 a=<span class="blank"></span>。
+  </div>
+
+  <div class="q">
+    <span class="no">12.</span><span class="st">★★★</span>数轴上表示 -4 的点到原点的距离是 <span class="blank n"></span> 个单位长度；表示 -4 的点与表示 3 的点之间的距离是 <span class="blank n"></span> 个单位长度。
+  </div>
+
+  <div class="q">
+    <span class="no">13.</span><span class="st">★★★</span>在 -3，0，2.5，-1/2，+6 中，负数有 <span class="blank n"></span> 个，整数有 <span class="blank n"></span> 个。
+  </div>
+
+  <div class="q">
+    <span class="no">14.</span><span class="st">★★★★</span>若 |x|=3，|y|=2，且 x＜y＜0，则 x=<span class="blank n"></span>，y=<span class="blank n"></span>。
+  </div>
+
+  <div class="q">
+    <span class="no">15.</span><span class="st">★★★★</span>比较大小（填“＞”“＜”或“＝”）：-(-2) <span class="ci"></span> -|-2|；-3/4 <span class="ci"></span> -4/5；-|-5| <span class="ci"></span> -5。
+  </div>
+
+  <div class="q">
+    <span class="no">16.</span><span class="st">★★★★</span>已知 a、b 互为相反数，m 的绝对值是 2，则 a+b=<span class="blank n"></span>，m=<span class="blank"></span>，a+b+m=<span class="blank"></span>。
+  </div>
+
+  <div class="draft" style="height:20mm;">
+    <div class="draft-title">草 稿 区</div>
+  </div>
+
+</section>
+
+<!-- ==================== 第 2 页：解答题 + 教师答案条 ==================== -->
+<section class="sheet" style="break-before:page;page-break-before:always;">
+
+  <header class="doc-head" style="display:flex;justify-content:space-between;align-items:baseline;padding-bottom:4px;">
+    <span class="kicker" style="margin:0;letter-spacing:2px;">七 年 级 上 册 · 第 一 单 元 测 评 卷</span>
+    <span class="doc-sub" style="font-size:8.8pt;">第 2 页（共 2 页）</span>
+  </header>
+
+  <h2 class="sec" style="margin-top:7px;"><span>三、解答题</span><em>共 52 分（17 题 12 分，18 题 12 分，19 题 14 分，20 题 14 分）</em></h2>
+
+  <div class="solve">
+    <div class="stem"><span class="no">17.</span><span class="st">★★★★</span>已知数轴上点 A 表示的数是 -3，点 B 表示的数是 5。</div>
+    <div class="sub"><span class="tag">（1）</span><span>求 A、B 两点间的距离。（4 分）</span></div>
+    <div class="lines"></div>
+    <div class="sub"><span class="tag">（2）</span><span>点 A、B 表示的数中，哪个数的绝对值大？大多少？（4 分）</span></div>
+    <div class="lines"></div>
+    <div class="sub"><span class="tag">（3）</span><span>在数轴上找一点 C，使点 C 到 A、B 两点的距离相等，求点 C 表示的数。（4 分）</span></div>
+    <div class="lines"></div>
+  </div>
+
+  <div class="solve">
+    <div class="stem"><span class="no">18.</span><span class="st">★★★★</span>已知 |a|=4，|b|=6。</div>
+    <div class="sub"><span class="tag">（1）</span><span>当 a、b 同号时，求 a+b 的值。（4 分）</span></div>
+    <div class="lines"></div>
+    <div class="sub"><span class="tag">（2）</span><span>当 a、b 异号时，求 a+b 的值。（4 分）</span></div>
+    <div class="lines"></div>
+    <div class="sub"><span class="tag">（3）</span><span>求 a+b 的最大值，并求当 a+b 取最大值时 |a-b| 的值。（4 分）</span></div>
+    <div class="lines"></div>
+  </div>
+
+  <div class="solve">
+    <div class="stem"><span class="no">19.</span><span class="st">★★★★★</span>已知 |m-3|+|n+2|=0。</div>
+    <div class="sub"><span class="tag">（1）</span><span>求 m、n 的值。（4 分）</span></div>
+    <div class="lines"></div>
+    <div class="sub"><span class="tag">（2）</span><span>求 m+n 与 mn 的值。（4 分）</span></div>
+    <div class="lines"></div>
+    <div class="sub"><span class="tag">（3）</span><span>若点 P 在数轴上表示 m，点 Q 表示 n，求 P、Q 两点间的距离及 PQ 中点表示的数。（6 分）</span></div>
+    <div class="lines"></div>
+  </div>
+
+  <div class="solve">
+    <div class="stem"><span class="no">20.</span><span class="st">★★★★★</span>一只蚂蚁从数轴上表示 -2 的点出发，先向右爬行 5 个单位长度到达点 A，再向左爬行 9 个单位长度到达点 B。</div>
+    <div class="sub"><span class="tag">（1）</span><span>求点 A、B 表示的数。（4 分）</span></div>
+    <div class="lines"></div>
+    <div class="sub"><span class="tag">（2）</span><span>求 A、B 两点间的距离。（4 分）</span></div>
+    <div class="lines"></div>
+    <div class="sub"><span class="tag">（3）</span><span>若蚂蚁从点 B 出发，要爬行到与点 A 距离为 3 个单位长度的点 C，求点 C 表示的数。（6 分）</span></div>
+    <div class="lines"></div>
+  </div>
+
+  <div class="ansbar">
+    <div class="lab">教 师 用 · 答 案 与 易 错 提 示（可 沿 虚 线 裁 下）</div>
+    <div class="cols">
+      <div>
+        <p><b>答案速查　</b>1. A　2. A　3. A　4. A　5. B　6. C　7. A　8. A</p>
+        <p><b>9.</b> 不是；不是　　<b>10.</b> 7；0；5　　<b>11.</b> 3/4；±5　　<b>12.</b> 4；7</p>
+        <p><b>13.</b> 2；3　　<b>14.</b> -3；-2　　<b>15.</b> ＞；＞；＝　　<b>16.</b> 0；±2；±2</p>
+        <p><b>17.</b> (1) 8　(2) 点 B，大 2　(3) 1</p>
+        <p><b>18.</b> (1) 10 或 -10　(2) 2 或 -2　(3) 最大 10；|a-b|=2</p>
+        <p><b>19.</b> (1) m=3，n=-2　(2) 1；-6　(3) 5；0.5</p>
+        <p><b>20.</b> (1) A：3，B：-6　(2) 9　(3) 0 或 6</p>
+      </div>
+      <div>
+        <p class="k"><b>易错提示</b></p>
+        <p>① 数轴三要素：原点、正方向、单位长度；负数在原点左侧，正数在原点右侧。</p>
+        <p>② 第 6、11 题：|a|=5 表示到原点距离为 5 的点，有 5 和 -5 两个，不要漏掉负数。</p>
+        <p>③ 第 7、19 题：几个非负数的和为 0，则每个非负数都为 0，这是求字母值的常用方法。</p>
+        <p>④ 第 14、18 题：去掉绝对值符号要先判断符号，涉及多个字母时要分类讨论，注意“同号”“异号”的不同情形。</p>
+        <p>⑤ 第 15 题：两个负数比较大小，绝对值大的反而小；先化简再比较，如 -(-2)=2、-|-2|=-2、-|-5|=-5。</p>
+        <p>⑥ 第 20 题：数轴上向右移动加、向左移动减；与某点距离为定值的点要在左右两侧各找一个。</p>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<div class="screen-tip">按 Ctrl / ⌘ + P 打印，纸张选 A4、缩放 100%、边距“默认”，即为 2 页。</div>
+
+<a class="home-fab" href="../index.html" title="返回数学主页" aria-label="返回主页">
+  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <path d="M3.5 11.3 12 4.2l8.5 7.1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M5.8 9.8v9.5A1.2 1.2 0 0 0 7 20.5h3.4v-5.3h3.2v5.3H17a1.2 1.2 0 0 0 1.2-1.2V9.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+  <span>返回主页</span>
+</a>
+
+<a class="pdf-fab" id="pdfDownload" href="PDF/七上数学_第一单元测评卷_A4两页.pdf" download="七上数学_第一单元测评卷_A4两页.pdf" title="下载 PDF · A4 两页打印版" aria-label="PDF下载打印">
+  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <path d="M13.5 3.5H7A1.5 1.5 0 0 0 5.5 5v14A1.5 1.5 0 0 0 7 20.5h10a1.5 1.5 0 0 0 1.5-1.5V8.5z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+    <path d="M13.5 3.5v5h5" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+    <path d="M12 11v5.2M9.6 14l2.4 2.4 2.4-2.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+  <span>PDF下载打印</span>
+</a>
+
+<script src="assets/js/h5-data.js"></script>
+<script src="assets/js/h5.js"></script>
+<script>
+(function () {
+  var link = document.getElementById('pdfDownload');
+  if (!link) return;
+  link.addEventListener('click', function (ev) {
+    if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || ev.button !== 0) return;
+    ev.preventDefault();
+    var href = link.getAttribute('href');
+    var filename = href.split('/').pop();
+    // 本地双击打开（file://）时浏览器不允许脚本读取本地文件，直接在新标签页打开 PDF
+    if (window.location.protocol === 'file:') {
+      window.open(href, '_blank', 'noopener');
+      return;
+    }
+    // http(s) 环境：抓取为 Blob 后按原文件名触发下载
+    window.fetch(href, { cache: 'no-store' })
+      .then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.blob();
+      })
+      .then(function (blob) {
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        window.setTimeout(function () { URL.revokeObjectURL(url); }, 5000);
+      })
+      .catch(function () { window.open(href, '_blank', 'noopener'); });
+  });
+})();
+</script>
+</body>
+</html>

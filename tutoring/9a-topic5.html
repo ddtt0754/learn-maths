@@ -42,13 +42,17 @@ body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;backgr
 .feedback .explain{margin-top:6px;font-size:12.5px;color:#555;line-height:1.6}
 .bt-home{display:block;width:fit-content;margin:18px auto 8px;padding:11px 26px;background:linear-gradient(135deg,#35d29a,#2f9df0);color:#fff;border:none;border-radius:999px;font-size:14px;font-weight:600;cursor:pointer;text-decoration:none;box-shadow:0 4px 14px rgba(47,157,240,.22)}
 .site-footer{text-align:center;padding:12px 0 22px;color:var(--l);font-size:.72rem;border-top:1px solid var(--border);margin-top:6px;width:100%}
+.hdr-exam{position:relative;display:inline-flex;align-items:center;gap:5px;margin-top:9px;padding:6px 16px;border-radius:999px;background:rgba(255,255,255,.96);color:#12805f;font-size:12.5px;font-weight:700;line-height:1.4;text-decoration:none;box-shadow:0 3px 10px rgba(15,60,90,.16);transition:transform .15s,box-shadow .15s}
+.hdr-exam:hover{transform:translateY(-1px);box-shadow:0 5px 14px rgba(15,60,90,.22)}
+.hdr-exam:active{transform:scale(.96)}
+@media print{.hdr-exam{display:none!important}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<header class="hdr"><h1>🎲 概率初步</h1><p class="sub">九年级上册 · 2 类题型共 10 题</p></header>
+<header class="hdr"><h1>🔄 旋转</h1><p class="sub">九年级上册 · 2 类题型共 10 题</p><a class="hdr-exam" href="test/9a-unit3.html">📝 单元测评卷</a></header>
 <div><a class="back-link" href="index.html">← 返回专题导航</a><a class="back-link" href="../index.html">🏠 回到首页</a></div>
-<div class="know-card"><h3>📖 知识要点与难点突破</h3><div class="rule"><b>随机事件：</b>可能发生也可能不发生的事件<br><b>概率：</b>0≤P≤1；必然=1，不可能=0<br><b>列举法：</b>列表法、树状图<br><b>频率估计：</b>大量重复试验，频率稳定于概率附近<br><b>P(A)=m/n</b>（等可能情形）</div></div>
+<div class="know-card"><h3>📖 知识要点与难点突破</h3><div class="rule"><b>旋转：</b>图形绕定点转动一定角度<br><b>性质：</b>对应点到旋转中心距离相等；对应点与中心连线夹角等于旋转角<br><b>中心对称：</b>绕中心旋转 180° 重合；对称点连线过中心且被平分<br><b>中心对称图形：</b>平行四边形、圆、正方形等</div></div>
 <div id="qContainer"></div>
 <a class="bt-home" href="index.html">← 返回专题导航</a>
 <footer class="site-footer">&copy; 两英豆豆教练</footer>
@@ -58,74 +62,74 @@ body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;backgr
 'use strict';
 const TOPICS = [
  {
-  "name": "概率基础",
-  "title": "题型1 · 概率基础",
+  "name": "旋转性质",
+  "title": "题型1 · 旋转性质",
   "items": [
    {
     "qid": "1",
-    "stem": "必然事件的概率为______。",
-    "ans": "1",
-    "explain": "P(必然)=1。"
+    "stem": "图形旋转时，对应点到旋转中心的______相等。",
+    "ans": "距离",
+    "explain": "旋转前后对应点到中心距离不变。"
    },
    {
     "qid": "2",
-    "stem": "不可能事件的概率为______。",
-    "ans": "0",
-    "explain": "P(不可能)=0。"
+    "stem": "图形旋转 90° 后，形状和大小______（填\"改变\"或\"不变\"）。",
+    "ans": "不变",
+    "explain": "旋转是保距变换。"
    },
    {
     "qid": "3",
-    "stem": "抛掷一枚均匀硬币，正面朝上的概率为______。",
-    "ans": "1/2",
-    "explain": "两种等可能结果。"
+    "stem": "绕点 O 旋转，对应点与 O 的连线夹角等于______。",
+    "ans": "旋转角",
+    "explain": "旋转角定义。"
    },
    {
     "qid": "4",
-    "stem": "掷一枚骰子，点数为 3 的概率是______。",
-    "ans": "1/6",
-    "explain": "6 种等可能。"
+    "stem": "旋转不改变图形的______和______。",
+    "ans": "形状,大小",
+    "explain": "保形保大小。"
    },
    {
     "qid": "5",
-    "stem": "概率的取值范围是 ______ ≤ P ≤ 1（填一个数）。",
-    "ans": "0",
-    "explain": "0≤P≤1。"
+    "stem": "时钟分针旋转一周是______°。",
+    "ans": "360",
+    "explain": "一周为 360°。"
    }
   ]
  },
  {
-  "name": "列举法求概率",
-  "title": "题型2 · 列举法求概率",
+  "name": "中心对称",
+  "title": "题型2 · 中心对称",
   "items": [
    {
     "qid": "1",
-    "stem": "同时掷两枚均匀硬币，出现\"一正一反\"的概率为______。",
-    "ans": "1/2",
-    "explain": "四种等可能：正正、正反、反正、反反，占 2 种。"
+    "stem": "中心对称的两个图形，对称点连线都经过______且被它平分。",
+    "ans": "对称中心",
+    "explain": "中心对称性质。"
    },
    {
     "qid": "2",
-    "stem": "袋中有 2 红 1 白共 3 球，随机摸一球为红球的概率是______。",
-    "ans": "2/3",
-    "explain": "红球 2 个。"
+    "stem": "下列是中心对称图形的是______（填\"平行四边形\"\"等腰三角形\"\"等边三角形\"）。",
+    "ans": "平行四边形",
+    "explain": "平行四边形是中心对称。"
    },
    {
     "qid": "3",
-    "stem": "掷两枚骰子，点数之和为 7 的结果有______种。",
-    "ans": "6",
-    "explain": "(1,6)(2,5)(3,4)(4,3)(5,2)(6,1)。"
+    "stem": "线段的中心对称图形是______。",
+    "ans": "线段",
+    "explain": "线段关于其中点对称仍是线段。"
    },
    {
     "qid": "4",
-    "stem": "用树状图或列表法适合______步试验。",
-    "ans": "少",
-    "explain": "步骤较少的试验。"
+    "stem": "平行四边形______（填\"是\"或\"不是\"）中心对称图形。",
+    "ans": "是",
+    "explain": "对角线交点为对称中心。"
    },
    {
     "qid": "5",
-    "stem": "大量重复试验中，频率会稳定在______附近。",
-    "ans": "概率",
-    "explain": "频率估计概率。"
+    "stem": "正______边形（填\"三\"\"四\"\"五\"）不是中心对称图形。",
+    "ans": "三",
+    "explain": "等边三角形不是中心对称。"
    }
   ]
  }

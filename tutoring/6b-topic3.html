@@ -45,10 +45,11 @@ body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;backgr
 </style>
 </head><body>
 <div class="wrap">
-<header class="hdr"><h1>🛢️ 圆柱和圆锥</h1><p class="sub">六年级下册 · 2 类题型共 10 题</p></header>
+<header class="hdr"><h1>🧾 生活与百分数</h1><p class="sub">六年级下册 · 配套练习整理中</p></header>
 <div><a class="back-link" href="index.html">← 返回专题导航</a><a class="back-link" href="../index.html">🏠 回到首页</a></div>
-<div class="know-card"><h3>📖 知识要点与难点突破</h3><div class="rule"><b>圆柱:</b>侧面展开是长方形,侧面积=底面周长×高,表面积=侧面积+2底面积,体积=底面积×高。<br><b>圆锥:</b>体积=1/3×底面积×高。</div></div>
+<div class="know-card"><h3>📖 知识要点与难点突破</h3><div class="rule"><b>百分数的应用：</b>调查生活中的折扣、利率、税率等现象<br><b>储蓄：</b>比较不同存期的利息与收益<br><b>实践：</b>用百分数知识解决身边的实际问题</div></div>
 <div id="qContainer"></div>
+<div class="q-card" id="pendingCard"><div class="q-head"><span class="q-badge">整理中</span><span class="q-title">本单元配套练习正在整理</span></div><div style="font-size:13px;line-height:1.75;color:#555;margin-top:6px">可先对照上方「知识要点」复习本单元内容，配套练习随后补齐。</div></div>
 <a class="bt-home" href="index.html">← 返回专题导航</a>
 <footer class="site-footer">&copy; 两英豆豆教练</footer>
 </div>
@@ -56,10 +57,7 @@ body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;backgr
 
 (function(){
 'use strict';
-const TOPICS = [
-{id:1, name:'圆柱', title:'题型1 · 圆柱', items:[{qid:'1', stem:'圆柱上下两个底面是( )的圆。(相等/不等)', ans:'相等', explain:'圆柱两底相等'},{qid:'2', stem:'圆柱侧面积=底面周长×______。(高/半径)', ans:'高', explain:'侧面积=周长×高'},{qid:'3', stem:'圆柱底面半径2cm,底面周长≈______cm。(π=3.14)', ans:'12.56', explain:'2×3.14×2=12.56'},{qid:'4', stem:'圆柱底面积12cm²高5cm,体积=______cm³。', ans:'60', explain:'12×5=60'},{qid:'5', stem:'圆柱有______条高。(无数/1)', ans:'无数', explain:'圆柱有无数条高'}]},
-{id:2, name:'圆锥', title:'题型2 · 圆锥', items:[{qid:'1', stem:'圆锥体积=( )×底面积×高。(填1/3)', ans:'1/3', explain:'V锥=1/3Sh'},{qid:'2', stem:'等底等高的圆锥体积是圆柱的______。(1/3/3倍)', ans:'1/3', explain:'等底等高锥是柱的1/3'},{qid:'3', stem:'圆锥底面积9cm²高3cm,体积=______cm³。', ans:'9', explain:'1/3×9×3=9'},{qid:'4', stem:'圆柱体积60,与它等底等高的圆锥体积=______。', ans:'20', explain:'60×1/3=20'},{qid:'5', stem:'圆锥有______条高。(1/无数)', ans:'1', explain:'圆锥只有1条高'}]}
-];
+const TOPICS = [];
 let currentTopic = 0;
 let currentItem = 0;
 let answered = {};

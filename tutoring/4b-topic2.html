@@ -45,10 +45,11 @@ body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;backgr
 </style>
 </head><body>
 <div class="wrap">
-<header class="hdr"><h1>🧮 混合运算和运算律</h1><p class="sub">四年级下册 · 2 类题型共 10 题</p></header>
+<header class="hdr"><h1>🔍 观察物体（二）</h1><p class="sub">四年级下册 · 配套练习整理中</p></header>
 <div><a class="back-link" href="index.html">← 返回专题导航</a><a class="back-link" href="../index.html">🏠 回到首页</a></div>
-<div class="know-card"><h3>📖 知识要点与难点突破</h3><div class="rule"><b>运算律:</b>加法交换a+b=b+a;加法结合(a+b)+c=a+(b+c);乘法交换a×b=b×a;乘法结合(a×b)×c=a×(b×c);乘法分配a×(b+c)=a×b+a×c。</div></div>
+<div class="know-card"><h3>📖 知识要点与难点突破</h3><div class="rule"><b>观察物体：</b>从前面、上面、左面观察由小正方体拼成的几何体<br><b>视图对应：</b>看到的平面图形要与观察的方向一一对应<br><b>想象推理：</b>根据视图推想小正方体的摆法，做到不重复、不遗漏</div></div>
 <div id="qContainer"></div>
+<div class="q-card" id="pendingCard"><div class="q-head"><span class="q-badge">整理中</span><span class="q-title">本单元配套练习正在整理</span></div><div style="font-size:13px;line-height:1.75;color:#555;margin-top:6px">可先对照上方「知识要点」复习本单元内容，配套练习随后补齐。</div></div>
 <a class="bt-home" href="index.html">← 返回专题导航</a>
 <footer class="site-footer">&copy; 两英豆豆教练</footer>
 </div>
@@ -56,10 +57,7 @@ body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;backgr
 
 (function(){
 'use strict';
-const TOPICS = [
-{id:1, name:'运算顺序', title:'题型1 · 运算顺序', items:[{qid:'1', stem:'先算括号:25 × (4 + 8) = ______。', ans:'300', explain:'25×12=300'},{qid:'2', stem:'120 ÷ (12 - 7) = ______。', ans:'24', explain:'120÷5=24'},{qid:'3', stem:'45 + 55 × 2 = ______。(先乘后加)', ans:'155', explain:'55×2=110,45+110=155'},{qid:'4', stem:'(36 + 24) ÷ 12 = ______。', ans:'5', explain:'60÷12=5'},{qid:'5', stem:'100 - 36 ÷ 6 = ______。', ans:'94', explain:'36÷6=6,100-6=94'}]},
-{id:2, name:'简便计算', title:'题型2 · 简便计算', items:[{qid:'1', stem:'25 × 7 × 4 = 25 × 4 × 7 = ______。(乘法交换律)', ans:'700', explain:'25×4=100,100×7=700'},{qid:'2', stem:'(125 + 75) × 8 = 125×8 + 75×8 = ______。(分配律)', ans:'1600', explain:'1000+600=1600'},{qid:'3', stem:'45 + 78 + 55 = (45+55)+78 = ______。(加法结合律)', ans:'178', explain:'100+78=178'},{qid:'4', stem:'25 × 32 = 25 × 4 × 8 = ______。', ans:'800', explain:'100×8=800'},{qid:'5', stem:'101 × 36 = (100+1)×36 = ______。', ans:'3636', explain:'3600+36=3636'}]}
-];
+const TOPICS = [];
 let currentTopic = 0;
 let currentItem = 0;
 let answered = {};

@@ -42,13 +42,17 @@ body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;backgr
 .feedback .explain{margin-top:6px;font-size:12.5px;color:#555;line-height:1.6}
 .bt-home{display:block;width:fit-content;margin:18px auto 8px;padding:11px 26px;background:linear-gradient(135deg,#35d29a,#2f9df0);color:#fff;border:none;border-radius:999px;font-size:14px;font-weight:600;cursor:pointer;text-decoration:none;box-shadow:0 4px 14px rgba(47,157,240,.22)}
 .site-footer{text-align:center;padding:12px 0 22px;color:var(--l);font-size:.72rem;border-top:1px solid var(--border);margin-top:6px;width:100%}
+.hdr-exam{position:relative;display:inline-flex;align-items:center;gap:5px;margin-top:9px;padding:6px 16px;border-radius:999px;background:rgba(255,255,255,.96);color:#12805f;font-size:12.5px;font-weight:700;line-height:1.4;text-decoration:none;box-shadow:0 3px 10px rgba(15,60,90,.16);transition:transform .15s,box-shadow .15s}
+.hdr-exam:hover{transform:translateY(-1px);box-shadow:0 5px 14px rgba(15,60,90,.22)}
+.hdr-exam:active{transform:scale(.96)}
+@media print{.hdr-exam{display:none!important}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<header class="hdr"><h1>📊 数据的分析</h1><p class="sub">八年级下册 · 2 类题型共 10 题</p></header>
+<header class="hdr"><h1>📈 一次函数</h1><p class="sub">八年级下册 · 2 类题型共 10 题</p><a class="hdr-exam" href="test/8b-unit4.html">📝 单元测评卷</a></header>
 <div><a class="back-link" href="index.html">← 返回专题导航</a><a class="back-link" href="../index.html">🏠 回到首页</a></div>
-<div class="know-card"><h3>📖 知识要点与难点突破</h3><div class="rule"><b>平均数：</b>所有数据之和÷个数<br><b>中位数：</b>排序后中间位置的数<br><b>众数：</b>出现次数最多的数<br><b>方差：</b>衡量波动，s²=1/n∑(xi-平均数)²；越小越稳定<br><b>样本估计：</b>用样本平均数估计总体</div></div>
+<div class="know-card"><h3>📖 知识要点与难点突破</h3><div class="rule"><b>函数：</b>一个 x 对应唯一 y<br><b>一次函数：</b>y=kx+b（k≠0）；k>0 递增，k<0 递减<br><b>正比例函数：</b>y=kx（b=0），过原点<br><b>图象：</b>一条直线，与 y 轴交于 (0,b)<br><b>与方程：</b>kx+b=0 的解即与 x 轴交点横坐标</div></div>
 <div id="qContainer"></div>
 <a class="bt-home" href="index.html">← 返回专题导航</a>
 <footer class="site-footer">&copy; 两英豆豆教练</footer>
@@ -58,74 +62,74 @@ body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;backgr
 'use strict';
 const TOPICS = [
  {
-  "name": "集中趋势",
-  "title": "题型1 · 集中趋势",
+  "name": "概念与解析式",
+  "title": "题型1 · 概念与解析式",
   "items": [
    {
     "qid": "1",
-    "stem": "数据 2,4,6 的平均数为______。",
-    "ans": "4",
-    "explain": "(2+4+6)/3=4。"
+    "stem": "一次函数 y=kx+b 中，要求 k ______ 0。",
+    "ans": "≠",
+    "explain": "k=0 退化为常数函数。"
    },
    {
     "qid": "2",
-    "stem": "数据 1,2,2,3,4 的众数为______。",
-    "ans": "2",
-    "explain": "2 出现次数最多。"
+    "stem": "正比例函数 y=kx 的图象一定经过______点。",
+    "ans": "原点",
+    "explain": "b=0 时过 (0,0)。"
    },
    {
     "qid": "3",
-    "stem": "数据 3,5,7 的中位数为______。",
-    "ans": "5",
-    "explain": "已排序，中间数为 5。"
+    "stem": "若 y=2x+1，当 x=0 时 y=______。",
+    "ans": "1",
+    "explain": "与 y 轴交点 (0,1)。"
    },
    {
     "qid": "4",
-    "stem": "数据 1,3,5,7 的中位数是______。",
-    "ans": "4",
-    "explain": "中间两数 3、5 的平均为 4。"
+    "stem": "函数 y=-3x+6 与 x 轴交点满足 -3x+6=0，解得 x=______。",
+    "ans": "2",
+    "explain": "-3x=-6 → x=2。"
    },
    {
     "qid": "5",
-    "stem": "一组数据的平均数反映数据的______趋势。",
-    "ans": "集中",
-    "explain": "平均数刻画集中趋势。"
+    "stem": "一次函数 y=4x-5 中，k=______，b=______。",
+    "ans": "4,-5",
+    "explain": "对照 y=kx+b。"
    }
   ]
  },
  {
-  "name": "波动与方差",
-  "title": "题型2 · 波动与方差",
+  "name": "图象与性质",
+  "title": "题型2 · 图象与性质",
   "items": [
    {
     "qid": "1",
-    "stem": "方差越大，数据的波动越______（填\"大\"或\"小\"）。",
-    "ans": "大",
-    "explain": "方差衡量离散程度。"
+    "stem": "一次函数 y=2x+3 中，y 随 x 增大而______（填\"增大\"或\"减小\"）。",
+    "ans": "增大",
+    "explain": "k=2>0，函数递增。"
    },
    {
     "qid": "2",
-    "stem": "两组平均数相同，方差分别为 1.2 和 3.5，则______（填\"前者\"或\"后者\"）更稳定。",
-    "ans": "前者",
-    "explain": "方差小更稳定。"
+    "stem": "函数 y=-x+2 的图象经过第______、二、四象限。",
+    "ans": "一",
+    "explain": "k<0,b>0，过一、二、四象限。"
    },
    {
     "qid": "3",
-    "stem": "数据 4,4,4 的方差为______。",
-    "ans": "0",
-    "explain": "无波动。"
+    "stem": "两直线 y=3x+1 与 y=3x-2 ______（填\"平行\"或\"相交\"）。",
+    "ans": "平行",
+    "explain": "斜率相同截距不同。"
    },
    {
     "qid": "4",
-    "stem": "用样本平均数估计______平均数。",
-    "ans": "总体",
-    "explain": "统计推断思想。"
+    "stem": "正比例函数 y=kx（k<0）的图象经过第______、三象限。",
+    "ans": "二",
+    "explain": "k<0 时过二、四象限。"
    },
    {
     "qid": "5",
-    "stem": "平均数相同，选______（填\"方差小\"或\"方差大\"）的选手更稳定。",
-    "ans": "方差小",
-    "explain": "方差小成绩稳定。"
+    "stem": "直线过 (0,1) 和 (1,3)，则解析式为 y=______x+1。",
+    "ans": "2",
+    "explain": "斜率 k=(3-1)/(1-0)=2。"
    }
   ]
  }

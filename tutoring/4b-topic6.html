@@ -42,12 +42,16 @@ body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;backgr
 .feedback .explain{margin-top:6px;font-size:12.5px;color:#555;line-height:1.6}
 .bt-home{display:block;width:fit-content;margin:18px auto 8px;padding:11px 26px;background:linear-gradient(135deg,#35d29a,#2f9df0);color:#fff;border:none;border-radius:999px;font-size:14px;font-weight:600;cursor:pointer;text-decoration:none;box-shadow:0 4px 14px rgba(47,157,240,.22)}
 .site-footer{text-align:center;padding:12px 0 22px;color:var(--l);font-size:.72rem;border-top:1px solid var(--border);margin-top:6px;width:100%}
+.hdr-exam{position:relative;display:inline-flex;align-items:center;gap:5px;margin-top:9px;padding:6px 16px;border-radius:999px;background:rgba(255,255,255,.96);color:#12805f;font-size:12.5px;font-weight:700;line-height:1.4;text-decoration:none;box-shadow:0 3px 10px rgba(15,60,90,.16);transition:transform .15s,box-shadow .15s}
+.hdr-exam:hover{transform:translateY(-1px);box-shadow:0 5px 14px rgba(15,60,90,.22)}
+.hdr-exam:active{transform:scale(.96)}
+@media print{.hdr-exam{display:none!important}}
 </style>
 </head><body>
 <div class="wrap">
-<header class="hdr"><h1>📊 平均数</h1><p class="sub">四年级下册 · 2 类题型共 10 题</p></header>
+<header class="hdr"><h1>➕ 小数的加法和减法</h1><p class="sub">四年级下册 · 2 类题型共 10 题</p><a class="hdr-exam" href="test/4b-unit5.html">📝 单元测评卷</a></header>
 <div><a class="back-link" href="index.html">← 返回专题导航</a><a class="back-link" href="../index.html">🏠 回到首页</a></div>
-<div class="know-card"><h3>📖 知识要点与难点突破</h3><div class="rule"><b>平均数:</b>平均数=总数÷总份数。它反映一组数据的整体水平。</div></div>
+<div class="know-card"><h3>📖 知识要点与难点突破</h3><div class="rule"><b>计算:</b>小数点对齐(相同数位对齐),按整数加减法计算,得数点上小数点。</div></div>
 <div id="qContainer"></div>
 <a class="bt-home" href="index.html">← 返回专题导航</a>
 <footer class="site-footer">&copy; 两英豆豆教练</footer>
@@ -57,8 +61,8 @@ body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;backgr
 (function(){
 'use strict';
 const TOPICS = [
-{id:1, name:'求平均数', title:'题型1 · 求平均数', items:[{qid:'1', stem:'测验90、85、95、90,平均分=______。', ans:'90', explain:'(90+85+95+90)÷4=90'},{qid:'2', stem:'3天读书10、14、12页,平均每天______页。', ans:'12', explain:'(10+14+12)÷3=12'},{qid:'3', stem:'一组数5、7、9,平均数是______。', ans:'7', explain:'(5+7+9)÷3=7'},{qid:'4', stem:'4同学体重32、30、34、28千克,平均______千克。', ans:'31', explain:'(32+30+34+28)÷4=31'},{qid:'5', stem:'5筐苹果20、22、18、25、20千克,平均______千克。', ans:'21', explain:'105÷5=21'}]},
-{id:2, name:'应用', title:'题型2 · 应用', items:[{qid:'1', stem:'平均身高135厘米,意思是每个人( )都135。(一定/不一定)', ans:'不一定', explain:'平均不代表每个人都一样'},{qid:'2', stem:'要使平均分从80提高到85,总数要( )。(增加/减少)', ans:'增加', explain:'提高平均需增加总数'},{qid:'3', stem:'男生平均140cm女生平均132cm,全班平均( )比男生平均低。', ans:'平均', explain:'混合后平均低于男生'},{qid:'4', stem:'一组数全相等,平均数( )这个数。(等于/大于)', ans:'等于', explain:'全相等平均等于它'},{qid:'5', stem:'甲有10乙有6,从甲移______给乙两人相等。', ans:'2', explain:'移2,甲8乙8'}]}
+{id:1, name:'计算', title:'题型1 · 计算', items:[{qid:'1', stem:'3.5 + 2.4 = ______。', ans:'5.9', explain:'3.5+2.4=5.9'},{qid:'2', stem:'6.8 - 4.3 = ______。', ans:'2.5', explain:'6.8-4.3=2.5'},{qid:'3', stem:'10 - 3.6 = ______。', ans:'6.4', explain:'10-3.6=6.4'},{qid:'4', stem:'0.75 + 0.25 = ______。', ans:'1', explain:'0.75+0.25=1.00=1'},{qid:'5', stem:'5.2 + 4.8 = ______。', ans:'10', explain:'5.2+4.8=10'}]},
+{id:2, name:'解决问题', title:'题型2 · 解决问题', items:[{qid:'1', stem:'笔3.5元橡皮1.2元,共______元。', ans:'4.7', explain:'3.5+1.2=4.7'},{qid:'2', stem:'小明身高1.45米比弟弟高0.3米,弟弟高______米。', ans:'1.15', explain:'1.45-0.3=1.15'},{qid:'3', stem:'绳长4.8米用去2.6米,剩______米。', ans:'2.2', explain:'4.8-2.6=2.2'},{qid:'4', stem:'两本书8.5元和6.3元,相差______元。', ans:'2.2', explain:'8.5-6.3=2.2'},{qid:'5', stem:'妈妈买菜付20元菜价15.8元,找回______元。', ans:'4.2', explain:'20-15.8=4.2'}]}
 ];
 let currentTopic = 0;
 let currentItem = 0;

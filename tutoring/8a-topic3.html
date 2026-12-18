@@ -42,13 +42,17 @@ body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;backgr
 .feedback .explain{margin-top:6px;font-size:12.5px;color:#555;line-height:1.6}
 .bt-home{display:block;width:fit-content;margin:18px auto 8px;padding:11px 26px;background:linear-gradient(135deg,#35d29a,#2f9df0);color:#fff;border:none;border-radius:999px;font-size:14px;font-weight:600;cursor:pointer;text-decoration:none;box-shadow:0 4px 14px rgba(47,157,240,.22)}
 .site-footer{text-align:center;padding:12px 0 22px;color:var(--l);font-size:.72rem;border-top:1px solid var(--border);margin-top:6px;width:100%}
+.hdr-exam{position:relative;display:inline-flex;align-items:center;gap:5px;margin-top:9px;padding:6px 16px;border-radius:999px;background:rgba(255,255,255,.96);color:#12805f;font-size:12.5px;font-weight:700;line-height:1.4;text-decoration:none;box-shadow:0 3px 10px rgba(15,60,90,.16);transition:transform .15s,box-shadow .15s}
+.hdr-exam:hover{transform:translateY(-1px);box-shadow:0 5px 14px rgba(15,60,90,.22)}
+.hdr-exam:active{transform:scale(.96)}
+@media print{.hdr-exam{display:none!important}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<header class="hdr"><h1>🦿 轴对称</h1><p class="sub">八年级上册 · 2 类题型共 10 题</p></header>
+<header class="hdr"><h1>🧩 全等三角形</h1><p class="sub">八年级上册 · 2 类题型共 10 题</p><a class="hdr-exam" href="test/8a-unit2.html">📝 单元测评卷</a></header>
 <div><a class="back-link" href="index.html">← 返回专题导航</a><a class="back-link" href="../index.html">🏠 回到首页</a></div>
-<div class="know-card"><h3>📖 知识要点与难点突破</h3><div class="rule"><b>轴对称图形：</b>沿一条直线折叠，两旁部分能重合<br><b>垂直平分线性质：</b>线上点到线段两端距离相等<br><b>等腰三角形：</b>等边对等角；三线合一<br><b>等边三角形：</b>三角均为 60°，三边相等<br><b>最短路径：</b>利用轴对称化折为直</div></div>
+<div class="know-card"><h3>📖 知识要点与难点突破</h3><div class="rule"><b>全等符号：</b>≌，对应边相等、对应角相等<br><b>SSS：</b>三边对应相等<br><b>SAS：</b>两边及夹角对应相等<br><b>ASA / AAS：</b>两角及夹边 / 两角及对边对应相等<br><b>HL：</b>直角三角形斜边和一条直角边对应相等</div></div>
 <div id="qContainer"></div>
 <a class="bt-home" href="index.html">← 返回专题导航</a>
 <footer class="site-footer">&copy; 两英豆豆教练</footer>
@@ -58,74 +62,74 @@ body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;backgr
 'use strict';
 const TOPICS = [
  {
-  "name": "轴对称与垂直平分线",
-  "title": "题型1 · 轴对称与垂直平分线",
+  "name": "全等判定",
+  "title": "题型1 · 全等判定",
   "items": [
    {
     "qid": "1",
-    "stem": "线段有______条对称轴。",
-    "ans": "2",
-    "explain": "一条是垂直平分线，另一条是自身所在直线。"
+    "stem": "已知两边及夹角对应相等，判定全等用的是______（填 SSS/SAS/ASA/AAS）。",
+    "ans": "SAS",
+    "explain": "两边夹角对应相等为 SAS。"
    },
    {
     "qid": "2",
-    "stem": "角平分线上的点到角两边的______相等。",
-    "ans": "距离",
-    "explain": "角平分线性质。"
+    "stem": "已知两角及夹边对应相等，判定为全等，简写为______。",
+    "ans": "ASA",
+    "explain": "两角夹边对应相等为 ASA。"
    },
    {
     "qid": "3",
-    "stem": "点 P 在线段 AB 的垂直平分线上，则 PA ______ PB（填 =、>、<）。",
-    "ans": "=",
-    "explain": "垂直平分线上的点到两端距离相等。"
+    "stem": "直角三角形斜边和一条直角边对应相等，判定为全等，简写为______。",
+    "ans": "HL",
+    "explain": "直角三角形专属判定 HL。"
    },
    {
     "qid": "4",
-    "stem": "下列不是轴对称图形的是______（填\"等腰三角形\"\"平行四边形\"\"圆\"）。",
-    "ans": "平行四边形",
-    "explain": "平行四边形是中心对称图形而非轴对称。"
+    "stem": "全等三角形的对应边______、对应角______。",
+    "ans": "相等,相等",
+    "explain": "全等的基本性质。"
    },
    {
     "qid": "5",
-    "stem": "等边三角形有______条对称轴。",
-    "ans": "3",
-    "explain": "三条高（中线、角平分线）所在直线。"
+    "stem": "已知三边对应相等判定全等，简写为______。",
+    "ans": "SSS",
+    "explain": "三边对应相等为 SSS。"
    }
   ]
  },
  {
-  "name": "等腰三角形",
-  "title": "题型2 · 等腰三角形",
+  "name": "全等性质",
+  "title": "题型2 · 全等性质",
   "items": [
    {
     "qid": "1",
-    "stem": "等腰三角形一个角为 50°，则底角可能为______° 或 ______°。",
-    "ans": "50,65",
-    "explain": "若 50° 为顶角，底角=(180-50)/2=65；若 50° 为底角则底角 50。"
+    "stem": "若 △ABC ≌ △DEF，且 AB=5，则 DE=______。",
+    "ans": "5",
+    "explain": "全等三角形对应边相等，AB 对应 DE。"
    },
    {
     "qid": "2",
-    "stem": "等腰三角形顶角为 80°，则底角为______°。",
+    "stem": "若 △ABC ≌ △DEF，∠A=50°，则 ∠D=______°。",
     "ans": "50",
-    "explain": "(180-80)/2=50。"
+    "explain": "对应角相等。"
    },
    {
     "qid": "3",
-    "stem": "等腰三角形\"三线合一\"指______、底边上的中线、底边上的高互相重合。",
-    "ans": "顶角平分线",
-    "explain": "等腰三角形重要性质。"
+    "stem": "两个全等三角形的面积______（填\"相等\"或\"不相等\"）。",
+    "ans": "相等",
+    "explain": "全等图形面积相等。"
    },
    {
     "qid": "4",
-    "stem": "等边三角形的每个内角都是______°。",
-    "ans": "60",
-    "explain": "三角相等且和为 180。"
+    "stem": "全等变换不改变图形的______和______。",
+    "ans": "形状,大小",
+    "explain": "全等只改变位置。"
    },
    {
     "qid": "5",
-    "stem": "已知等腰△两边长为 2 和 5，则第三边长为______。",
-    "ans": "5",
-    "explain": "若第三边为 2，则 2+2<5 不满足三边关系，故第三边为 5。"
+    "stem": "若 △ABC ≌ △DEF，则 AC 的对应边是______。",
+    "ans": "DF",
+    "explain": "按顶点对应顺序 A→D,B→E,C→F。"
    }
   ]
  }

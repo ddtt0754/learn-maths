@@ -42,12 +42,16 @@ body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;backgr
 .feedback .explain{margin-top:6px;font-size:12.5px;color:#555;line-height:1.6}
 .bt-home{display:block;width:fit-content;margin:18px auto 8px;padding:11px 26px;background:linear-gradient(135deg,#35d29a,#2f9df0);color:#fff;border:none;border-radius:999px;font-size:14px;font-weight:600;cursor:pointer;text-decoration:none;box-shadow:0 4px 14px rgba(47,157,240,.22)}
 .site-footer{text-align:center;padding:12px 0 22px;color:var(--l);font-size:.72rem;border-top:1px solid var(--border);margin-top:6px;width:100%}
+.hdr-exam{position:relative;display:inline-flex;align-items:center;gap:5px;margin-top:9px;padding:6px 16px;border-radius:999px;background:rgba(255,255,255,.96);color:#12805f;font-size:12.5px;font-weight:700;line-height:1.4;text-decoration:none;box-shadow:0 3px 10px rgba(15,60,90,.16);transition:transform .15s,box-shadow .15s}
+.hdr-exam:hover{transform:translateY(-1px);box-shadow:0 5px 14px rgba(15,60,90,.22)}
+.hdr-exam:active{transform:scale(.96)}
+@media print{.hdr-exam{display:none!important}}
 </style>
 </head><body>
 <div class="wrap">
-<header class="hdr"><h1>📅 年、月、日的秘密</h1><p class="sub">三年级下册 · 2 类题型共 10 题</p></header>
+<header class="hdr"><h1>🔢 小数的初步认识</h1><p class="sub">三年级下册 · 2 类题型共 10 题</p><a class="hdr-exam" href="test/3b-unit6.html">📝 单元测评卷</a></header>
 <div><a class="back-link" href="index.html">← 返回专题导航</a><a class="back-link" href="../index.html">🏠 回到首页</a></div>
-<div class="know-card"><h3>📖 知识要点与难点突破</h3><div class="rule"><b>年历:</b>大月(1,3,5,7,8,10,12)31天,小月(4,6,9,11)30天,2月平年28闰年29。平年365天闰年366天。</div></div>
+<div class="know-card"><h3>📖 知识要点与难点突破</h3><div class="rule"><b>小数:</b>像0.1、0.25这样的数。0.1表示十分之一,0.01表示百分之一。<br>读:先读整数再读'点'后依次读数字。</div></div>
 <div id="qContainer"></div>
 <a class="bt-home" href="index.html">← 返回专题导航</a>
 <footer class="site-footer">&copy; 两英豆豆教练</footer>
@@ -57,8 +61,8 @@ body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;backgr
 (function(){
 'use strict';
 const TOPICS = [
-{id:1, name:'年月日', title:'题型1 · 年、月、日', items:[{qid:'1', stem:'一年有______个月。', ans:'12', explain:'一年12个月'},{qid:'2', stem:'大月有______天,小月有______天。', ans:'31,30', explain:'大月31小月30'},{qid:'3', stem:'2024年是( )年,2月有29天。(平/闰)', ans:'闰', explain:'2024能被4整除是闰年'},{qid:'4', stem:'平年全年______天。', ans:'365', explain:'平年365天'},{qid:'5', stem:'儿童节是______月______日。', ans:'6,1', explain:'6月1日儿童节'}]},
-{id:2, name:'经过时间', title:'题型2 · 经过时间', items:[{qid:'1', stem:'从8:00到11:00经过______小时。', ans:'3', explain:'11-8=3小时'},{qid:'2', stem:'生日5月1日到5月8日过了______天。', ans:'7', explain:'8-1=7天'},{qid:'3', stem:'火车9:30出发13:30到达,用时______小时。', ans:'4', explain:'13:30-9:30=4小时'},{qid:'4', stem:'闰年2月有______天。', ans:'29', explain:'闰年2月29天'},{qid:'5', stem:'暑假7月1日到8月31日共______天。(7月31+8月31)', ans:'63', explain:'31+31=63天'}]}
+{id:1, name:'认识小数', title:'题型1 · 认识小数', items:[{qid:'1', stem:'0.5表示( )分之五。(十/百)', ans:'十', explain:'0.5=5/10'},{qid:'2', stem:'3/10写成小数是______。', ans:'0.3', explain:'3/10=0.3'},{qid:'3', stem:'读数:12.8读作( )。(十二点八/十二点八十)', ans:'十二点八', explain:'小数点后依次读'},{qid:'4', stem:'0.07表示( )分之七。', ans:'百', explain:'0.07=7/100'},{qid:'5', stem:'1元=10角,3角是______元(小数)。', ans:'0.3', explain:'3角=3/10元=0.3元'}]},
+{id:2, name:'比较与加减', title:'题型2 · 比较与简单加减', items:[{qid:'1', stem:'比较:0.4 ____ 0.7 。(大于/小于)', ans:'小于', explain:'0.4小于0.7'},{qid:'2', stem:'0.3 + 0.5 = ______。', ans:'0.8', explain:'3/10+5/10=8/10=0.8'},{qid:'3', stem:'1.2 - 0.4 = ______。', ans:'0.8', explain:'1.2-0.4=0.8'},{qid:'4', stem:'从小到大排:0.9、0.2、0.5 → ______。', ans:'0.2,0.5,0.9', explain:'从小到大0.2&lt;0.5&lt;0.9'},{qid:'5', stem:'铅笔0.8元橡皮0.5元,共______元。', ans:'1.3', explain:'0.8+0.5=1.3'}]}
 ];
 let currentTopic = 0;
 let currentItem = 0;

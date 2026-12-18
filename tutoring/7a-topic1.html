@@ -42,11 +42,15 @@ body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;backgr
 .feedback .explain{margin-top:6px;font-size:12.5px;color:#555;line-height:1.6}
 .bt-home{display:block;width:fit-content;margin:18px auto 8px;padding:11px 26px;background:linear-gradient(135deg,#35d29a,#2f9df0);color:#fff;border:none;border-radius:999px;font-size:14px;font-weight:600;cursor:pointer;text-decoration:none;box-shadow:0 4px 14px rgba(47,157,240,.22)}
 .site-footer{text-align:center;padding:12px 0 22px;color:var(--l);font-size:.72rem;border-top:1px solid var(--border);margin-top:6px;width:100%}
+.hdr-exam{position:relative;display:inline-flex;align-items:center;gap:5px;margin-top:9px;padding:6px 16px;border-radius:999px;background:rgba(255,255,255,.96);color:#12805f;font-size:12.5px;font-weight:700;line-height:1.4;text-decoration:none;box-shadow:0 3px 10px rgba(15,60,90,.16);transition:transform .15s,box-shadow .15s}
+.hdr-exam:hover{transform:translateY(-1px);box-shadow:0 5px 14px rgba(15,60,90,.22)}
+.hdr-exam:active{transform:scale(.96)}
+@media print{.hdr-exam{display:none!important}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<header class="hdr"><h1>🔢 有理数</h1><p class="sub">七年级上册 · 2 类题型共 10 题</p></header>
+<header class="hdr"><h1>🔢 有理数</h1><p class="sub">七年级上册 · 2 类题型共 10 题</p><a class="hdr-exam" href="test/7a-unit1.html">📝 单元测评卷</a></header>
 <div><a class="back-link" href="index.html">← 返回专题导航</a><a class="back-link" href="../index.html">🏠 回到首页</a></div>
 <div class="know-card"><h3>📖 知识要点与难点突破</h3><div class="rule"><b>正数与负数：</b>0 既不是正数也不是负数；正数&gt;0&gt;负数<br><b>有理数：</b>整数（正整数、0、负整数）和分数（正分数、负分数）统称有理数<br><b>数轴：</b>原点、正方向、单位长度三要素；右边的数总比左边的大<br><b>相反数：</b>只有符号不同的两个数互为相反数，0 的相反数是 0<br><b>绝对值：</b>数轴上表示数 a 的点到原点的距离；正数的绝对值是本身，负数的绝对值是它的相反数，0 的绝对值是 0<br><b>比较：</b>正数&gt;0&gt;负数；两个负数绝对值大的反而小</div></div>
 <div id="qContainer"></div>

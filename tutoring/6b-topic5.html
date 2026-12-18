@@ -42,12 +42,16 @@ body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;backgr
 .feedback .explain{margin-top:6px;font-size:12.5px;color:#555;line-height:1.6}
 .bt-home{display:block;width:fit-content;margin:18px auto 8px;padding:11px 26px;background:linear-gradient(135deg,#35d29a,#2f9df0);color:#fff;border:none;border-radius:999px;font-size:14px;font-weight:600;cursor:pointer;text-decoration:none;box-shadow:0 4px 14px rgba(47,157,240,.22)}
 .site-footer{text-align:center;padding:12px 0 22px;color:var(--l);font-size:.72rem;border-top:1px solid var(--border);margin-top:6px;width:100%}
+.hdr-exam{position:relative;display:inline-flex;align-items:center;gap:5px;margin-top:9px;padding:6px 16px;border-radius:999px;background:rgba(255,255,255,.96);color:#12805f;font-size:12.5px;font-weight:700;line-height:1.4;text-decoration:none;box-shadow:0 3px 10px rgba(15,60,90,.16);transition:transform .15s,box-shadow .15s}
+.hdr-exam:hover{transform:translateY(-1px);box-shadow:0 5px 14px rgba(15,60,90,.22)}
+.hdr-exam:active{transform:scale(.96)}
+@media print{.hdr-exam{display:none!important}}
 </style>
 </head><body>
 <div class="wrap">
-<header class="hdr"><h1>🗺️ 校园平面图</h1><p class="sub">六年级下册 · 2 类题型共 10 题</p></header>
+<header class="hdr"><h1>⚖️ 比例</h1><p class="sub">六年级下册 · 2 类题型共 10 题</p><a class="hdr-exam" href="test/6b-unit1.html">📝 单元测评卷</a></header>
 <div><a class="back-link" href="index.html">← 返回专题导航</a><a class="back-link" href="../index.html">🏠 回到首页</a></div>
-<div class="know-card"><h3>📖 知识要点与难点突破</h3><div class="rule"><b>比例尺:</b>图上距离:实际距离=比例尺。比例尺=图上1厘米代表实际多少厘米。按比例尺把实际尺寸缩小画在平面上。</div></div>
+<div class="know-card"><h3>📖 知识要点与难点突破</h3><div class="rule"><b>比:</b>两个数相除叫比,记作a:b。比的基本性质:前后项同乘同除比值不变。<br><b>比例:</b>表示两个比相等的式子。正比例比值一定;反比例乘积一定。</div></div>
 <div id="qContainer"></div>
 <a class="bt-home" href="index.html">← 返回专题导航</a>
 <footer class="site-footer">&copy; 两英豆豆教练</footer>
@@ -57,8 +61,8 @@ body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;backgr
 (function(){
 'use strict';
 const TOPICS = [
-{id:1, name:'比例尺', title:'题型1 · 比例尺', items:[{qid:'1', stem:'比例尺1:1000表示图上1厘米代表实际______厘米=______米。', ans:'1000,10', explain:'1:1000即实际1000厘米=10米'},{qid:'2', stem:'实际100米按1:2000画,图上应画______厘米。(100米=10000厘米,÷2000)', ans:'5', explain:'10000÷2000=5厘米'},{qid:'3', stem:'比例尺=图上距离______实际距离。(比/加)', ans:'比', explain:'比例尺是比'},{qid:'4', stem:'图上2厘米代表实际200米,比例尺是1:______。(200米=20000厘米)', ans:'10000', explain:'2:20000=1:10000'},{qid:'5', stem:'把校园缩小画在纸上,用的是( )比例尺。(缩小/放大)', ans:'缩小', explain:'平面图是缩小'}]},
-{id:2, name:'画图与计算', title:'题型2 · 画图与计算', items:[{qid:'1', stem:'操场实际长80米按1:2000画,图上长______厘米。(80米=8000厘米÷2000)', ans:'4', explain:'8000÷2000=4'},{qid:'2', stem:'图上1厘米代表实际50米,比例尺写作1:______。(50米=5000厘米)', ans:'5000', explain:'1:5000'},{qid:'3', stem:'实际距离=图上距离×( )。(比例尺分母/倍数)', ans:'比例尺分母', explain:'实际=图上×分母'},{qid:'4', stem:'比例尺1:500,图上3厘米代表实际______厘米=______米。', ans:'1500,15', explain:'3×500=1500厘米=15米'},{qid:'5', stem:'画平面图要先确定( )和指向。(比例尺/颜色)', ans:'比例尺', explain:'需比例尺'}]}
+{id:1, name:'比的意义与性质', title:'题型1 · 比的意义与性质', items:[{qid:'1', stem:'3 : 5表示( )÷5。(填3)', ans:'3', explain:'比即除,3:5=3÷5'},{qid:'2', stem:'化简4 : 8 = ______ : ______。(最简1:2)', ans:'1,2', explain:'同÷4得1:2'},{qid:'3', stem:'比的前项和后项同时乘2,比值( )。(不变/变大)', ans:'不变', explain:'比的基本性质'},{qid:'4', stem:'2/3 = ______ : 9。(填6,因2:3=6:9)', ans:'6', explain:'2:3=6:9'},{qid:'5', stem:'正方形的周长与边长成( )比例。(正/反)', ans:'正', explain:'比值为4一定,正比'}]},
+{id:2, name:'正比例与反比例', title:'题型2 · 正比例与反比例', items:[{qid:'1', stem:'单价一定,总价与数量成( )比例。(正/反)', ans:'正', explain:'总价÷数量=单价一定'},{qid:'2', stem:'路程一定,速度与时间成( )比例。(反/正)', ans:'反', explain:'速度×时间=路程一定'},{qid:'3', stem:'长方形面积一定,长与宽成( )比例。', ans:'反', explain:'长×宽=面积一定,反比'},{qid:'4', stem:'y/x=5(一定),y和x成( )比例。', ans:'正', explain:'比值一定正比'},{qid:'5', stem:'x×y=12(一定),x和y成( )比例。', ans:'反', explain:'乘积一定反比'}]}
 ];
 let currentTopic = 0;
 let currentItem = 0;
