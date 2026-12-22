@@ -75,6 +75,28 @@ body {
 .btn-glass:active { transform: scale(.96); }
 .btn-glass.btn-sm { padding: 5px 12px; font-size: 11.5px; }
 
+/* ---------- 顶部快捷入口：大九九乘法口诀表 / 平方立方表 ---------- */
+.quick-row { display: flex; gap: 12px; margin-bottom: 16px; }
+.quick-btn {
+  flex: 1 1 0; min-width: 0;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 13px 12px; border-radius: var(--radius);
+  background: var(--card); color: var(--text);
+  border: 1px solid var(--border); box-shadow: var(--shadow);
+  font-size: .92rem; font-weight: 700; line-height: 1.3;
+  text-decoration: none; white-space: nowrap;
+  transition: transform .15s, box-shadow .15s, border-color .15s;
+}
+.quick-btn .q-ico { font-size: 1.15rem; line-height: 1; flex: 0 0 auto; }
+.quick-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(47, 157, 240, .18); border-color: #bfdbfe; }
+.quick-btn:active { transform: scale(.98); }
+.quick-btn:focus-visible { outline: 2px solid var(--accent1); outline-offset: 2px; }
+@media (max-width: 420px) {
+  .quick-row { gap: 8px; }
+  .quick-btn { padding: 12px 8px; gap: 5px; font-size: .82rem; }
+  .quick-btn .q-ico { font-size: 1rem; }
+}
+
 /* ---------- Stage Card Grid ---------- */
 .stage-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
 .stage-card {
@@ -326,7 +348,7 @@ sup.math-sup {
 @media print {
   body { background: #fff; color: #000; }
   .container { max-width: none; padding: 0; margin: 0; }
-  .header, .q-tag, .next-area, .btn, .quiz-topbar, .progress-bar, .answer-area { display: none !important; }
+  .header, .q-tag, .next-area, .btn, .quiz-topbar, .progress-bar, .answer-area, .quick-row { display: none !important; }
   .q-page {
     box-shadow: none; border: none; border-radius: 0;
     padding: 12px 0; margin-bottom: 16px; min-height: auto;

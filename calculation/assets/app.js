@@ -340,6 +340,10 @@
         '<h1>🧮 计算专项训练</h1>' +
         '<p class="sub">填空作答 · 每阶20题 · 9阶分阶训练</p>' +
       '</div>' +
+      '<div class="quick-row">' +
+        '<a class="quick-btn" href="dajiujiu.html"><span class="q-ico">\uD83E\uDDEE</span>大九九乘法口诀表</a>' +
+        '<a class="quick-btn" href="pflf.html"><span class="q-ico">\uD83D\uDCD0</span>平方立方表</a>' +
+      '</div>' +
       '<div class="stage-grid">' + cards + '</div>';
     document.querySelectorAll('.stage-card').forEach(function (el) {
       el.addEventListener('click', function () { startQuiz(parseInt(this.dataset.stage)); });

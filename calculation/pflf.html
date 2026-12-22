@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>必背平方立方数 · 必背算式 · A4横向打印版</title>
+<style>
+  @page { size: A4 landscape; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: #e8ecef;
+    font-family: "SimSun", "宋体", "Songti SC", "Noto Serif CJK SC", serif;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .stage {
+    display: flex;
+    justify-content: center;
+    padding: 22px 12px 70px;
+    overflow-x: auto;
+  }
+  .sheet {
+    width: 297mm;
+    height: 210mm;
+    flex: 0 0 auto;
+    background: #fff;
+    padding: 13mm 14mm;
+    box-shadow: 0 6px 24px rgba(20, 40, 60, .16);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  table {
+    width: 100%;
+    height: 184mm;
+    table-layout: fixed;
+    border-collapse: collapse;
+    flex: 0 0 auto;
+  }
+  th, td {
+    border: 1.4px solid #1c1c1c;
+    text-align: center;
+    vertical-align: middle;
+    padding: 0;
+    white-space: nowrap;
+    color: #111;
+    font-family: inherit;
+  }
+  th {
+    height: 11mm;
+    font-size: 21pt;
+    font-weight: 700;
+    letter-spacing: .08em;
+    background: #e6f0fb;
+  }
+  td {
+    font-size: 19pt;
+    font-weight: 400;
+    line-height: 1.05;
+  }
+
+  .toolbar {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    display: flex;
+    gap: 10px;
+    z-index: 10;
+  }
+  .btn-print {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 18px;
+    border: 0;
+    border-radius: 999px;
+    background: #2e9e6b;
+    color: #fff;
+    font: 700 14px/1 "Microsoft YaHei", "PingFang SC", sans-serif;
+    letter-spacing: .5px;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(46, 158, 107, .35);
+    transition: background .15s, transform .1s;
+  }
+  .btn-print:hover { background: #268a5c; }
+  .btn-print:active { transform: scale(.97); }
+
+  .home-fab {
+    position: fixed;
+    left: 18px;
+    bottom: 18px;
+    z-index: 10;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 18px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #35d29a, #2f9df0);
+    color: #fff;
+    font: 700 14px/1 "Microsoft YaHei", "PingFang SC", sans-serif;
+    letter-spacing: .5px;
+    text-decoration: none;
+    box-shadow: 0 4px 14px rgba(47, 157, 240, .3);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .home-fab:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(47, 157, 240, .38); }
+  .home-fab:active { transform: scale(.97); }
+
+  @media (max-width: 420px) {
+    .home-fab { left: 12px; bottom: 14px; padding: 9px 13px; font-size: 12.5px; gap: 4px; }
+    .toolbar { right: 12px; bottom: 14px; }
+    .btn-print { padding: 9px 13px; font-size: 12.5px; gap: 4px; }
+  }
+
+  @media print {
+    html, body { background: #fff; }
+    .stage { display: block; padding: 0; overflow: visible; }
+    .sheet {
+      width: 297mm;
+      height: 210mm;
+      margin: 0;
+      padding: 13mm 14mm;
+      box-shadow: none;
+      overflow: hidden;
+      zoom: 1 !important;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+    .toolbar, .home-fab { display: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+  <main class="sheet">
+    <table aria-label="必背平方立方数与必背算式">
+      <colgroup><col><col><col><col></colgroup>
+      <tbody>
+      <tr class="sec"><th colspan="4">必背平方立方数</th></tr>
+            <tr><td>1²=1×1=1</td><td>1³=1×1×1=1</td><td>11²=11×11=121</td><td>15²=15×15=225</td></tr>
+            <tr><td>2²=2×2=4</td><td>2³=2×2×2=8</td><td>12²=12×12=144</td><td>25²=25×25=625</td></tr>
+            <tr><td>3²=3×3=9</td><td>3³=3×3×3=27</td><td>13²=13×13=169</td><td>35²=35×35=1225</td></tr>
+            <tr><td>4²=4×4=16</td><td>4³=4×4×4=64</td><td>14²=14×14=196</td><td>45²=45×45=2025</td></tr>
+            <tr><td>5²=5×5=25</td><td>5³=5×5×5=125</td><td>15²=15×15=225</td><td>55²=55×55=3025</td></tr>
+            <tr><td>6²=6×6=36</td><td>6³=6×6×6=216</td><td>16²=16×16=256</td><td>65²=65×65=4225</td></tr>
+            <tr><td>7²=7×7=49</td><td>7³=7×7×7=343</td><td>17²=17×17=289</td><td>75²=75×75=5625</td></tr>
+            <tr><td>8²=8×8=64</td><td>8³=8×8×8=512</td><td>18²=18×18=324</td><td>85²=85×85=7225</td></tr>
+            <tr><td>9²=9×9=81</td><td>9³=9×9×9=729</td><td>19²=19×19=361</td><td>95²=95×95=9025</td></tr>
+            <tr><td>10²=10×10=100</td><td>10³=10×10×10=1000</td></tr>
+      <tr class="sec"><th colspan="4">必背算式</th></tr>
+            <tr><td>2×5=10</td><td>1/2=0.5</td><td>8×375=3000</td><td>3/8=0.375</td></tr>
+            <tr><td>4×25=100</td><td>1/4=0.25</td><td>8×625=5000</td><td>5/8=0.625</td></tr>
+            <tr><td>4×75=300</td><td>3/4=0.75</td><td>8×875=7000</td><td>7/8=0.875</td></tr>
+            <tr><td>8×125=1000</td><td>1/8=0.125</td><td>3×37=111</td><td>111×111=12321</td></tr>
+      </tbody>
+    </table>
+  </main>
+</div>
+<a class="home-fab" href="index.html" title="返回计算专项训练主页">🏠 返回主页</a>
+<div class="toolbar">
+  <button type="button" class="btn-print" onclick="window.print()">🖨️ 打印 / 保存为 PDF</button>
+</div>
+<script>
+  // 屏幕浏览时按视口宽度等比缩小 A4 纸张；打印时 CSS 强制恢复 1:1
+  (function () {
+    var sheet = document.querySelector('.sheet');
+    function fit() {
+      sheet.style.zoom = '';
+      var avail = document.documentElement.clientWidth - 24;
+      var w = sheet.getBoundingClientRect().width;
+      if (w > avail) sheet.style.zoom = Math.max(.15, avail / w);
+    }
+    fit();
+    window.addEventListener('resize', fit);
+    window.addEventListener('beforeprint', function () { sheet.style.zoom = ''; });
+    window.addEventListener('afterprint', fit);
+  })();
+</script>
+</body>
+</html>
