@@ -1,268 +1,993 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-exam="t-practice021-1">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#2ebd85">
-<title>假设法特训 · 三阶思维练习</title>
+<title>三阶思维 · 假设法特训 · 练习卷（A4）</title>
 <style>
-  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+
+  @page { size: A4; margin: 0; }
+
+  :root{
+    --ink:#1a1d1a;
+    --sub:#5c655f;
+    --line:#c8cfc6;
+    --soft:#f5f7f3;
+    --brand:#2ebd85;
+    --blue:#2f9df0;
+  }
+
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
   body{
-    font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",sans-serif;
-    background:linear-gradient(180deg,#eefaf4 0%,#eef4fb 100%);
-    color:#33434b;min-height:100vh;display:flex;justify-content:center;align-items:flex-start;
-    padding:24px 16px calc(60px + env(safe-area-inset-bottom));
+    background:#e9ebe6;color:var(--ink);
+    font-family:"Times New Roman","Songti SC","SimSun",serif;
+    font-size:10pt;line-height:1.45;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact;
+    min-height:100vh;display:flex;flex-direction:column;align-items:center;
+    padding:56px 0 calc(96px + env(safe-area-inset-bottom));
   }
-  .app{width:100%;max-width:760px;display:flex;flex-direction:column;align-items:center;padding-bottom:80px}
-  .hero{
-    position:relative;width:100%;
-    background:linear-gradient(135deg,#35d29a 0%,#2f9df0 100%);
-    border-radius:22px;padding:26px 20px 22px;text-align:center;color:#fff;
-    overflow:hidden;box-shadow:0 14px 30px rgba(47,157,240,.25);
+
+  .sheet{
+    width:210mm;min-height:297mm;margin:0 auto;
+    padding:14mm 15mm 12mm;background:#fff;
+    box-shadow:0 4px 22px rgba(20,28,22,.13);position:relative;
+    display:flex;flex-direction:column;
   }
-  .hero::before,.hero::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.14)}
-  .hero::before{width:110px;height:110px;top:-36px;right:-28px}
-  .hero::after{width:64px;height:64px;bottom:-22px;left:-14px}
-  .hero .tag{position:relative;display:inline-block;background:rgba(255,255,255,.22);border-radius:20px;padding:3px 14px;font-size:12px;letter-spacing:2px;backdrop-filter:blur(4px)}
-  .hero h1{position:relative;font-size:22px;letter-spacing:1px;font-weight:800;margin-top:10px;text-shadow:0 2px 6px rgba(0,0,0,.12)}
-  .hero .sub{position:relative;margin-top:6px;font-size:11.5px;letter-spacing:3px;opacity:.92}
-  /* 工具条：进度 + 计时 + 错题本 */
-  .toolbar{width:100%;margin-top:14px;display:flex;gap:8px;align-items:center}
-  .prog{flex:1;background:#fff;border-radius:12px;padding:9px 12px;display:flex;align-items:center;gap:8px;box-shadow:0 4px 12px rgba(47,157,240,.08)}
-  .prog .bar{flex:1;height:7px;border-radius:7px;background:#eef3f8;overflow:hidden}
-  .prog .bar i{display:block;height:100%;width:0%;background:linear-gradient(90deg,#35d29a,#2f9df0);border-radius:7px;transition:width .3s}
-  .prog .txt{font-size:11px;color:#1fa873;font-weight:700;white-space:nowrap}
-  .timer{background:#fff;border-radius:12px;padding:9px 12px;display:flex;align-items:center;gap:5px;box-shadow:0 4px 12px rgba(47,157,240,.08);font-size:13px;font-weight:800;color:#1f2d3d;font-variant-numeric:tabular-nums;white-space:nowrap}
-  .timer .ico{font-size:14px}
-  .wrong-btn{border:none;cursor:pointer;background:#fff;border-radius:12px;padding:9px 12px;font-size:12.5px;font-weight:700;color:#b45309;font-family:inherit;box-shadow:0 4px 12px rgba(47,157,240,.08);white-space:nowrap;display:flex;align-items:center;gap:5px;transition:transform .12s}
-  .wrong-btn:active{transform:scale(.95)}
-  .wrong-btn .cnt{background:#f59e0b;color:#fff;border-radius:10px;padding:1px 7px;font-size:11px}
-  .q-card{width:100%;background:#fff;border-radius:16px;padding:16px;margin-top:14px;box-shadow:0 4px 14px rgba(47,157,240,.09)}
-  .q-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
-  .q-tag{background:linear-gradient(135deg,#35d29a,#2f9df0);color:#fff;font-size:12px;font-weight:700;border-radius:10px;padding:3px 12px;letter-spacing:1px}
-  .q-type{font-size:12px;color:#8aa09a;font-weight:600}
-  .q-stem{font-size:15px;font-weight:600;color:#1f2d3d;line-height:1.8}
-  .answer-row{display:flex;align-items:center;gap:8px;margin-top:12px}
-  .answer-row input{flex:1;border:2px solid #d7e3ef;border-radius:12px;padding:11px 14px;font-size:17px;font-weight:700;color:#1f2d3d;text-align:center;outline:none;background:#f8fbfe;min-width:0}
-  .answer-row input:focus{border-color:#2f9df0;background:#fff}
-  .answer-row .check{border:none;cursor:pointer;background:linear-gradient(135deg,#35d29a,#2f9df0);color:#fff;font-size:14px;font-weight:700;padding:12px 18px;border-radius:12px;font-family:inherit;flex-shrink:0;transition:transform .12s}
-  .answer-row .check:active{transform:scale(.95)}
-  .fb{display:none;margin-top:10px;padding:11px 13px;border-radius:12px;font-size:13.5px;line-height:1.8}
-  .fb.ok{display:block;background:#e9f9f0;color:#0f9d58;border:1px solid #b7e6cd}
-  .fb.no{display:block;background:#fef2f2;color:#dc2626;border:1px solid #fecaca}
-  .fb .ans{font-weight:800}
-  .fb .ex{display:block;margin-top:6px;color:#4a6076;font-size:12.5px}
-  .btn-row{display:flex;gap:10px;margin-top:20px;width:100%}
-  .link-btn{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:12px 10px;background:#fff;color:#1fa873;border:1.5px solid #2ebd85;border-radius:999px;font-size:14px;font-weight:700;text-decoration:none;box-shadow:0 4px 12px rgba(46,158,107,.12);transition:transform .15s;touch-action:manipulation}
-  .link-btn:active{transform:scale(.95)}
-  footer{width:100%;margin-top:18px;text-align:center;font-size:12px;color:#a8bcb4;letter-spacing:1px}
-  .coach-tip{position:relative;display:inline-block;cursor:pointer;-webkit-tap-highlight-color:transparent}
-  .coach-tip .tip{visibility:hidden;opacity:0;position:absolute;bottom:145%;left:50%;transform:translateX(-50%) translateY(4px);background:linear-gradient(135deg,#35d29a,#2f9df0);color:#fff;padding:7px 14px;border-radius:10px;font-size:12.5px;font-weight:700;white-space:nowrap;letter-spacing:.5px;z-index:99;pointer-events:none;box-shadow:0 6px 18px rgba(47,157,240,.35);transition:opacity .2s ease,transform .2s ease,visibility .2s}
-  .coach-tip .tip::after{content:"";position:absolute;top:100%;left:50%;transform:translateX(-50%);border:6px solid transparent;border-top-color:#2f9df0}
-  .coach-tip:hover .tip,.coach-tip:active .tip,.coach-tip:focus .tip{visibility:visible;opacity:1;transform:translateX(-50%) translateY(0)}
-  /* 错题本弹窗 */
-  .wrong-mask{position:fixed;inset:0;z-index:9990;background:rgba(15,28,42,.6);display:none;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(3px)}
-  .wrong-mask.open{display:flex}
-  .wrong-box{width:100%;max-width:520px;max-height:92vh;background:#fff;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,.4);animation:pop .2s ease}
+
+  /* ---------- 左上角：返回课程 ---------- */
+  .float-left{position:fixed;left:16px;top:14px;z-index:9100}
+  /* ---------- 右上角：保存错题 JPG + 打印 / 存为 PDF ---------- */
+  .float-right{position:fixed;right:16px;top:14px;z-index:9100;display:flex;gap:8px;
+    align-items:center;justify-content:flex-end;flex-wrap:wrap;max-width:calc(100vw - 180px)}
+  .float-btn{
+    border:1px solid #c8cfc6;background:#fff;color:#2b312c;border-radius:999px;
+    padding:8px 14px;font-family:"Heiti SC","Microsoft YaHei",sans-serif;
+    font-size:11.5px;font-weight:700;cursor:pointer;text-decoration:none;
+    display:inline-flex;align-items:center;gap:5px;white-space:nowrap;
+    box-shadow:0 3px 12px rgba(20,46,34,.10);transition:transform .12s,border-color .15s,background .15s;
+    touch-action:manipulation;
+  }
+  .float-btn:hover{border-color:var(--brand);background:#f2fbf7;color:#128a5f}
+  .float-btn:active{transform:scale(.95)}
+  .float-btn.jpg{border-color:var(--brand);color:#128a5f;background:#effaf5}
+  .float-btn.pdf{border-color:var(--blue);color:#1c74bd;background:#eef6fd}
+
+  /* ---------- 卷头（参照 j-circle.html） ---------- */
+  .doc-head{text-align:center;border-bottom:1.6pt solid var(--ink);padding-bottom:5px}
+  .kicker{
+    font-family:"Heiti SC","Microsoft YaHei","SimHei",sans-serif;
+    font-size:7.8pt;letter-spacing:4px;color:#7b847d;margin-bottom:1px;
+  }
+  h1{font-family:"Heiti SC","Microsoft YaHei","SimHei",sans-serif;
+    font-size:16.5pt;font-weight:700;letter-spacing:2px;margin:0 0 3px;line-height:1.26;}
+  h1 .h1-tag{font-size:10.5pt;font-weight:400;letter-spacing:1px;color:var(--sub);margin-left:5px}
+  .doc-sub{font-size:8.8pt;color:var(--sub);letter-spacing:.5px;margin:0}
+
+  .meta{display:flex;justify-content:space-between;gap:12px;font-size:9.2pt;color:#2b312c;
+    padding:6px 2px 5px;border-bottom:1px dashed #b5bdb4;margin-bottom:6px;flex-wrap:wrap}
+  .meta i{font-style:normal;display:inline-block;min-width:70px;border-bottom:1px solid #6d766f;height:13px;vertical-align:-2px}
+  .meta-val{display:none}
+  .meta .meta-right{display:inline-flex;align-items:baseline;gap:26px;flex-wrap:wrap}
+  .meta .meta-right > span{display:inline-flex;align-items:baseline;gap:6px;white-space:nowrap}
+  .meta .meta-right > span::after{
+    content:"";display:inline-block;width:40px;height:13px;vertical-align:-2px;
+    border-bottom:1px solid #6d766f;
+  }
+  .meta .meta-label{font-family:"Heiti SC","Microsoft YaHei",sans-serif;font-size:8.4pt;color:var(--sub)}
+
+  .notice{border:1px solid #d5dbd2;background:var(--soft);padding:3px 8px;
+    font-size:8.2pt;color:#4b544d;line-height:1.55}
+  .notice b{font-weight:700}
+
+  /* ---------- 大题 ---------- */
+  h2.sec{font-family:"Heiti SC","Microsoft YaHei","SimHei",sans-serif;
+    font-size:10.6pt;font-weight:700;letter-spacing:.4px;
+    margin:6px 0 4px;padding-bottom:2px;border-bottom:1px solid #9aa49b;
+    display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+  h2.sec em{font-style:normal;font-family:"Times New Roman","SimSun",serif;font-size:8.6pt;font-weight:400;color:var(--sub)}
+
+  /* ---------- 题目（纵向均匀铺满 A4 整页） ---------- */
+  .q-list{flex:1;display:flex;flex-direction:column;justify-content:space-between}
+  .q{font-size:10.2pt;margin:0;break-inside:avoid;page-break-inside:avoid}
+  .q .no{font-weight:700;margin-right:14px}
+  .q-stem{font-family:"Times New Roman","Songti SC","SimSun",serif}
+  .answer-row{display:flex;align-items:baseline;gap:8px;margin:2px 0 0 18px}
+  .answer-row input{
+    width:70mm;max-width:70%;border:none;border-bottom:1.4px solid #5d665f;
+    background:transparent;border-radius:0;padding:1px 4px;outline:none;
+    font-family:"Times New Roman","Songti SC","SimSun",serif;font-size:10.2pt;
+    color:var(--ink);text-align:center;height:19px;
+  }
+  .answer-row input:focus{border-bottom-color:var(--brand);background:#f2fbf7}
+  .answer-row input[readonly]{border-bottom-style:dashed;opacity:.85;background:transparent}
+  .answer-row input[readonly].is-wrong{border-bottom-color:#dc2626;color:#dc2626}
+  .answer-row input[readonly].is-right{border-bottom-color:var(--brand);color:#0f9d58}
+
+  .q-verdict{display:none;font-family:"Heiti SC","Microsoft YaHei",sans-serif;font-size:8pt;font-weight:700}
+  .q-verdict.show{display:inline}
+  .q-verdict.ok{color:#0f9d58}
+  .q-verdict.no{color:#dc2626}
+  .q-verdict.na{color:#7b847d}
+  .fb{display:none;margin:3px 0 4px 18px;padding:3px 8px;border-left:2px solid #c8cfc6;
+    font-family:"Heiti SC","Microsoft YaHei",sans-serif;font-size:8.4pt;line-height:1.55;color:#4a6076}
+  .fb.show{display:block;background:var(--soft);border-left-color:#9aa49b}
+  .fb b{color:var(--ink)}
+  .fb .ans{font-weight:800;color:#0f9d58}
+
+
+  /* ---------- 分数与上标 ---------- */
+  .q-stem sup{font-size:.72em;vertical-align:super}
+  .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.8em;line-height:1.15;margin:0 2px}
+  .mix .fr{margin-left:-2px}
+  .fr i{font-style:normal;border-bottom:1.5px solid currentColor;padding:0 3px}
+  .sheet + .sheet{margin-top:16px}
+
+  /* ---------- 页底一键提交面板 ---------- */
+  .submit-panel{
+    width:210mm;margin:14px auto 0;background:#fff;border:1px solid #c8cfc6;border-radius:10px;
+    padding:12px 16px;box-shadow:0 4px 16px rgba(20,46,34,.08);
+    display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+    font-family:"Heiti SC","Microsoft YaHei",sans-serif;
+  }
+  .sp-left{flex:1;min-width:220px}
+  .sp-title{font-size:11pt;font-weight:800;color:var(--ink);margin:0 0 3px}
+  .sp-sub{font-size:9pt;color:var(--sub);margin:0 0 7px}
+  .sp-bar{height:6px;border-radius:6px;background:#e8eee8;overflow:hidden}
+  .sp-bar i{display:block;height:100%;width:0%;background:linear-gradient(90deg,#35d29a,#2f9df0);border-radius:6px;transition:width .3s}
+  .sp-actions{display:flex;gap:8px;flex-wrap:wrap}
+  .sp-btn{border:1px solid #c8cfc6;border-radius:999px;padding:9px 16px;cursor:pointer;
+    font-family:inherit;font-size:10pt;font-weight:700;white-space:nowrap;transition:transform .12s;
+    touch-action:manipulation}
+  .sp-btn:active{transform:scale(.96)}
+  .sp-btn.primary{border-color:var(--brand);background:linear-gradient(135deg,#35d29a,#2f9df0);color:#fff;
+    box-shadow:0 4px 12px rgba(47,157,240,.22)}
+  .sp-btn.ghost{background:#f5f7f3;color:var(--sub)}
+
+  .screen-tip{width:210mm;margin:14px auto 0;font-family:"Heiti SC","Microsoft YaHei",sans-serif;
+    font-size:9pt;color:#68716a;text-align:center}
+  .paper-foot{width:210mm;margin:8px auto 0;display:flex;justify-content:center;align-items:center;
+    font-family:"Heiti SC","Microsoft YaHei",sans-serif;font-size:8.5pt;color:#7b847d;flex-wrap:wrap;gap:6px}
+  /* ---------- 分析报告弹窗（A4 试卷视觉） ---------- */
+  .report-mask{position:fixed;inset:0;z-index:9500;background:rgba(15,28,42,.6);
+    display:none;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(3px)}
+  .report-mask.open{display:flex}
+  .report-box{width:100%;max-width:760px;max-height:92vh;background:#fff;border-radius:14px;
+    overflow:hidden;display:flex;flex-direction:column;box-shadow:0 24px 66px rgba(0,0,0,.38);
+    animation:pop .2s ease}
   @keyframes pop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
-  .wrong-head{display:flex;align-items:center;justify-content:space-between;padding:13px 16px;background:linear-gradient(120deg,#f59e0b,#ef7c3a);color:#fff;font-size:15px;font-weight:800}
-  .wrong-close{border:none;cursor:pointer;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.22);color:#fff;font-size:16px;display:flex;align-items:center;justify-content:center}
-  .wrong-body{flex:1;overflow-y:auto;padding:14px 16px}
-  .w-item{border:1.5px solid #fecaca;background:#fff8f8;border-radius:12px;padding:12px;margin-top:10px}
-  .w-item:first-child{margin-top:0}
-  .w-no{display:inline-block;background:#f04438;color:#fff;font-size:11px;font-weight:700;border-radius:8px;padding:2px 9px;margin-bottom:6px}
-  .w-stem{font-size:13.5px;font-weight:600;color:#1f2d3d;line-height:1.7}
-  .w-line{font-size:12.5px;margin-top:6px;line-height:1.7}
-  .w-line b{font-weight:800}
-  .w-ua{color:#dc2626}
-  .w-ans{color:#0f9d58}
-  .w-ex{background:#f1f5f9;border-radius:8px;padding:7px 9px;font-size:12px;color:#4a6076;margin-top:8px;line-height:1.6}
-  .wrong-empty{text-align:center;color:#8aa09a;font-size:14px;padding:40px 0;line-height:2}
-  .wrong-actions{display:flex;gap:10px;padding:12px 16px;border-top:1px solid #eef1f5}
-  .act-btn{flex:1;border:none;border-radius:999px;padding:12px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;transition:transform .12s}
-  .act-btn:active{transform:scale(.95)}
-  .act-print{background:linear-gradient(135deg,#35d29a,#2f9df0);color:#fff}
-  .act-clear{background:#f1f5f9;color:#7a8ba0}
-  /* 打印容器（A4 专用） */
+  .rep-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;
+    padding:16px 20px 12px;border-bottom:1.6pt solid var(--ink);
+    font-family:"Heiti SC","Microsoft YaHei",sans-serif}
+  .rep-kicker{font-size:8pt;letter-spacing:4px;color:#7b847d;margin-bottom:3px}
+  .rep-head h2{font-size:16pt;font-weight:700;letter-spacing:1px;margin:0;color:var(--ink)}
+  .rep-meta{font-size:9pt;color:var(--sub);margin:4px 0 0}
+  .rep-close{border:none;cursor:pointer;width:30px;height:30px;border-radius:50%;background:var(--soft);
+    color:var(--sub);font-size:15px;display:flex;align-items:center;justify-content:center;flex:none}
+  .rep-body{flex:1;overflow-y:auto;padding:16px 20px;font-family:"Heiti SC","Microsoft YaHei",sans-serif}
+  .rep-hero{display:flex;gap:18px;align-items:center;flex-wrap:wrap;padding:12px 14px;
+    background:var(--soft);border:1px solid #d5dbd2;border-radius:8px;margin-bottom:14px}
+  .rep-ring{position:relative;width:110px;height:110px;flex:none}
+  .rep-ring svg{width:110px;height:110px}
+  .rep-ring .track{fill:none;stroke:#dde6df;stroke-width:10}
+  .rep-ring .fill{fill:none;stroke:var(--brand);stroke-width:10;stroke-linecap:round}
+  .rep-ring-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .rep-ring-center strong{font-size:24px;line-height:1.1;color:var(--ink)}
+  .rep-ring-center span{font-size:9pt;color:var(--sub)}
+  .rep-hero-main{flex:1;min-width:220px}
+  .rep-grade-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .rep-badge{background:var(--brand);color:#fff;border-radius:999px;padding:3px 12px;font-size:10pt;font-weight:800}
+  .rep-grade-row h3{font-size:12pt;font-weight:700;margin:0;color:var(--ink)}
+  .rep-comment{font-size:10pt;color:var(--sub);line-height:1.8;margin:7px 0 10px}
+  .rep-sheet-scores{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:8px;
+    font-size:8.6pt;color:var(--sub)}
+  .rep-sheet-scores b{font-size:10.5pt;color:var(--ink);font-variant-numeric:tabular-nums}
+  .rep-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .rep-kpi{background:#fff;border:1px solid #d5dbd2;border-radius:6px;padding:6px 8px;text-align:center}
+  .rep-kpi span{display:block;font-size:8.5pt;color:var(--sub)}
+  .rep-kpi strong{display:block;font-size:12pt;color:var(--ink);margin-top:2px}
+  .rep-sec{margin-top:14px}
+  .rep-h3{font-size:11pt;font-weight:800;color:var(--ink);border-bottom:1px solid #9aa49b;
+    padding-bottom:3px;margin:0 0 8px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+  .rep-h3 small{font-size:8.5pt;font-weight:400;color:var(--sub)}
+  .rep-kp-row{display:flex;align-items:center;gap:8px;padding:5px 0;font-size:9.5pt;border-bottom:1px dashed #e2e8e2}
+  .rep-kp-name{flex:0 0 110px;color:var(--ink);font-weight:600}
+  .rep-bar{flex:1;height:7px;border-radius:6px;background:#e8eee8;overflow:hidden}
+  .rep-bar i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#35d29a,#2f9df0)}
+  .rep-bar i.low{background:#e17f7f}
+  .rep-kp-meta{flex:0 0 66px;text-align:right;color:var(--sub);font-variant-numeric:tabular-nums}
+  .rep-kp-state{flex:0 0 48px;text-align:right;font-size:8.5pt;font-weight:700}
+  .rep-kp-state.good{color:#0f9d58}.rep-kp-state.mid{color:#2f9df0}.rep-kp-state.low{color:#dc2626}
+  .rep-q-list{display:flex;flex-direction:column;gap:6px}
+  .rep-q{border:1px solid #d5dbd2;border-radius:7px;overflow:hidden}
+  .rep-q.wrong{border-color:#f0c8c8}
+  .rep-q summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;
+    padding:8px 10px;font-size:10pt;background:#fbfcfa;flex-wrap:wrap}
+  .rep-q summary::-webkit-details-marker{display:none}
+  .rep-q-no{font-weight:800;color:var(--ink)}
+  .rep-q-kp{font-size:8.5pt;color:var(--sub);background:var(--soft);border:1px solid #d5dbd2;border-radius:4px;padding:1px 6px}
+  .rep-q-status{margin-left:auto;font-size:9pt;font-weight:700}
+  .rep-q-status.ok{color:#0f9d58}.rep-q-status.no{color:#dc2626}.rep-q-status.na{color:#7b847d}
+  .rep-q-body{padding:9px 12px;border-top:1px dashed #d5dbd2;font-size:9.5pt;line-height:1.8}
+  .rep-cmp{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+  .rep-tag{color:var(--sub);font-size:8.8pt}
+  .rep-val{font-weight:800}
+  .rep-val.ok{color:#0f9d58}.rep-val.no{color:#dc2626}.rep-val.na{color:#7b847d}
+  .rep-q-body .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.8em;line-height:1.15;margin:0 2px}
+  .rep-q-body .mix .fr{margin-left:-2px}
+  .rep-q-body .fr i{font-style:normal;border-bottom:1.5px solid currentColor;padding:0 3px}
+  .rep-q-body sup{font-size:.72em;vertical-align:super}
+  .rep-sol{margin:4px 0 0;color:#4a6076;font-size:9pt;border-top:1px dashed #e2e8e2;padding-top:5px}
+  .rep-note{font-size:8.5pt;color:#7b847d;line-height:1.7;margin:12px 0 0}
+  .rep-foot{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;padding:12px 20px;
+    border-top:1px solid #d5dbd2;background:#fbfcfa}
+  .rep-foot .sp-btn{padding:8px 14px;font-size:9.5pt}
+  .jpg-toast{position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom));
+    transform:translateX(-50%) translateY(12px);z-index:10000;
+    background:linear-gradient(135deg,#35d29a,#2f9df0);color:#fff;padding:10px 20px;
+    border-radius:999px;font-size:13px;font-weight:700;box-shadow:0 8px 24px rgba(47,157,240,.32);
+    opacity:0;pointer-events:none;transition:opacity .22s,transform .22s;white-space:nowrap;
+    max-width:90vw;overflow:hidden;text-overflow:ellipsis;font-family:"Heiti SC","Microsoft YaHei",sans-serif}
+  .jpg-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
   #printHost{display:none}
   @media print{
-    @page{size:A4 portrait;margin:12mm}
-    body > .app, body > .wrong-mask{display:none !important}
-    #printHost{display:block !important;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:#000}
-    .print-head{text-align:center;border-bottom:2.5px solid #000;padding-bottom:8px;margin-bottom:14px}
-    .print-head h2{font-size:20px;margin:0 0 4px;letter-spacing:1px}
-    .print-head p{font-size:11.5px;color:#333;margin:2px 0;line-height:1.6}
-    .print-item{border:1.2px solid #999;border-radius:6px;padding:10px 12px;margin-bottom:10px;page-break-inside:avoid;line-height:1.6}
-    .print-no{font-size:12px;font-weight:800;margin-bottom:4px}
-    .print-stem{font-size:13px;margin-bottom:4px}
-    .print-line{font-size:12px;margin-top:3px}
-    .print-ex{font-size:11.5px;color:#444;margin-top:6px;border-top:1px dashed #bbb;padding-top:5px}
-    .print-blank{font-size:13px;margin-top:10px;padding:4px 0;font-weight:700}
+    @page{size:A4 portrait;margin:0}
+    body{display:block;background:#fff;padding:0}
+    .float-left,.float-right,.submit-panel,.screen-tip,.paper-foot,.report-mask,.jpg-toast{display:none !important}
+    .sheet{width:210mm;min-height:282mm;margin:0;padding:14mm 15mm 12mm;box-shadow:none;page-break-after:always;break-after:page}
+    .sheet-last{page-break-after:auto;break-after:auto}
+    body[data-print-mode="report"] .sheet{display:none !important}
+    body[data-print-mode="report"] #printHost{
+      display:block !important;width:210mm;min-height:297mm;padding:14mm 15mm 12mm;
+      color:#1a1d1a;background:#fff;
+      font-family:"Times New Roman","Songti SC","SimSun",serif;font-size:10.2pt;line-height:1.45;
+      -webkit-print-color-adjust:exact;print-color-adjust:exact;
+    }
+    body[data-print-mode="report"] #printHost .j-kicker{font-family:"Heiti SC","Microsoft YaHei",sans-serif;font-size:7.8pt;letter-spacing:4px;color:#7b847d;text-align:center;margin-bottom:1px}
+    body[data-print-mode="report"] #printHost .j-doc-head{text-align:center;border-bottom:1.6pt solid #1a1d1a;padding-bottom:5px;margin-bottom:6px}
+    body[data-print-mode="report"] #printHost .j-doc-head h2{font-family:"Heiti SC","Microsoft YaHei",sans-serif;font-size:15pt;font-weight:700;letter-spacing:1.5px;margin:0 0 3px}
+    body[data-print-mode="report"] #printHost .j-doc-head p{font-size:8.8pt;color:#5c655f;margin:0}
+    body[data-print-mode="report"] #printHost .j-meta{display:flex;justify-content:space-between;font-size:9.2pt;color:#2b312c;padding:6px 2px 5px;border-bottom:1px dashed #b5bdb4;margin-bottom:6px}
+    body[data-print-mode="report"] #printHost .j-notice{border:1px solid #d5dbd2;background:#f5f7f3;padding:4px 8px;font-size:8.2pt;color:#4b544d;line-height:1.55;margin-bottom:6px}
+    body[data-print-mode="report"] #printHost .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.8em;line-height:1.15;margin:0 2px}
+    body[data-print-mode="report"] #printHost .mix .fr{margin-left:-2px}
+    body[data-print-mode="report"] #printHost .fr i{font-style:normal;border-bottom:1.5px solid currentColor;padding:0 3px}
+    body[data-print-mode="report"] #printHost sup{font-size:.72em;vertical-align:super}
+    body[data-print-mode="report"] #printHost .j-sec{font-family:"Heiti SC","Microsoft YaHei",sans-serif;font-size:10.6pt;font-weight:700;margin:6px 0 4px;padding-bottom:2px;border-bottom:1px solid #9aa49b}
+    body[data-print-mode="report"] #printHost .j-q{font-size:10pt;margin:0 0 5px;break-inside:avoid;page-break-inside:avoid}
+    body[data-print-mode="report"] #printHost .j-ansbar{border-top:1px dashed #a9b2aa;margin-top:3px;padding-top:3px;font-size:8.4pt;color:#414a43}
+    body[data-print-mode="report"] #printHost .j-ansbar .j-ok{color:#0f9d58;font-weight:700}
+    body[data-print-mode="report"] #printHost .j-ansbar .j-no{color:#dc2626;font-weight:700}
+    body[data-print-mode="report"] #printHost .j-foot{margin-top:10px;padding-top:5px;border-top:1px solid #c8cfc6;display:flex;justify-content:space-between;font-size:7.6pt;color:#7b847d;font-family:"Heiti SC","Microsoft YaHei",sans-serif}
+  }
+  @media screen and (max-width:900px){
+    .sheet,.submit-panel,.screen-tip,.paper-foot{width:auto;margin:10px}
+  }
+  @media screen and (max-width:640px){
+    body{padding:68px 0 calc(110px + env(safe-area-inset-bottom))}
+    .float-left,.float-right{top:8px}
+    .float-left{left:8px}.float-right{right:8px;max-width:calc(100vw - 120px)}
+    .float-btn{padding:6px 10px;font-size:10.5px}
+    .sheet{margin:8px;padding:11mm 6mm 10mm}
+    .doc-head h1{font-size:15pt;line-height:1.36;letter-spacing:.4px;text-wrap:balance}
+    h1 .h1-tag{display:block;margin:2px 0 0;font-size:9.5pt}
+    .notice,.q,.fb{overflow-wrap:anywhere}
+    .answer-row{margin-left:10px;flex-wrap:wrap}
+    .answer-row input{width:150px}
+    .fb{margin-left:10px}
+    .rep-kpis{grid-template-columns:repeat(2,1fr)}
+    .rep-kp-name{flex-basis:80px}
+    .submit-panel{padding:10px 12px}
+  }
+
+</style>
+<!-- embed-host: 仅在训练主页 iframe 中优化屏幕阅读；打印样式保持原样 -->
+<style id="embed-host-style">
+  @media screen {
+    body { background: #eef3f1; }
+    .sheet { box-shadow: 0 2px 6px rgba(20, 46, 34, .06), 0 22px 48px -18px rgba(20, 46, 34, .24); }
+    .screen-tip { display: none; }
   }
 </style>
 </head>
-<body>
-<div class="app">
-  <header class="hero">
-    <span class="tag">三阶数学思维课 · 假设法特训</span>
-    <h1>假设法特训 · 练习</h1>
-    <div class="sub">填空题 6 题 · 即时判分</div>
+<body data-print-mode="sheet">
+
+<!-- 左上角悬浮：返回课程 -->
+<div class="float-left"><a class="float-btn" href="index.html">← 返回课程</a></div>
+<!-- 右上角悬浮：保存错题 JPG + 打印 / 存为 PDF -->
+<div class="float-right">
+  <button type="button" class="float-btn jpg" id="btnSaveJpg" title="提交后一键保存错题为 JPG 图片">📸 保存错题 JPG</button>
+  <button type="button" class="float-btn pdf" id="btnPdf" title="打印当前 A4 试卷或另存为 PDF">📄 打印 / 存为 PDF</button>
+</div>
+
+<section class="sheet sheet-last">
+
+  <header class="doc-head">
+    <div class="kicker">M A T H E M A T I C S</div>
+    <h1><span class="h1-main">三阶思维</span> <span class="h1-tag">假设法特训 · 练习卷</span></h1>
+    <p class="doc-sub">三阶数学思维课 · 思维训练 · 全卷 6 题 · 满分 100 分</p>
   </header>
 
-  <div class="toolbar">
-    <div class="prog"><div class="bar"><i id="progBar"></i></div><div class="txt" id="progTxt">0 / 20</div></div>
-    <div class="timer"><span class="ico">⏱</span><span id="timerNum">00:00</span></div>
-    <button class="wrong-btn" id="wrongBtn">📕 错题本 <span class="cnt" id="wrongCnt">0</span></button>
+  <div class="meta">
+    <div>姓名 <i></i></div>
+    <div class="meta-right"><span><span class="meta-label">用时</span> <span class="meta-val" id="timerNum">00:00</span></span><span><span class="meta-label">正确率</span> <span class="meta-val" id="rateNum">—</span></span><span><span class="meta-label">得分</span> <span class="meta-val" id="scoreNum">—</span></span></div>
   </div>
 
-      <div class="q-card" data-a="10,30" data-ex="设2分x：2x+5(40−x)=170，x=10；5分30枚。">
-      <div class="q-head"><span class="q-tag">第 1 题</span><span class="q-type">✏️ 填空题</span></div>
-      <div class="q-stem">孙佳有2分、5分硬币共40枚，一共1元7角。两种硬币各有多少枚？</div>
-      <div class="answer-row"><input type="text" inputmode="text" placeholder="填入答案（多个用逗号分隔）" autocomplete="off"><button class="check">确认</button></div>
-      <div class="fb"></div>
-    </div>
-    <div class="q-card" data-a="3,8" data-ex="假设全小船44人，差6人，每只大船多2人：大船3只，小船8只。">
-      <div class="q-head"><span class="q-tag">第 2 题</span><span class="q-type">✏️ 填空题</span></div>
-      <div class="q-stem">50名同学划船，共坐11只船，大船坐6人、小船坐4人。大船和小船各几只？</div>
-      <div class="answer-row"><input type="text" inputmode="text" placeholder="填入答案（多个用逗号分隔）" autocomplete="off"><button class="check">确认</button></div>
-      <div class="fb"></div>
-    </div>
-    <div class="q-card" data-a="15" data-ex="设对x：5x−3(20−x)=60，x=15。">
-      <div class="q-head"><span class="q-tag">第 3 题</span><span class="q-type">✏️ 填空题</span></div>
-      <div class="q-stem">猜谜比赛20道题，猜对得5分、猜错倒扣3分，小明得60分。他猜对了几道？</div>
-      <div class="answer-row"><input type="text" inputmode="text" placeholder="填入答案（多个用逗号分隔）" autocomplete="off"><button class="check">确认</button></div>
-      <div class="fb"></div>
-    </div>
-    <div class="q-card" data-a="96" data-ex="x/16−x/48=4，x=96。">
-      <div class="q-head"><span class="q-tag">第 4 题</span><span class="q-type">✏️ 填空题</span></div>
-      <div class="q-stem">一批货物用大卡车装要16辆，用小卡车装要48辆，大卡车比小卡车每辆多装4吨。这批货物有多少吨？</div>
-      <div class="answer-row"><input type="text" inputmode="text" placeholder="填入答案（多个用逗号分隔）" autocomplete="off"><button class="check">确认</button></div>
-      <div class="fb"></div>
-    </div>
-    <div class="q-card" data-a="400" data-ex="x/50−x/80=3，x=400。">
-      <div class="q-head"><span class="q-tag">第 5 题</span><span class="q-type">✏️ 填空题</span></div>
-      <div class="q-stem">一堆黄沙，大汽车运需50次、小汽车运需80次，每辆大汽车比小汽车多运3吨。这堆黄沙有多少吨？</div>
-      <div class="answer-row"><input type="text" inputmode="text" placeholder="填入答案（多个用逗号分隔）" autocomplete="off"><button class="check">确认</button></div>
-      <div class="fb"></div>
-    </div>
-    <div class="q-card" data-a="630" data-ex="x/30−x/35=3，x=630。">
-      <div class="q-head"><span class="q-tag">第 6 题</span><span class="q-type">✏️ 填空题</span></div>
-      <div class="q-stem">一批钢材，小车装要35辆、大车装只要30辆，每辆小车比大车少装3吨。这批钢材有多少吨？</div>
-      <div class="answer-row"><input type="text" inputmode="text" placeholder="填入答案（多个用逗号分隔）" autocomplete="off"><button class="check">确认</button></div>
-      <div class="fb"></div>
-    </div>
-  <div class="btn-row">
-    <a class="link-btn" href="index.html">🎬 返回课程</a>
+  <div class="notice">
+    <b>说明：</b>本卷 6 题选自《豆豆教练三阶数学思维课配套练习题》应用题专题 · 假设法特训，覆盖假设法、倒扣型、工程建模等题型。在每题横线上填写结果，完成后到页底点击「一键提交 · 生成分析报告」，系统自动批阅并生成整卷分析报告；右上角可一键保存错题 JPG 或打印 / 另存为 PDF。
   </div>
-  <footer>© 2026 <span class="coach-tip" tabindex="0">两英豆豆教练<span class="tip">微信号 ddtt0754</span></span></footer>
+
+  <h2 class="sec"><span>（共 6 题，满分 100 分）</span><em>只填结果，不写单位</em></h2>
+
+  <div class="q-list">
+  <div class="q" data-a="10,30" data-show="10，30" data-t="假设法" data-ex="设2分x：2x+5(40−x)=170，x=10；5分30枚。">
+    <span class="no">1.</span><span class="q-stem">孙佳有2分、5分硬币共40枚，一共1元7角。两种硬币各有多少枚？</span>
+    <div class="answer-row"><span>答：</span><input type="text" inputmode="text" autocomplete="off"><span class="q-verdict"></span></div>
+    <div class="fb"></div>
+  </div>
+  <div class="q" data-a="3,8" data-show="3，8" data-t="假设法" data-ex="假设全小船44人，差6人，每只大船多2人：大船3只，小船8只。">
+    <span class="no">2.</span><span class="q-stem">50名同学划船，共坐11只船，大船坐6人、小船坐4人。大船和小船各几只？</span>
+    <div class="answer-row"><span>答：</span><input type="text" inputmode="text" autocomplete="off"><span class="q-verdict"></span></div>
+    <div class="fb"></div>
+  </div>
+  <div class="q" data-a="15" data-show="15" data-t="倒扣型" data-ex="设对x：5x−3(20−x)=60，x=15。">
+    <span class="no">3.</span><span class="q-stem">猜谜比赛20道题，猜对得5分、猜错倒扣3分，小明得60分。他猜对了几道？</span>
+    <div class="answer-row"><span>答：</span><input type="text" inputmode="text" autocomplete="off"><span class="q-verdict"></span></div>
+    <div class="fb"></div>
+  </div>
+  <div class="q" data-a="96" data-show="96" data-t="工程建模" data-ex="x/16−x/48=4，x=96。">
+    <span class="no">4.</span><span class="q-stem">一批货物用大卡车装要16辆，用小卡车装要48辆，大卡车比小卡车每辆多装4吨。这批货物有多少吨？</span>
+    <div class="answer-row"><span>答：</span><input type="text" inputmode="text" autocomplete="off"><span class="q-verdict"></span></div>
+    <div class="fb"></div>
+  </div>
+  <div class="q" data-a="400" data-show="400" data-t="工程建模" data-ex="x/50−x/80=3，x=400。">
+    <span class="no">5.</span><span class="q-stem">一堆黄沙，大汽车运需50次、小汽车运需80次，每辆大汽车比小汽车多运3吨。这堆黄沙有多少吨？</span>
+    <div class="answer-row"><span>答：</span><input type="text" inputmode="text" autocomplete="off"><span class="q-verdict"></span></div>
+    <div class="fb"></div>
+  </div>
+  <div class="q" data-a="630" data-show="630" data-t="工程建模" data-ex="x/30−x/35=3，x=630。">
+    <span class="no">6.</span><span class="q-stem">一批钢材，小车装要35辆、大车装只要30辆，每辆小车比大车少装3吨。这批钢材有多少吨？</span>
+    <div class="answer-row"><span>答：</span><input type="text" inputmode="text" autocomplete="off"><span class="q-verdict"></span></div>
+    <div class="fb"></div>
+  </div>
+  </div>
+
+</section>
+
+<!-- 一键提交面板 -->
+<section class="submit-panel" id="submitPanel" aria-label="提交与评分">
+  <div class="sp-left">
+    <p class="sp-title" id="spTitle">完成作答了吗？</p>
+    <p class="sp-sub" id="spSummary">共 21 题，完成后点击「一键提交」，系统自动批阅并生成整卷分析报告。</p>
+    <div class="sp-bar"><i id="spBar"></i></div>
+  </div>
+  <div class="sp-actions">
+    <button type="button" class="sp-btn primary" id="btnSubmit">一键提交 · 生成分析报告</button>
+    <button type="button" class="sp-btn ghost" id="btnReset">清空重做</button>
+  </div>
+</section>
+
+<div class="screen-tip">按 Ctrl / ⌘ + P 或点击右上角「📄 打印 / 存为 PDF」，纸张选 A4、缩放 100%、边距「默认」，即可打印或另存为 PDF。</div>
+<div class="paper-foot">
+  <span>© 2026 两英豆豆教练</span>
 </div>
 
-<!-- 错题本弹窗 -->
-<div class="wrong-mask" id="wrongMask">
-  <div class="wrong-box">
-    <div class="wrong-head"><span>📕 错题本</span><button class="wrong-close" id="wrongClose">✕</button></div>
-    <div class="wrong-body" id="wrongBody">
-      <div id="printArea"><div id="wrongList"></div></div>
+<!-- 分析报告弹窗 -->
+<div class="report-mask" id="reportMask">
+  <div class="report-box">
+    <div class="rep-head">
+      <div>
+        <div class="rep-kicker">整 卷 分 析 报 告</div>
+        <h2>三阶思维 · 假设法特训</h2>
+        <p class="rep-meta" id="repMeta"></p>
+      </div>
+      <button type="button" class="rep-close" id="repClose" aria-label="关闭报告">✕</button>
     </div>
-    <div class="wrong-actions">
-      <button class="act-btn act-print" id="btnPrint">🖨️ 打印错题</button>
-      <button class="act-btn act-clear" id="btnClear">🗑 清空错题</button>
+    <div class="rep-body" id="repBody"></div>
+    <div class="rep-foot">
+      <button type="button" class="sp-btn ghost" id="repReset">重新作答</button>
+      <button type="button" class="sp-btn ghost" id="repPrint">🖨️ 打印报告 / PDF</button>
+      <button type="button" class="sp-btn ghost" id="repJpg">📸 保存错题 JPG</button>
+      <button type="button" class="sp-btn primary" id="repCloseBottom">继续查看原卷</button>
     </div>
   </div>
 </div>
+<div class="jpg-toast" id="jpgToast" role="status" aria-live="polite"></div>
+<div id="printHost"></div>
 
 <script>
-var CARDS = document.querySelectorAll('.q-card');
-var done = 0, wrongs = [];
-var sec = 0, timerId = null;
 
-/* 计时（正计时） */
-function tick(){ sec++; document.getElementById('timerNum').textContent = fmt(sec); }
-function fmt(s){ return String(Math.floor(s/60)).padStart(2,'0') + ':' + String(s%60).padStart(2,'0'); }
-
-function refresh(){
-  document.getElementById('progTxt').textContent = done + ' / ' + CARDS.length;
-  document.getElementById('progBar').style.width = (done / CARDS.length * 100) + '%';
-  document.getElementById('wrongCnt').textContent = wrongs.length;
+var CARDS = document.querySelectorAll('.q');
+var state = {
+  submitted: false,
+  startedAt: null,
+  elapsedMs: 0,
+  timerId: null,
+  report: null
+};
+/* 分值口径：全卷满分 100 分，按全卷题数取整分配（余数从第 1 题起每题多 1 分） */
+var PAPER_TOTAL = 100;
+var SHEETS = Array.prototype.slice.call(document.querySelectorAll('.sheet'));
+var TOTAL_Q = CARDS.length;
+var Q_BASE = TOTAL_Q ? Math.floor(PAPER_TOTAL / TOTAL_Q) : 0;
+var Q_REM = TOTAL_Q ? PAPER_TOTAL - Q_BASE * TOTAL_Q : 0;
+var POINTS = Q_BASE;
+var SHEET_INFO = (function(){
+  var gi = 0;
+  return SHEETS.map(function(sh, idx){
+    var cards = Array.prototype.slice.call(sh.querySelectorAll('.q'));
+    var ps = cards.map(function(c){
+      var p = Q_BASE + (gi < Q_REM ? 1 : 0);
+      c.dataset.p = p; c.dataset.sheet = idx + 1; gi++;
+      return p;
+    });
+    var high = ps.length ? Math.max.apply(null, ps) : 0;
+    var low = ps.length ? Math.min.apply(null, ps) : 0;
+    var highCount = ps.filter(function(p){ return p === high; }).length;
+    var subtotal = ps.reduce(function(a, b){ return a + b; }, 0);
+    return { no: idx + 1, count: cards.length, subtotal: subtotal, total: subtotal, high: high, low: low, highCount: highCount };
+  });
+})();
+function ptsDesc(si){
+  if(!si.count) return '';
+  if(si.high === si.low) return '每题 ' + si.low + ' 分';
+  return '前 ' + si.highCount + ' 题每题 ' + si.high + ' 分，其余 ' + (si.count - si.highCount) + ' 题每题 ' + si.low + ' 分';
+}
+function paperRuleTxt(){
+  return '全卷 ' + TOTAL_Q + ' 题、满分 ' + PAPER_TOTAL + ' 分，按题数取整分配：' +
+    SHEET_INFO.map(function(si){ return '第 ' + si.no + ' 卷 ' + si.count + ' 题，' + ptsDesc(si) + '，共 ' + si.subtotal + ' 分'; }).join('；');
 }
 
-/* 错题本渲染 */
-function renderWrong(){
-  var el = document.getElementById('wrongList');
-  if(wrongs.length === 0){
-    el.innerHTML = '<div class="wrong-empty">🎉 暂无错题<br>继续保持！</div>';
-    return;
+/* ---------- 通用工具 ---------- */
+function esc(s){
+  return String(s == null ? '' : s)
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+function pad2(n){ return String(n).padStart(2,'0'); }
+function fmtClock(ms){
+  var s = Math.floor((ms || 0) / 1000);
+  return pad2(Math.floor(s / 60)) + ':' + pad2(s % 60);
+}
+function dateParts(){
+  var d = new Date();
+  return {
+    date: d.getFullYear() + '-' + pad2(d.getMonth()+1) + '-' + pad2(d.getDate()),
+    stamp: String(d.getFullYear()) + pad2(d.getMonth()+1) + pad2(d.getDate()) + '-' + pad2(d.getHours()) + pad2(d.getMinutes()),
+    full: d.getFullYear() + '-' + pad2(d.getMonth()+1) + '-' + pad2(d.getDate()) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes()),
+    short: (d.getMonth()+1) + '月' + d.getDate() + '日 ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes())
+  };
+}
+function showJpgToast(msg, ms){
+  var t = document.getElementById('jpgToast');
+  if(!t) return;
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(showJpgToast._t);
+  showJpgToast._t = setTimeout(function(){ t.classList.remove('show'); }, ms || 2600);
+}
+
+/* 答案归一化：支持整数、小数、分数 a/b（可约分）、带分数 a又b/c 或 a b/c */
+function toNum(s){
+  s = String(s).replace(/[\s,，]/g,'').replace(/／/g,'/').replace(/又/g,'+').replace(/[\u2212\u2013\u2014]/g,'-');
+  if(!s) return NaN;
+  var m = s.match(/^(-?\d+(?:\.\d+)?)\+(-?\d+(?:\.\d+)?)\/(-?\d+(?:\.\d+)?)$/);
+  if(m){ var w=parseFloat(m[1]), n=parseFloat(m[2]), d0=parseFloat(m[3]); return d0 ? w + n/d0 : NaN; }
+  m = s.match(/^(-?\d+(?:\.\d+)?)\/(-?\d+(?:\.\d+)?)$/);
+  if(m){ var d1=parseFloat(m[2]); return d1 ? parseFloat(m[1])/d1 : NaN; }
+  if(/^-?\d+(\.\d+)?$/.test(s)) return parseFloat(s);
+  return NaN;
+}
+function normTxt(x){ return String(x).replace(/\s/g,'')
+  .replace(/：/g,':').replace(/／/g,'/').replace(/＞/g,'>').replace(/＜/g,'<')
+  .replace(/×/g,'*').replace(/（/g,'(').replace(/）/g,')')
+  .replace(/＋/g,'+').replace(/[－−—]/g,'-').replace(/＝/g,'='); }
+function unitNum(s){
+  s = String(s).trim()
+    .replace(/[①②③④⑤⑥⑦⑧⑨⑩]/g, function(ch){ return String('①②③④⑤⑥⑦⑧⑨⑩'.indexOf(ch) + 1); });
+  var m = s.match(/^([+-]?\d+(?:\.\d+)?)\s*[\u4e00-\u9fa5a-zA-Z]{0,3}$/);
+  return m ? parseFloat(m[1]) : NaN;
+}
+function splitAns(s){
+  return String(s).split(/[\s,，、;；]+/).map(function(x){ return x.trim(); }).filter(function(x){ return x !== ''; });
+}
+function oneAns(ua, key){
+  if(normTxt(ua) === normTxt(key)) return true;
+  if(splitAns(ua).length > 1 || splitAns(key).length > 1) return false;
+  var a = toNum(ua), b = toNum(key);
+  if(!isNaN(a) && !isNaN(b) && Math.abs(a - b) < 1e-9) return true;
+  var c = unitNum(ua), d = unitNum(key);
+  return !isNaN(c) && !isNaN(d) && Math.abs(c - d) < 1e-9;
+}
+function pairAns(ua, k){
+  if(oneAns(ua, k)) return true;
+  var ka = splitAns(k), ua2 = splitAns(ua);
+  if(ka.length > 1 && ka.length === ua2.length){
+    for(var j = 0; j < ka.length; j++){ if(!oneAns(ua2[j], ka[j])) return false; }
+    return true;
   }
-  el.innerHTML = '<div style="font-size:13px;font-weight:700;color:#b45309;margin-bottom:4px">共 ' + wrongs.length + ' 道错题</div>' +
-    wrongs.map(function(w){
-      return '<div class="w-item">'+
-        '<span class="w-no">第 ' + w.no + ' 题</span>'+
-        '<div class="w-stem">' + w.stem + '</div>'+
-        '<div class="w-line"><b>我的答案：</b><span class="w-ua">' + (w.ua||'未作答') + '</span></div>'+
-        '<div class="w-line"><b>正确答案：</b><span class="w-ans">' + w.ans + '</span></div>'+
-        '<div class="w-ex">💡 ' + w.ex + '</div>'+
-      '</div>';
-    }).join('');
+  return false;
+}
+function sameAns(ua, key){
+  var uas = String(ua).split('|'), cands = String(key).split('|');
+  for(var i = 0; i < uas.length; i++){
+    for(var k = 0; k < cands.length; k++){
+      if(pairAns(uas[i].trim(), cands[k])) return true;
+    }
+  }
+  return false;
 }
 
+/* ---------- 计时与进度 ---------- */
+function startTimer(){
+  if(state.startedAt || state.submitted) return;
+  state.startedAt = Date.now();
+  state.timerId = setInterval(function(){
+    if(!state.submitted) state.elapsedMs = Date.now() - state.startedAt;
+    document.getElementById('timerNum').textContent = fmtClock(state.elapsedMs);
+  }, 500);
+}
+function stopTimer(){
+  if(state.timerId){ clearInterval(state.timerId); state.timerId = null; }
+  if(state.startedAt && !state.submitted) state.elapsedMs = Date.now() - state.startedAt;
+  document.getElementById('timerNum').textContent = fmtClock(state.elapsedMs);
+}
+function answeredCount(){
+  var n = 0;
+  CARDS.forEach(function(c){ if(c.querySelector('input').value.trim() !== '') n++; });
+  return n;
+}
+function refreshPanel(){
+  var answered = answeredCount();
+  var pct = Math.round(answered / CARDS.length * 100);
+  document.getElementById('spBar').style.width = pct + '%';
+  if(state.submitted){
+    var r = state.report;
+    document.getElementById('spTitle').textContent = '已提交 · 得分 ' + r.earnedTotal + ' / ' + r.pointTotal;
+    document.getElementById('spSummary').textContent =
+      '答对 ' + r.correctCount + ' / ' + CARDS.length + ' 题 · 正确率 ' + Math.round(r.rate * 100) +
+      '% · 用时 ' + fmtClock(state.elapsedMs) + ' · 待订正 ' + (CARDS.length - r.correctCount) + ' 题';
+    document.getElementById('btnSubmit').textContent = '查看整卷分析报告';
+  }else{
+    document.getElementById('spTitle').textContent = '完成作答了吗？';
+    document.getElementById('spSummary').textContent = answered === 0
+      ? '共 ' + CARDS.length + ' 题，完成后点击「一键提交」，系统自动批阅并生成整卷分析报告。'
+      : '已作答 ' + answered + ' / ' + CARDS.length + ' 题' +
+        (answered === CARDS.length ? '，全部完成，可以一键提交生成分析报告了。' : '，未作答题目提交后将按 0 分计入分析。');
+    document.getElementById('btnSubmit').textContent = '一键提交 · 生成分析报告';
+  }
+}
 CARDS.forEach(function(card){
   var input = card.querySelector('input');
-  var btn = card.querySelector('.check');
-  var fb = card.querySelector('.fb');
-  btn.addEventListener('click', function(){
-    if (card.dataset.done) { input.focus(); return; }
-    var ua = input.value.trim();
-    if (ua === '') { fb.className = 'fb no'; fb.innerHTML = '⚠️ 请先填入答案再确认'; return; }
-    var ok = (String(parseInt(ua,10)) === card.dataset.a) || (ua === card.dataset.a) || (card.dataset.a.split('|').indexOf(ua) >= 0);
-    card.dataset.done = '1';
-    input.disabled = true;
-    btn.textContent = ok ? '✓ 正确' : '已判定';
-    btn.style.opacity = .6;
-    fb.className = ok ? 'fb ok' : 'fb no';
-    if(ok){
-      fb.innerHTML = '🎉 回答正确！<span class="ex">💡 ' + card.dataset.ex + '</span>';
-    }else{
-      fb.innerHTML = '❌ 回答错误，正确答案是 <span class="ans">' + card.dataset.a + '</span><span class="ex">💡 ' + card.dataset.ex + '</span>';
-      wrongs.push({ no: Array.prototype.indexOf.call(CARDS, card) + 1, stem: card.querySelector('.q-stem').textContent, ua: ua, ans: card.dataset.a, ex: card.dataset.ex });
-      renderWrong();
-    }
-    done++;
-    if(!timerId) timerId = setInterval(tick, 1000);
-    refresh();
+  input.addEventListener('input', function(){
+    if(!state.submitted){ startTimer(); refreshPanel(); }
   });
-  input.addEventListener('keydown', function(e){ if (e.key === 'Enter') btn.click(); });
+  input.addEventListener('keydown', function(e){
+    if(e.key === 'Enter' && !state.submitted){ e.preventDefault(); btnSubmit.click(); }
+  });
 });
 
-/* 错题本交互 */
-var mask = document.getElementById('wrongMask');
-document.getElementById('wrongBtn').addEventListener('click', function(){ renderWrong(); mask.classList.add('open'); });
-document.getElementById('wrongClose').addEventListener('click', function(){ mask.classList.remove('open'); });
-mask.addEventListener('click', function(e){ if(e.target === mask) mask.classList.remove('open'); });
-document.getElementById('btnPrint').addEventListener('click', function(){
-  if(wrongs.length === 0){ alert('暂无错题可打印'); return; }
-  var d = new Date();
-  var timeTxt = document.getElementById('timerNum').textContent;
-  var head = '<div class="print-head"><h2>假设法特训 · 错题本</h2>' +
-    '<p>共 ' + wrongs.length + ' 道错题（重做练习版）　·　练习用时 ' + timeTxt + '</p>' +
-    '<p>打印时间：' + d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0') +
-    ' ' + String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0') + '</p></div>';
-  var items = wrongs.map(function(w){
-    return '<div class="print-item">' +
-      '<div class="print-no">第 ' + w.no + ' 题</div>' +
-      '<div class="print-stem">' + w.stem + '</div>' +
-      '<div class="print-blank">答案：</div>' +
-    '</div>';
+/* ---------- 一键提交与报告计算 ---------- */
+function computeReport(){
+  var details = [], kpMap = {}, earnedTotal = 0, correctCount = 0, wrongCount = 0, emptyCount = 0;
+  var sheetScores = SHEET_INFO.map(function(si){
+    return { no: si.no, earned: 0, total: si.total, count: si.count };
+  });
+  CARDS.forEach(function(card, i){
+    var ua = card.querySelector('input').value.trim();
+    var key = card.dataset.a;
+    var status = ua === '' ? 'blank' : (sameAns(ua, key) ? 'correct' : 'wrong');
+    var pts = Number(card.dataset.p) || POINTS;
+    var earned = status === 'correct' ? pts : 0;
+    earnedTotal += earned;
+    sheetScores[Number(card.dataset.sheet) - 1].earned += earned;
+    if(status === 'correct') correctCount++;
+    else if(status === 'wrong') wrongCount++;
+    else emptyCount++;
+    var kp = card.dataset.t || '综合';
+    if(!kpMap[kp]) kpMap[kp] = { name: kp, earned: 0, total: 0 };
+    kpMap[kp].earned += earned;
+    kpMap[kp].total += pts;
+    details.push({
+      no: i + 1, status: status, ua: ua, ans: card.dataset.show,
+      earned: earned, points: pts, kp: kp,
+      stem: card.querySelector('.q-stem').innerHTML,
+      ex: card.dataset.ex
+    });
+  });
+  var kpList = Object.keys(kpMap).map(function(k){
+    var o = kpMap[k]; o.rate = o.earned / o.total; return o;
+  });
+  var pointTotal = sheetScores.reduce(function(sum, s){ return sum + s.total; }, 0);
+  return {
+    details: details, kpList: kpList, sheetScores: sheetScores,
+    earnedTotal: earnedTotal, pointTotal: pointTotal,
+    rate: earnedTotal / pointTotal,
+    correctCount: correctCount, wrongCount: wrongCount, emptyCount: emptyCount,
+    elapsedMs: state.elapsedMs
+  };
+}
+function gradeOf(rate){
+  if(rate >= 0.9) return ['优秀','掌握扎实，继续保持'];
+  if(rate >= 0.8) return ['良好','整体不错，补齐少数短板'];
+  if(rate >= 0.7) return ['中等','基础尚可，薄弱点要专项练'];
+  if(rate >= 0.6) return ['及格','部分考点不牢，先订正错题'];
+  return ['待提升','回归基础，逐题看懂解析'];
+}
+function markPaper(r){
+  r.details.forEach(function(d){
+    var card = CARDS[d.no - 1];
+    var input = card.querySelector('input');
+    var v = card.querySelector('.q-verdict');
+    var fb = card.querySelector('.fb');
+    input.readOnly = true;
+    input.classList.remove('is-right','is-wrong');
+    if(d.status === 'correct'){
+      input.classList.add('is-right');
+      v.className = 'q-verdict show ok';
+      v.textContent = '✓ +' + d.earned + ' 分';
+      fb.className = 'fb'; fb.innerHTML = '';
+    }else{
+      input.classList.add('is-wrong');
+      v.className = 'q-verdict show ' + (d.status === 'blank' ? 'na' : 'no');
+      v.textContent = d.status === 'blank' ? '○ 未作答 · 0 分' : '✗ 正确答案 ' + d.ans;
+      fb.className = 'fb show';
+      fb.innerHTML = '<b>解析：</b>' + esc(d.ex);
+    }
+  });
+}
+function clearPaperMarks(){
+  CARDS.forEach(function(card){
+    var input = card.querySelector('input');
+    input.readOnly = false; input.value = '';
+    input.classList.remove('is-right','is-wrong');
+    card.querySelector('.q-verdict').className = 'q-verdict';
+    card.querySelector('.q-verdict').textContent = '';
+    card.querySelector('.fb').className = 'fb';
+    card.querySelector('.fb').innerHTML = '';
+  });
+}
+function buildReportHtml(r){
+  var ratePct = Math.round(r.rate * 100);
+  var grade = gradeOf(r.rate);
+  var weakKps = r.kpList.filter(function(k){ return k.rate < 0.85; })
+    .sort(function(a,b){ return a.rate - b.rate; });
+  var focusNames = weakKps.slice(0,3).map(function(k){ return k.name; });
+  var comment = weakKps.length
+    ? '本次失分主要集中在「' + focusNames.join('」「') + '」' + (weakKps.length > 3 ? '等' : '') +
+      '，建议先对照下方逐题解析订正错题，再针对薄弱题型变式巩固一遍。'
+    : '各知识点掌握均衡，没有明显薄弱项，可以继续挑战更高难度的综合题，保持做题手感。';
+  var R = 46, C = 2 * Math.PI * R;
+  var dash = (Math.max(0, Math.min(1, r.rate)) * C).toFixed(2);
+  var toFix = r.wrongCount + r.emptyCount;
+
+  var kpRows = r.kpList.slice().sort(function(a,b){ return a.rate - b.rate; }).map(function(k){
+    var pct = Math.round(k.rate * 100);
+    var lv = k.rate >= 0.85 ? 'good' : (k.rate >= 0.6 ? 'mid' : 'low');
+    var st = k.rate >= 0.85 ? '已掌握' : (k.rate >= 0.6 ? '待巩固' : '薄弱');
+    return '<div class="rep-kp-row"><span class="rep-kp-name">' + esc(k.name) + '</span>' +
+      '<span class="rep-bar"><i class="' + lv + '" style="width:' + pct + '%"></i></span>' +
+      '<span class="rep-kp-meta">' + k.earned + '/' + k.total + ' 分</span>' +
+      '<span class="rep-kp-state ' + lv + '">' + st + '</span></div>';
   }).join('');
-  document.getElementById('printHost').innerHTML = head + items;
+
+  var qRows = r.details.map(function(d){
+    var stCls = d.status === 'correct' ? 'ok' : (d.status === 'blank' ? 'na' : 'no');
+    var stTxt = d.status === 'correct' ? '✓ 正确 · +' + d.earned + ' 分'
+      : (d.status === 'blank' ? '○ 未作答 · 0 分' : '✗ 待订正 · 0 分');
+    var open = d.status === 'correct' ? '' : ' open';
+    return '<details class="rep-q ' + (d.status === 'correct' ? '' : 'wrong') + '"' + open + '>' +
+      '<summary><span class="rep-q-no">第 ' + d.no + ' 题</span>' +
+      '<span class="rep-q-kp">' + esc(d.kp) + '</span>' +
+      '<span class="rep-q-status ' + stCls + '">' + stTxt + '</span></summary>' +
+      '<div class="rep-q-body">' +
+      '<div class="rep-cmp"><span class="rep-tag">你的答案：</span>' +
+      '<span class="rep-val ' + stCls + '">' + (d.ua ? esc(d.ua) : '未作答') + '</span>' +
+      '<span class="rep-tag">正确答案：</span><span class="rep-val ok">' + esc(d.ans) + '</span></div>' +
+      '<p class="rep-sol"><b>解析：</b>' + esc(d.ex) + '</p>' +
+      '</div></details>';
+  }).join('');
+
+  var sheetTxt = r.sheetScores.map(function(s){
+    return '<span>第 ' + s.no + ' 卷 <b>' + s.earned + '</b> / ' + s.total + ' 分</span>';
+  }).join('');
+
+  return '<div class="rep-hero"><div class="rep-ring">' +
+      '<svg viewBox="0 0 120 120" aria-hidden="true"><circle class="track" cx="60" cy="60" r="' + R + '"/>' +
+      '<circle class="fill" cx="60" cy="60" r="' + R + '" stroke-dasharray="' + dash + ' ' + C.toFixed(2) + '" transform="rotate(-90 60 60)"/></svg>' +
+      '<div class="rep-ring-center"><strong>' + r.earnedTotal + '</strong><span>/ ' + r.pointTotal + ' 分</span></div></div>' +
+    '<div class="rep-hero-main"><div class="rep-grade-row"><span class="rep-badge">' + grade[0] + '</span>' +
+      '<h3>' + grade[1] + '</h3></div><p class="rep-comment">' + comment + '</p>' +
+      '<div class="rep-sheet-scores">' + sheetTxt + '</div>' +
+      '<div class="rep-kpis"><div class="rep-kpi"><span>得分率</span><strong>' + ratePct + '%</strong></div>' +
+      '<div class="rep-kpi"><span>答对题数</span><strong>' + r.correctCount + '<small>/' + CARDS.length + '</small></strong></div>' +
+      '<div class="rep-kpi"><span>待订正</span><strong>' + toFix + '<small> 题</small></strong></div>' +
+      '<div class="rep-kpi"><span>用时</span><strong>' + fmtClock(r.elapsedMs) + '</strong></div></div></div></div>' +
+    '<section class="rep-sec"><h3 class="rep-h3">题型掌握 <small>按得分率从低到高排列</small></h3>' + kpRows + '</section>' +
+    '<section class="rep-sec"><h3 class="rep-h3">逐题分析 <small>错题与未作答已自动展开解析</small></h3>' +
+      '<div class="rep-q-list">' + qRows + '</div></section>' +
+    '<p class="rep-note">说明：' + paperRuleTxt() + '；全卷合计 ' + r.pointTotal + ' 分；按标准答案自动判分，过程分未计入。请对照解析自查步骤，右上角可一键保存错题 JPG 或打印 / 另存为 PDF。</p>';
+}
+function openReport(){
+  if(!state.report) return;
+  var r = state.report;
+  document.getElementById('repMeta').textContent = '提交于 ' + dateParts().short +
+    ' · 用时 ' + fmtClock(r.elapsedMs) + ' · 得分 ' + r.earnedTotal + '/' + r.pointTotal;
+  document.getElementById('repBody').innerHTML = buildReportHtml(r);
+  document.getElementById('repBody').scrollTop = 0;
+  document.getElementById('reportMask').classList.add('open');
+}
+function closeReport(){ document.getElementById('reportMask').classList.remove('open'); }
+
+var btnSubmit = document.getElementById('btnSubmit');
+function doSubmit(){
+  if(state.submitted){ openReport(); return; }
+  if(answeredCount() === 0){
+    showJpgToast('还没有作答，先完成题目再提交吧');
+    CARDS[0].querySelector('input').focus();
+    return;
+  }
+  stopTimer();
+  state.report = computeReport();
+  state.submitted = true;
+  var r = state.report;
+  document.getElementById('scoreNum').textContent = r.earnedTotal;
+  document.getElementById('rateNum').textContent = Math.round(r.rate * 100) + '%';
+  markPaper(r);
+  refreshPanel();
+  openReport();
+}
+btnSubmit.addEventListener('click', doSubmit);
+document.getElementById('btnReset').addEventListener('click', function(){
+  if(!state.submitted && answeredCount() === 0) return;
+  if(!confirm('确定清空当前作答并重新作答吗？')) return;
+  resetAll();
+});
+document.getElementById('repReset').addEventListener('click', function(){
+  closeReport();
+  resetAll();
+});
+function resetAll(){
+  state.submitted = false; state.startedAt = null; state.elapsedMs = 0; state.report = null;
+  stopTimer();
+  clearPaperMarks();
+  document.getElementById('scoreNum').textContent = '—';
+  document.getElementById('rateNum').textContent = '—';
+  document.getElementById('timerNum').textContent = '00:00';
+  refreshPanel();
+}
+document.getElementById('repClose').addEventListener('click', closeReport);
+document.getElementById('repCloseBottom').addEventListener('click', closeReport);
+document.getElementById('reportMask').addEventListener('click', function(e){
+  if(e.target === this) closeReport();
+});
+document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeReport(); });
+
+/* ---------- 右上角：打印 / 存为 PDF（整卷 A4） ---------- */
+document.getElementById('btnPdf').addEventListener('click', function(){
+  document.body.dataset.printMode = 'sheet';
   window.print();
 });
-document.getElementById('btnClear').addEventListener('click', function(){
-  if(wrongs.length === 0) return;
-  if(confirm('确定清空错题本吗？')){ wrongs = []; renderWrong(); refresh(); }
+/* 报告内：打印分析报告 / 存为 PDF */
+document.getElementById('repPrint').addEventListener('click', function(){
+  if(!state.report) return;
+  document.getElementById('printHost').innerHTML = buildReportPrintHTML(state.report);
+  document.body.dataset.printMode = 'report';
+  window.print();
 });
+function buildReportPrintHTML(r){
+  var dp = dateParts();
+  var wrong = r.details.filter(function(d){ return d.status !== 'correct'; });
+  var body = wrong.length
+    ? wrong.map(function(d){
+        return '<div class="j-q"><span class="j-no">第 ' + d.no + ' 题.</span>' + d.stem +
+          '<div class="j-ansbar"><span class="j-no">你的答案：</span>' + (d.ua ? esc(d.ua) : '未作答') +
+          '　<span class="j-ok">正确答案：</span>' + esc(d.ans) + '<br>解析：' + esc(d.ex) + '</div></div>';
+      }).join('')
+    : '<div class="j-q"><b>恭喜全对！本次没有错题，继续保持。</b></div>';
+  return '<div class="j-kicker">M A T H E M A T I C S</div>' +
+    '<header class="j-doc-head"><h2>三阶思维 · 假设法特训 · 分析报告</h2>' +
+    '<p>三阶数学思维课 · 思维训练</p></header>' +
+    '<div class="j-meta"><div>姓名 ________　得分 ' + r.earnedTotal + ' / ' + r.pointTotal +
+    '　正确率 ' + Math.round(r.rate * 100) + '%</div><div>用时 ' + fmtClock(r.elapsedMs) + '</div></div>' +
+    '<div class="j-notice"><b>分卷得分：</b>' +
+    r.sheetScores.map(function(s){ return '第 ' + s.no + ' 卷 ' + s.earned + ' / ' + s.total + ' 分'; }).join('　') +
+    '（' + paperRuleTxt() + '）</div>' +
+    '<div class="j-notice"><b>说明：</b>提交于 ' + dp.full + ' · 答对 ' + r.correctCount + ' / ' + CARDS.length +
+    ' 题 · 待订正 ' + wrong.length + ' 题。建议先独立重做，再对照解析订正。</div>' +
+    '<h3 class="j-sec">一、错题与解析（共 ' + wrong.length + ' 题）</h3>' + body +
+    '<div class="j-foot"><span>© 2026 两英豆豆教练</span><span>生成时间：' + dp.full + '</span></div>';
+}
 
-refresh();
+/* ---------- Canvas 文字换行 ---------- */
+function wrapLines(ctx, text, maxW){
+  var lines = [], paras = String(text).split('\n');
+  paras.forEach(function(p){
+    if(!p){ lines.push(''); return; }
+    var cur = '';
+    Array.from(p).forEach(function(ch){
+      if(cur && ctx.measureText(cur + ch).width > maxW){ lines.push(cur); cur = ch; }
+      else cur += ch;
+    });
+    if(cur) lines.push(cur);
+  });
+  return lines.length ? lines : [''];
+}
+function plainText(s){
+  return String(s == null ? '' : s)
+    .replace(/<span class="mix">(\d+)/g, '$1 ')
+    .replace(/<span class="fr"><i>([^<]*)<\/i>([^<]*)<\/span>/g, function(m, a, b){
+      return /[×＋－]/.test(b) ? a + '/(' + b + ')' : a + '/' + b;
+    })
+    .replace(/<br\s*\/?>/gi, '\n')
+    .replace(/<[^>]+>/g, '')
+    .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'");
+}
+/* 两遍布局：draw=false 测量总高度，draw=true 绘制 */
+function renderSheetCanvas(ctx, data, draw){
+  var W = 794, L = 56, R = W - 56, CW = R - L, y = 0;
+  var FS = '"Times New Roman","Songti SC","SimSun",serif';
+  var FN = '"Microsoft YaHei","PingFang SC","Heiti SC",sans-serif';
+  function text(t, x, yy, font, color, align){
+    if(!draw) return;
+    ctx.font = font; ctx.fillStyle = color; ctx.textAlign = align || 'left';
+    ctx.fillText(t, x, yy);
+  }
+  function rule(x1, yy, x2, color, w, dash){
+    if(!draw) return;
+    ctx.save(); ctx.strokeStyle = color; ctx.lineWidth = w || 1;
+    if(dash) ctx.setLineDash(dash);
+    ctx.beginPath(); ctx.moveTo(x1, yy); ctx.lineTo(x2, yy); ctx.stroke(); ctx.restore();
+  }
+  function box(x, yy, w, h, fill, stroke){
+    if(!draw) return;
+    if(fill){ ctx.fillStyle = fill; ctx.fillRect(x, yy, w, h); }
+    if(stroke){ ctx.strokeStyle = stroke; ctx.lineWidth = 1; ctx.strokeRect(x + .5, yy + .5, w - 1, h - 1); }
+  }
+  function spaced(t, cx, yy, font, color, gap){
+    ctx.font = font;
+    var chars = Array.from(t), total = 0;
+    chars.forEach(function(c){ total += ctx.measureText(c).width + gap; });
+    total -= gap;
+    if(!draw) return;
+    ctx.fillStyle = color; ctx.textAlign = 'left';
+    var x = cx - total / 2;
+    chars.forEach(function(c){ ctx.fillText(c, x, yy); x += ctx.measureText(c).width + gap; });
+  }
+
+  y = 40;
+  spaced('M A T H E M A T I C S', W / 2, y, '9px ' + FN, '#7b847d', 0.6);
+  y += 26;
+  var titleFont = 'bold 20px ' + FN;
+  ctx.font = titleFont;
+  wrapLines(ctx, data.title, CW).forEach(function(ln){
+    text(ln, W / 2, y, titleFont, '#1a1d1a', 'center');
+    y += 27;
+  });
+  text(data.sub, W / 2, y, '11px ' + FS, '#5c655f', 'center');
+  y += 9;
+  rule(L, y, R, '#1a1d1a', 1.8);
+  y += 10;
+  var metaFont = '11px ' + FS;
+  text('姓名', L, y + 10, metaFont, '#2b312c');
+  rule(L + 30, y + 13, L + 130, '#6d766f', 1);
+  text('用时 ' + data.timeTxt + '　正确率 ' + data.rateTxt + '　得分 ' + data.scoreTxt, R, y + 10, metaFont, '#2b312c', 'right');
+  y += 24;
+  rule(L, y, R, '#b5bdb4', 1, [4, 4]);
+  y += 10;
+
+  var noticeFont = '10.5px ' + FS;
+  ctx.font = noticeFont;
+  var noticeLines = wrapLines(ctx, data.notice, CW - 20);
+  var nh = noticeLines.length * 16 + 12;
+  box(L, y, CW, nh, '#f5f7f3', '#d5dbd2');
+  var ny = y + 19;
+  noticeLines.forEach(function(ln){ text(ln, L + 10, ny, noticeFont, '#4b544d'); ny += 16; });
+  y += nh + 12;
+
+  text('一、本次错题（共 ' + data.wrongs.length + ' 题）', L, y + 14, 'bold 13px ' + FN, '#1a1d1a');
+  text('订正练习卷', R, y + 14, '11px ' + FS, '#5c655f', 'right');
+  y += 20;
+  rule(L, y, R, '#9aa49b', 1);
+  y += 16;
+
+  var stemFont = '13.5px ' + FS, uaFont = '11px ' + FS, exFont = '11px ' + FS;
+  data.wrongs.forEach(function(w){
+    ctx.font = stemFont;
+    var stemLines = wrapLines(ctx, '第 ' + w.no + ' 题.　' + plainText(w.stem), CW);
+    stemLines.forEach(function(ln){ text(ln, L, y, stemFont, '#1a1d1a'); y += 20; });
+    y += 4;
+
+    var leftTxt = '我的答案：' + (w.ua || '未作答');
+    var rightTxt = '正确答案：' + w.ans;
+    ctx.font = uaFont;
+    var oneRow = ctx.measureText(leftTxt).width + ctx.measureText(rightTxt).width + 24 <= CW;
+    var ansRows = oneRow ? 1 : 2;
+    ctx.font = exFont;
+    var exLines = wrapLines(ctx, '💡 解析：' + plainText(w.ex), CW - 20);
+    var abH = 8 + ansRows * 17 + exLines.length * 17 + 8;
+    if(draw){
+      ctx.save(); ctx.strokeStyle = '#a9b2aa'; ctx.lineWidth = 1; ctx.setLineDash([5, 4]);
+      ctx.beginPath(); ctx.moveTo(L, y + .5); ctx.lineTo(R, y + .5); ctx.stroke(); ctx.restore();
+    }
+    var ay = y + 22;
+    if(oneRow){
+      text(leftTxt, L + 10, ay, uaFont, '#dc2626');
+      text(rightTxt, R - 10, ay, uaFont, '#0f9d58', 'right');
+      ay += 17;
+    }else{
+      text(leftTxt, L + 10, ay, uaFont, '#dc2626'); ay += 17;
+      text(rightTxt, L + 10, ay, uaFont, '#0f9d58'); ay += 17;
+    }
+    exLines.forEach(function(ln){ text(ln, L + 10, ay, exFont, '#414a43'); ay += 17; });
+    y += abH;
+
+    rule(L, y + 10, R, '#e2e6de', 1);
+    rule(L, y + 30, R, '#e2e6de', 1);
+    y += 38;
+  });
+
+  y += 4;
+  rule(L, y, R, '#c8cfc6', 1);
+  y += 16;
+  text('© 2026 两英豆豆教练', L, y, '10px ' + FN, '#7b847d');
+  text('生成时间：' + data.date.full, R, y, '10px ' + FN, '#7b847d', 'right');
+  return y + 20;
+}
+/* 右上角：一键保存错题为 JPG（基于提交后的分析结果） */
+function exportWrongJpg(){
+  if(!state.submitted || !state.report){
+    showJpgToast('请先一键提交生成分析报告，再保存错题 JPG');
+    return;
+  }
+  var wrongs = state.report.details.filter(function(d){ return d.status !== 'correct'; });
+  if(wrongs.length === 0){ showJpgToast('本次没有错题，恭喜全对！'); return; }
+  showJpgToast('正在生成错题 JPG…', 8000);
+  try{
+    var dp = dateParts();
+    var data = {
+      title: '三阶思维 · 假设法特训 · 错题本',
+      sub: '三阶数学思维课 · 思维训练 · 假设法特训 · 重做练习版',
+      notice: '说明：' + paperRuleTxt() + '；本次得分 ' +
+        state.report.sheetScores.map(function(s){ return '卷' + s.no + ' ' + s.earned; }).join(' / ') +
+        '。本卷由「保存错题 JPG」根据本次提交自动生成，收录答错与未作答的题目、我的答案、正确答案与解析；建议先独立重做，再对照解析订正。',
+      timeTxt: fmtClock(state.report.elapsedMs),
+      rateTxt: Math.round(state.report.rate * 100) + '%',
+      scoreTxt: state.report.earnedTotal + '/' + state.report.pointTotal,
+      date: dp,
+      wrongs: wrongs
+    };
+    var canvas = document.createElement('canvas');
+    var ctx = canvas.getContext('2d');
+    if(!ctx) throw new Error('canvas unavailable');
+    var totalH = Math.ceil(renderSheetCanvas(ctx, data, false));
+    var scale = 2;
+    canvas.width = 794 * scale;
+    canvas.height = totalH * scale;
+    ctx.setTransform(scale, 0, 0, scale, 0, 0);
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, 794, totalH);
+    renderSheetCanvas(ctx, data, true);
+    var href = canvas.toDataURL('image/jpeg', 0.92);
+    var a = document.createElement('a');
+    a.href = href;
+    a.download = '三阶思维-假设法特训-错题本-' + dp.stamp + '.jpg';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function(){ if(a.parentNode) a.parentNode.removeChild(a); }, 400);
+    showJpgToast('已保存 ' + wrongs.length + ' 道错题为 JPG 图片');
+  }catch(err){
+    showJpgToast('保存失败，请改用右上角「打印 / 存为 PDF」', 3600);
+  }
+}
+document.getElementById('btnSaveJpg').addEventListener('click', exportWrongJpg);
+document.getElementById('repJpg').addEventListener('click', exportWrongJpg);
+
+refreshPanel();
+
 </script>
-<div id="printHost"></div>
 </body>
 </html>
