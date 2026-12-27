@@ -347,9 +347,13 @@ u = Unit("tmp", "tmp")
 u = U("9a-3")
 for k in (6, 8, 12, 18, 24):
     for x in (2, 3, 4, 6):
+        if k % x:
+            continue
         u.add(2, "反比例函数 y=%d/x 中，当 x=%d 时，y=（　）。" % (k, x), k // x, "y=%d÷%d=%d。" % (k, x, k // x))
 for k in (6, 8, 12, 18, 24):
     for y in (2, 3, 4):
+        if k % y:
+            continue
         u.add(2, "反比例函数 y=%d/x 中，当 y=%d 时，x=（　）。" % (k, y), k // y, "x=%d÷%d=%d。" % (k, y, k // y))
 for k in (6, 8, 12):
     u.add(3, "点 A(1,y1)、B(2,y2) 都在反比例函数 y=%d/x 的图象上，则 y1（　）y2。（填「＞」或「＜」）" % k, "＞",
@@ -389,7 +393,9 @@ for (px, py) in ((3, 4), (6, 8), (5, 12), (8, 15), (9, 12)):
     dd = int(round((px * px + py * py) ** 0.5))
     u.add(3, "点 (%d,%d) 绕原点旋转 180° 后，与原点的距离是（　）。" % (px, py), dd,
           "旋转不改变到原点的距离，√(%d²+%d²)=√%d=%d。" % (px, py, px * px + py * py, dd))
-for a in (2, 3, 4):
+for a in (2, 3, 4, 5, 6):
+    if 360 % (a + 3):
+        continue
     u.add(3, "正 %d 边形绕中心至少旋转（　）度后与自身重合。" % (a + 3), 360 // (a + 3),
           "360÷%d=%d（度）。" % (a + 3, 360 // (a + 3)))
 for a in (1, 2, 3, 4):

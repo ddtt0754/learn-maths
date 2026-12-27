@@ -5,7 +5,7 @@ import sys
 from collections import Counter
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import Unit, write_bank  # noqa: E402
+from common import Unit, write_bank, fmt_num  # noqa: E402
 
 UNITS = []
 
@@ -29,7 +29,7 @@ def simp(n):
 
 
 def avg(data):
-    return sum(data) // len(data)
+    return sum(data) / len(data)
 
 
 def var(data):
@@ -106,8 +106,9 @@ for a, b, c in [(3, 4, 5), (6, 8, 10), (5, 12, 13), (8, 15, 17), (9, 12, 15), (7
 for a in (3, 4, 5, 6, 7, 8, 9, 10, 12):
     u.add(1, "直角边都是 %d 的等腰直角三角形，斜边长是（　）√2。" % a, a, "斜边 = %d√2。" % a)
 for a in (5, 10):
-    u.add(1, "直角边都是 %d 厘米的等腰直角三角形，它的面积是（　）平方厘米。" % a, a * a // 2,
-          "%d×%d÷2=%d（平方厘米）。" % (a, a, a * a // 2))
+    _v = fmt_num(a * a / 2.0)
+    u.add(1, "直角边都是 %d 厘米的等腰直角三角形，它的面积是（　）平方厘米。" % a, _v,
+          "%d×%d÷2=%s（平方厘米）。" % (a, a, _v))
 
 for a, b, c in [(5, 12, 13), (8, 15, 17), (7, 24, 25), (9, 40, 41), (20, 21, 29), (12, 35, 37),
                 (15, 36, 39), (16, 30, 34), (10, 24, 26), (18, 24, 30)]:

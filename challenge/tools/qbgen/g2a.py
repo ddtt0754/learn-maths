@@ -85,8 +85,9 @@ u = unit("2a-2", "1~6的表内乘法")
 for a in range(2, 7):
     for b in range(2, 7):
         if a * b >= 10:
-            u.add(1, "口诀：%s%s（　）。" % (cn_num(a), cn_num(b)), fmt_num(a * b),
-                  "%s%s 的得数是 %d，口诀「%s%s%s」。" % (cn_num(a), cn_num(b), a * b, cn_num(a), cn_num(b), cn_num(a * b)))
+            _x, _y = min(a, b), max(a, b)
+            u.add(1, "口诀：%s%s（　）。" % (cn_num(_x), cn_num(_y)), fmt_num(a * b),
+                  "%s%s 的得数是 %d，口诀「%s%s%s」。" % (cn_num(_x), cn_num(_y), a * b, cn_num(_x), cn_num(_y), cn_num(a * b)))
 for a in range(2, 7):
     for b in range(2, 7):
         u.add(1, "计算：%d×%d=（　）。" % (a, b), a * b, "%d×%d=%d，表示 %d 个 %d 相加。" % (a, b, a * b, a, b))
@@ -100,7 +101,7 @@ for b in (2, 3, 4, 5, 6):
     for p in (6, 8, 12, 15, 18, 20, 24, 30, 36):
         if p % b == 0 and 2 <= p // b <= 6:
             u.add(2, "填空：（　）×%d=%d。" % (b, p), p // b,
-                  "%d÷%d=%d，口诀「%s%s%s」。" % (p, b, p // b, cn_num(p // b), cn_num(b), cn_num(p)))
+                  "%d÷%d=%d，口诀「%s%s%s」。" % (p, b, p // b, cn_num(min(p // b, b)), cn_num(max(p // b, b)), cn_num(p)))
 for a in (2, 3, 4, 5):
     for b in (2, 3, 4, 5, 6):
         for c in (2, 3, 4, 5):
@@ -153,7 +154,7 @@ u = unit("2a-3", "1~6的表内除法")
 for b in range(2, 7):
     for q in range(2, 7):
         u.add(1, "计算：%d÷%d=（　）。" % (b * q, b), q,
-              "%d÷%d=%d，想口诀「%s%s%s」。" % (b * q, b, q, cn_num(q), cn_num(b), cn_num(b * q)))
+              "%d÷%d=%d，想口诀「%s%s%s」。" % (b * q, b, q, cn_num(min(q, b)), cn_num(max(q, b)), cn_num(b * q)))
 for b in range(2, 7):
     for q in range(2, 7):
         u.add(1, "把 %d 平均分成 %d 份，每份是（　）。" % (b * q, b), q,
@@ -259,10 +260,10 @@ u.add(5, "BOSS 题：把一根 4 米长的木条锯成 5 段，每锯一次要 3
 u = unit("2a-5", "7～9的表内乘、除法")
 for a in (7, 8, 9):
     for b in range(2, 10):
-        u.add(1, "计算：%d×%d=（　）。" % (a, b), a * b, "%d×%d=%d，口诀「%s%s%s」。" % (a, b, a * b, cn_num(a), cn_num(b), cn_num(a * b)))
+        u.add(1, "计算：%d×%d=（　）。" % (a, b), a * b, "%d×%d=%d，口诀「%s%s%s」。" % (a, b, a * b, cn_num(min(a, b)), cn_num(max(a, b)), cn_num(a * b)))
 for a in (7, 8, 9):
     for b in range(2, 10):
-        u.add(1, "%d×%d=（　），用的口诀是「%s%s」。" % (b, a, cn_num(a), cn_num(b)), a * b,
+        u.add(1, "%d×%d=（　），用的口诀是「%s%s」。" % (b, a, cn_num(min(a, b)), cn_num(max(a, b))), a * b,
               "%d×%d=%d。" % (b, a, a * b))
 for a in (7, 8, 9):
     for b in range(2, 10):
@@ -272,7 +273,7 @@ for a in (7, 8, 9):
         u.add(2, "填空：（　）×%d=%d。" % (a, a * b), b, "%d÷%d=%d。" % (a * b, a, b))
 for a in (7, 8, 9):
     for b in range(2, 10):
-        u.add(1, "计算：%d÷%d=（　）。" % (a * b, a), b, "%d÷%d=%d，想口诀「%s%s%s」。" % (a * b, a, b, cn_num(b), cn_num(a), cn_num(a * b)))
+        u.add(1, "计算：%d÷%d=（　）。" % (a * b, a), b, "%d÷%d=%d，想口诀「%s%s%s」。" % (a * b, a, b, cn_num(min(a, b)), cn_num(max(a, b)), cn_num(a * b)))
 for a in (7, 8, 9):
     for b in range(2, 10):
         u.add(2, "把 %d 平均分成 %d 份，每份是（　）。" % (a * b, b), a, "%d÷%d=%d。" % (a * b, b, a))

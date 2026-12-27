@@ -4,7 +4,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import Unit, write_bank, vform, quad, par, pt, tail, mid, lead  # noqa: E402
+from common import Unit, write_bank, vform, quad, par, pt, tail, mid, lead, fmt_num  # noqa: E402
 
 UNITS = []
 
@@ -54,8 +54,9 @@ for a in (20, 30, 40, 50, 60):
     u.add(3, "一个三角形的外角是 %d°，与它相邻的内角是（　）度。" % a, 180 - a,
           "外角与相邻内角互补：180-%d=%d（度）。" % (a, 180 - a))
 for a in (10, 15, 20, 25, 30):
-    u.add(3, "等腰三角形的一个角是 %d°，若它是顶角，则底角是（　）度。" % a, (180 - a) // 2,
-          "(180-%d)÷2=%d（度）。" % (a, (180 - a) // 2))
+    _v = fmt_num((180 - a) / 2.0)
+    u.add(3, "等腰三角形的一个角是 %d°，若它是顶角，则底角是（　）度。" % a, _v,
+          "(180-%d)÷2=%s（度）。" % (a, _v))
 for a in (3, 4, 5, 6):
     u.add(4, "等腰三角形的两边长分别是 %d 和 %d，若 %d 是腰，则周长是（　）。" % (a + 4, a, a + 4), 2 * (a + 4) + a,
           "周长 = %d×2+%d=%d。" % (a + 4, a, 2 * (a + 4) + a))

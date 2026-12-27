@@ -140,6 +140,9 @@ body{font-family:"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",sans-serif;
 .tag.boss{background:#6366f1}
 .tag.src{background:#94a3b8;font-weight:500}
 .q-text{font-size:16.5px;font-weight:700;line-height:1.8;margin-top:10px}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;margin:0 .12em;font-size:.92em;position:relative;top:-.04em}
+.frac .num{padding:0 .2em}
+.frac .den{border-top:1.2px solid currentColor;padding:0 .2em}
 .ans-row{display:flex;gap:10px;margin-top:16px}
 .ans-row input{
   flex:1;border:1.5px solid var(--line);border-radius:999px;padding:12px 18px;
@@ -385,7 +388,7 @@ function ensureQB(mapId,cb){
   if(QBANK[mapId+"-1"]){cb(true);return;}
   if(qbMissing[mapId]){cb(false);return;}
   var s=document.createElement("script");
-  s.src="qb/qb-"+mapId+".js?v=20261029";   /* 带版本号：题库更新后浏览器不会继续用旧缓存 */
+  s.src="qb/qb-"+mapId+".js?v=20261227";   /* 带版本号：题库更新后浏览器不会继续用旧缓存 */
   s.onload=function(){cb(!!QBANK[mapId+"-1"]);};
   s.onerror=function(){qbMissing[mapId]=true;cb(false);};
   document.head.appendChild(s);
@@ -429,6 +432,13 @@ var lastLvl=localStorage.getItem("ddmath_lastlvl")||"";   /* 最近挑战的关�
 function shuffle(arr){for(var i=arr.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=arr[i];arr[i]=arr[j];arr[j]=t;}return arr;}
 function toast(m){var t=$("toast");t.textContent=m;t.classList.add("show");setTimeout(function(){t.classList.remove("show");},1600);}
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+/* 把 a/b 形式的分数渲染成竖式分数（分子在上、分母在下、中间横线）；√3/3 等根式斜杠保持原样 */
+function fracHTML(s){
+  var t=esc(s==null?"":s);
+  return t.replace(/(^|[^√\d])(\d+)\/(\d+)(?!\d)/g,function(m,pre,a,b){
+    return pre+'<span class="frac"><span class="num">'+a+'</span><span class="den">'+b+'</span></span>';
+  });
+}
 function norm(s){
   return String(s).replace(/[０-９]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-65296);})
     .replace(/＜/g,"<").replace(/＞/g,">").replace(/＝/g,"=")
@@ -768,7 +778,7 @@ function showQuestion(){
     '<span class="tag'+(q.boss?" boss":"")+'">'+STAR_NAME[q.st]+'</span>'
     +'<span class="tag" style="background:var(--primary)">'+SCORE[q.st]+' 枚豆豆币</span>'
     +'<span class="tag src">'+SRC+'</span>';
-  $("quiz-text").textContent=q.q;
+  $("quiz-text").innerHTML=fracHTML(q.q);
   var inp=$("ans-in");
   inp.value=""; inp.disabled=false;
   setTimeout(function(){inp.focus();},50);
@@ -794,7 +804,7 @@ function submitAns(){
       if(run.okStreak>=3){ if(run.tier<DTIER_MAX)run.bias=1; run.okStreak=0; }   /* 连对 3 题升一级：下一题换更高档（D1→D2→D3→D4） */
     }
     fb.className="feedback show ok";
-    fb.innerHTML="<b>回答正确，+"+pts+" 枚豆豆币！</b>"+esc(q.e);
+    fb.innerHTML="<b>回答正确，+"+pts+" 枚豆豆币！</b>"+fracHTML(q.e);
     sndOk();
   }else{
     run.ansLog.push(0);
@@ -803,7 +813,7 @@ function submitAns(){
       if(run.noStreak>=2){ if(run.tier>1)run.bias=-1; run.noStreak=0; }   /* 连错 2 题降一级：下一题回退更低档 */
     }
     fb.className="feedback show no";
-    fb.innerHTML="<b>没关系，做错不扣分。</b>正确答案："+esc(q.a[0])+"。"+esc(q.e);
+    fb.innerHTML="<b>没关系，做错不扣分。</b>正确答案："+fracHTML(q.a[0])+"。"+fracHTML(q.e);
     sndNo();
   }
   var nb=nextBand();   /* 只提示「真的会出的」档位，杜绝说了升 D2 却出 D1 题 */

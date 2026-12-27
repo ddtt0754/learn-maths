@@ -350,7 +350,7 @@ for a in range(2, 6):
 for a in range(2, 6):
     for b in range(1, 6):
         for c in range(1, 6):
-            u.add(4, "解方程：%d(x-1)=%d(x+%d)，x=（　）。" % (a + 1, a, b), "1-%d" % (a * b),
+            u.add(4, "解方程：%d(x-1)=%d(x+%d)，x=（　）。" % (a + 1, a, b), "%d" % (1 - a * b),
                   "%dx-%d=%dx+%d，x=%d。" % (a + 1, a + 1, a, a * b, 1 - a * b))
 u.add(4, "若 x=2 是方程 3x-a=4 的解，则 a=（　）。", 2, "3×2-a=4，a=2。")
 u.add(5, "BOSS 题：一项工作，甲单独做 10 天完成，乙单独做 15 天完成，两人合作（　）天完成。", 6,
